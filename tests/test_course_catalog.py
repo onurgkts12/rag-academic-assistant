@@ -102,3 +102,25 @@ def test_source_records_conflicts_with_current_plan():
 def test_unexpected_page_raises(parse):
     with pytest.raises(ValueError):
         parse("<html><body>Giriş</body></html>")
+
+
+def test_programs_listed_under_two_faculties_are_taken_once():
+    from crawl_course_catalog import select_programs
+
+    def row(program_id: str, name: str, curriculum: str, count: str = "100", level: str = "lisans") -> dict:
+        return {"program_id": program_id, "ad": name, "mufredat": curriculum, "ders_sayisi": count, "duzey": level,
+                "durum": "tamam" if curriculum else "hata"}
+    rows = [row("4", "BİLGİSAYAR", "2026 (x)"), row("4191", "BİLGİSAYAR", "2026 (x)"),
+            row("73", "SOSYOLOJİ", "2025 (x)"), row("4213", "SOSYOLOJİ", "", ""),
+            row("26", "MATEMATİK", "2018 (x)"), row("9", "BİLGİSAYAR", "2026 (x)", level="doktora")]
+    assert [r["program_id"] for r in select_programs(rows, 2026)] == ["4191", "73", "9"]
+
+
+def test_programs_with_missing_courses_are_retried(tmp_path):
+    from crawl_course_catalog import is_complete
+    path = tmp_path / "program_1.json"
+    assert not is_complete(path)
+    path.write_text('{"eksik_dersler": ["A 1"], "dersler": []}', encoding="utf-8")
+    assert not is_complete(path)
+    path.write_text('{"eksik_dersler": [], "dersler": []}', encoding="utf-8")
+    assert is_complete(path)

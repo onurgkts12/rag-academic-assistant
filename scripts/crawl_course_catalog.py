@@ -7,11 +7,14 @@ Güncel müfredatta ayrıntısı yayımlanmamış dersler, bir önceki yılın m
 kodlu dersten tamamlanır ve kaynağı "eski" olarak etiketlenir.
 
 Kullanım:
+    python scripts/crawl_course_catalog.py --inventory                # bütün programların listesi
+    python scripts/crawl_course_catalog.py --all                      # güncel programların hepsi, kaldığı yerden
     python scripts/crawl_course_catalog.py --program-id 4 --limit 3   # deneme
     python scripts/crawl_course_catalog.py --program-id 4             # tüm program
     python scripts/crawl_course_catalog.py --program-id 4 --refresh   # önceki kopyayı arşivleyip baştan indirir
 """
 import argparse
+import csv
 import json
 import re
 import shutil
@@ -27,6 +30,8 @@ from bs4 import BeautifulSoup, Tag
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw" / "catalog"
 OUT_DIR = ROOT / "data" / "processed" / "courses"
+INVENTORY_PATH = ROOT / "data" / "programs.csv"
+LEVELS = {"myo": "ön lisans", "lis": "lisans", "yls": "yüksek lisans", "dok": "doktora"}
 
 HOST = "https://obs.dogus.edu.tr"
 BASE_URL = f"{HOST}/oibs/bologna/"
@@ -206,6 +211,33 @@ def with_source(course: dict, detail: dict, course_id: str, curriculum: str, sta
     return {**course, **detail, "ayrinti_kaynagi": source if detail["ayrinti_var"] else None}
 
 
+def write_inventory(client: Client) -> int:
+    """Her programın seçili müfredatını ve ders sayısını data/programs.csv dosyasına yazar."""
+    rows: dict[str, dict] = {}
+    for code, level in LEVELS.items():
+        soup = BeautifulSoup(client.get(f"unitSelection.aspx?type={code}&lang=tr"), "lxml")
+        for a in soup.find_all("a", href=re.compile(r"curSunit=\d+")):
+            program_id = re.search(r"curSunit=(\d+)", a["href"])[1]
+            rows.setdefault(program_id, {"program_id": program_id, "duzey": level, "ad": clean(a.get_text(" "))})
+    print(f"{len(rows)} program", flush=True)
+    for i, row in enumerate(rows.values(), 1):
+        try:
+            page = client.get(f"progCourses.aspx?curSunit={row['program_id']}&lang=tr")
+            data = parse_curriculum(page)
+            options = [clean(o.get_text()) for o in BeautifulSoup(page, "lxml").select("select[name=cmbYillar] option")]
+            row.update(tam_ad=data["program"], mufredat=data["mufredat"], ders_sayisi=len(data["dersler"]),
+                       mufredatlar=" | ".join(options), durum="tamam")
+        except (ValueError, RuntimeError, httpx.HTTPError) as e:
+            row["durum"] = f"hata: {e}"
+        if i % 25 == 0:
+            print(f"{i}/{len(rows)}", flush=True)
+    with INVENTORY_PATH.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, ["program_id", "duzey", "ad", "tam_ad", "mufredat", "ders_sayisi", "mufredatlar", "durum"])
+        w.writeheader()
+        w.writerows(rows.values())
+    return 0
+
+
 def archive(raw: Path, out: Path) -> None:
     """Önceki dönemin sayfalarını ve ders listesini saklar, silmez."""
     if not raw.exists():
@@ -217,26 +249,46 @@ def archive(raw: Path, out: Path) -> None:
         shutil.copy2(out, target / out.name)
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--program-id", type=int, required=True, help="bilgi paketindeki curSunit değeri")
-    ap.add_argument("--limit", type=int, help="en fazla kaç ders işlensin")
-    ap.add_argument("--refresh", action="store_true", help="kayıtlı sayfaları arşivleyip hepsini yeniden indirir")
-    args = ap.parse_args()
+def select_programs(rows: list[dict], newest_year: int) -> list[dict]:
+    """Ders içeriği toplanacak programlar.
 
-    raw = RAW_DIR / str(args.program_id)
-    out = OUT_DIR / f"program_{args.program_id}.json"
-    if args.refresh:
+    Fakülte birleşmesi yüzünden bazı bölümler eski ve yeni fakülte altında iki kez listeleniyor; ders planları aynı
+    olduğundan müfredatı en yeni, eşitse sonradan açılmış (numarası büyük) kayıt alınır. Son iki yılda müfredatı
+    yenilenmeyen programlar kapanmış sayılır.
+    """
+    best: dict[tuple, tuple] = {}
+    for r in rows:
+        year = re.match(r"\d{4}", r["mufredat"] or "")
+        if r["durum"] != "tamam" or not year or int(year[0]) < newest_year - 1 or not int(r["ders_sayisi"] or 0):
+            continue
+        rank = (int(year[0]), int(r["program_id"]))
+        key = (r["duzey"], r["ad"])
+        if key not in best or rank > best[key][0]:
+            best[key] = (rank, r)
+    return [r for _, r in best.values()]
+
+
+def is_complete(path: Path) -> bool:
+    """Program daha önce eksiksiz indirildiyse yeniden çalıştırmada atlanır."""
+    return path.exists() and not json.loads(path.read_text(encoding="utf-8")).get("eksik_dersler")
+
+
+def collect(client: Client, program_id: int, limit: int | None = None, refresh: bool = False) -> int:
+    """Bir programın derslerini indirip kaydeder. -> 0: tam, 1: eksik ders var"""
+    raw = RAW_DIR / str(program_id)
+    out = OUT_DIR / f"program_{program_id}.json"
+    if refresh:
         archive(raw, out)
     raw.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    client = Client()
-    plan_path = f"progCourses.aspx?curSunit={args.program_id}&lang=tr"
+    # Site, seçilen müfredatı oturumda tutuyor ve aynı oturumda açılan sonraki programda hata veriyor
+    client.http.cookies.clear()
+    plan_path = f"progCourses.aspx?curSunit={program_id}&lang=tr"
     page = client.get(plan_path)
     (raw / "curriculum.html").write_bytes(page)
     data = parse_curriculum(page)
-    todo = data["dersler"][: args.limit]
+    todo = data["dersler"][: limit]
     print(f"{data['program']} | {data['mufredat']} | {len(data['dersler'])} ders", flush=True)
 
     previous = previous_curriculum(page)
@@ -266,18 +318,51 @@ def main() -> int:
         if i % 25 == 0:
             print(f"{i}/{len(todo)}", flush=True)
 
-    if args.refresh and failed and out.exists():
+    if refresh and failed and out.exists():
         print(f"{len(failed)} ders indirilemedi; önceki ders listesi korunuyor. --refresh olmadan yeniden çalıştırın.")
         return 1
     out.write_text(json.dumps({
-        "program_id": args.program_id, "program": data["program"], "mufredat": data["mufredat"],
+        "program_id": program_id, "program": data["program"], "mufredat": data["mufredat"],
         "indirme_tarihi": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "eksik_dersler": failed,
         "dersler": done,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     empty = sum(not c["ayrinti_var"] for c in done)
     filled = sum((c["ayrinti_kaynagi"] or {}).get("guncellik") == "eski" for c in done)
     print(f"Bitti: {len(done)} ders, {filled} tanesi önceki müfredattan tamamlandı, "
           f"{empty} tanesinin ayrıntısı yok, {len(failed)} hata -> {out.relative_to(ROOT).as_posix()}")
+    return 1 if failed else 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    group = ap.add_mutually_exclusive_group(required=True)
+    group.add_argument("--inventory", action="store_true", help="bütün programları listeler")
+    group.add_argument("--all", action="store_true", help="listedeki güncel programların eksiklerini indirir")
+    group.add_argument("--program-id", type=int, nargs="+", help="bilgi paketindeki curSunit değerleri")
+    ap.add_argument("--limit", type=int, help="en fazla kaç ders işlensin")
+    ap.add_argument("--refresh", action="store_true", help="kayıtlı sayfaları arşivleyip hepsini yeniden indirir")
+    args = ap.parse_args()
+    client = Client()
+    if args.inventory:
+        return write_inventory(client)
+    ids = args.program_id
+    if args.all:
+        with INVENTORY_PATH.open(encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
+        newest = max(int(r["mufredat"][:4]) for r in rows if re.match(r"\d{4}", r["mufredat"]))
+        ids = [int(r["program_id"]) for r in select_programs(rows, newest)]
+        if not args.refresh:
+            ids = [i for i in ids if not is_complete(OUT_DIR / f"program_{i}.json")]
+        print(f"{len(ids)} program indirilecek", flush=True)
+    failed = 0
+    for n, program_id in enumerate(ids, 1):
+        print(f"[{n}/{len(ids)}] program {program_id}", flush=True)
+        try:
+            failed += collect(client, program_id, args.limit, args.refresh)
+        except (ValueError, RuntimeError, httpx.HTTPError) as e:  # tek program bütün işi durdurmasın
+            failed += 1
+            print(f"[HATA] program {program_id}: {e}", flush=True)
     return 1 if failed else 0
 
 
