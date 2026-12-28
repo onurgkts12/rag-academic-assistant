@@ -9,10 +9,12 @@ kodlu dersten tamamlanır ve kaynağı "eski" olarak etiketlenir.
 Kullanım:
     python scripts/crawl_course_catalog.py --program-id 4 --limit 3   # deneme
     python scripts/crawl_course_catalog.py --program-id 4             # tüm program
+    python scripts/crawl_course_catalog.py --program-id 4 --refresh   # önceki kopyayı arşivleyip baştan indirir
 """
 import argparse
 import json
 import re
+import shutil
 import sys
 import time
 from datetime import datetime
@@ -204,13 +206,28 @@ def with_source(course: dict, detail: dict, course_id: str, curriculum: str, sta
     return {**course, **detail, "ayrinti_kaynagi": source if detail["ayrinti_var"] else None}
 
 
+def archive(raw: Path, out: Path) -> None:
+    """Önceki dönemin sayfalarını ve ders listesini saklar, silmez."""
+    if not raw.exists():
+        return
+    target = raw.parent / "archive" / f"{raw.name}_{datetime.now():%Y%m%d_%H%M%S}"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    raw.rename(target)
+    if out.exists():
+        shutil.copy2(out, target / out.name)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--program-id", type=int, required=True, help="bilgi paketindeki curSunit değeri")
     ap.add_argument("--limit", type=int, help="en fazla kaç ders işlensin")
+    ap.add_argument("--refresh", action="store_true", help="kayıtlı sayfaları arşivleyip hepsini yeniden indirir")
     args = ap.parse_args()
 
     raw = RAW_DIR / str(args.program_id)
+    out = OUT_DIR / f"program_{args.program_id}.json"
+    if args.refresh:
+        archive(raw, out)
     raw.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -249,7 +266,9 @@ def main() -> int:
         if i % 25 == 0:
             print(f"{i}/{len(todo)}", flush=True)
 
-    out = OUT_DIR / f"program_{args.program_id}.json"
+    if args.refresh and failed and out.exists():
+        print(f"{len(failed)} ders indirilemedi; önceki ders listesi korunuyor. --refresh olmadan yeniden çalıştırın.")
+        return 1
     out.write_text(json.dumps({
         "program_id": args.program_id, "program": data["program"], "mufredat": data["mufredat"],
         "indirme_tarihi": datetime.now().astimezone().isoformat(timespec="seconds"),
