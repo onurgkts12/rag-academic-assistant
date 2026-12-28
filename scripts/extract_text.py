@@ -15,14 +15,18 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from backend.ingest.corpus import mark_duplicates, remove_boilerplate  # noqa: E402
-from backend.ingest.currency import PERIODIC, academic_year, find_date, label_documents  # noqa: E402
+from backend.ingest.currency import (  # noqa: E402
+    PERIODIC, TIMELY_URL, academic_year, find_date, label_documents, url_date, written_date)
 from backend.ingest.privacy import contains_person_list, redact  # noqa: E402
-from backend.ingest.readers import read_html, read_paged  # noqa: E402
+from backend.ingest.readers import TRIAL_NOTICE, read_html, read_paged  # noqa: E402
 from backend.ingest.structure import ARTICLE_RE, CHAPTER_RE, clean  # noqa: E402
+from backend.ingest.versions import (  # noqa: E402
+    PENDING_PATH, SUPERSEDED_PATH, active_rows, apply_versions, load_json)
 from scripts.crawl_classify import siniflandir  # noqa: E402
 
 MANIFEST = ROOT / "data" / "manifest.csv"
@@ -74,6 +78,16 @@ def extract(row: dict, today: date) -> dict:
     link_title = clean(row["baslik"])
     title = link_title if kind == "html" or calendar else document_title(text, link_title)
     when, source = find_date(link_title, row["url"], text if kind != "html" else "", row["sayfadaki_tarih"], today)
+    if kind == "html" and TRIAL_NOTICE.search(title):  # site yazılımının uyarısı başlık olarak gelmiş
+        headings = [s["baslik"] for s in content["bolumler"] if s["baslik"]]
+        slug = unquote(urlsplit(row["url"]).path.rstrip("/").rsplit("/", 1)[-1]).replace("-", " ")
+        title = link_title = headings[0] if headings else slug
+    page_date = content.pop("sayfa_tarihi", "")
+    if TIMELY_URL.search(row["url"]):  # sayfanın kendi yayım/etkinlik tarihi, içinde geçen tarihlerden önce gelir
+        for value, origin in ((url_date(row["url"]), "url"), (written_date(page_date), "sayfa")):
+            if value:
+                when, source = value.isoformat(), origin
+                break
     period = None
     if row["onerilen_kategori"] in PERIODIC:
         period = academic_year(link_title) or academic_year(row["url"]) or academic_year(text[:1500])
@@ -110,6 +124,8 @@ def main() -> int:
         manifest = list(csv.DictReader(f))
     for r in manifest:  # sınıflandırma kuralları indirmeden sonra düzeltilmiş olabilir
         r["onerilen_kategori"], r["onerilen_karar"], _ = siniflandir(r["url"], r["baslik"])
+    superseded = load_json(SUPERSEDED_PATH)
+    manifest = active_rows(manifest, load_json(PENDING_PATH), superseded)
     rows = [r for r in manifest
             if r["onerilen_karar"] == "dahil" and (not args.category or r["onerilen_kategori"] in args.category)]
     today = date.today()
@@ -121,6 +137,7 @@ def main() -> int:
     docs = [d for d in docs if d["durum"] != "kapsam_disi"]
     removed = remove_boilerplate(docs)
     label_documents(docs, today)
+    apply_versions(docs, superseded)
     copies = mark_duplicates(docs)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)

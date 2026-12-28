@@ -80,3 +80,12 @@ def test_html_reader_keeps_all_text_and_drops_only_form_fields(tmp_path):
 def test_single_student_number_is_redacted():
     from backend.ingest.privacy import redact
     assert redact("Temsilci 202301234567, Tel 02164447997") == "Temsilci [numara gizlendi], Tel 02164447997"
+
+
+def test_content_after_the_contact_form_keeps_the_previous_heading(tmp_path):
+    from backend.ingest.readers import read_html
+    f = tmp_path / "a.html"
+    f.write_text("<h2>Kabul Şartları</h2><p>Diploma gerekir.</p><h3>Bize Ulaşın</h3><p>Ad Soyad</p><p>E-posta</p>"
+                 "<p>Mesajınız</p><p>ALES en az 55 olmalıdır.</p>", encoding="utf-8")
+    assert [(s["baslik"], s["metin"]) for s in read_html(f)["bolumler"]] == [
+        ("Kabul Şartları", "Diploma gerekir."), ("Kabul Şartları", "ALES en az 55 olmalıdır.")]

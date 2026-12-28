@@ -115,3 +115,28 @@ def test_html_drops_menu_and_splits_by_heading(tmp_path):
     result = read_html(page)
     assert result["durum"] == "tamam" and "Menü" not in result["metin"]
     assert result["bolumler"][0]["baslik"] == "Staj" and "Dönem | Güz" in result["bolumler"][0]["metin"]
+
+
+ANNOUNCEMENT = "https://www.dogus.edu.tr/duyurular/detay/x"
+EVENT = "https://www.dogus.edu.tr/etkinlikler/detay/2026/04/14/default-calendar/x"
+
+
+@pytest.mark.parametrize("url, title, when, expected", [
+    (ANNOUNCEMENT, "Erasmus Dil Sınavı", date(2018, 1, 3), ("eski", "2017-2018")),
+    (ANNOUNCEMENT, "Mazeret sınavı", date(2026, 11, 2), ("guncel", "2026-2027")),
+    (ANNOUNCEMENT, "2026-2027 Yatay Geçiş", date(2026, 7, 1), ("guncel", "2026-2027")),
+    (ANNOUNCEMENT, "Kayıt işlemleri", date(2026, 8, 11), ("belirsiz", None)),
+    (ANNOUNCEMENT, "Kayıt işlemleri", date(2025, 8, 11), ("eski", "2024-2025")),
+    (ANNOUNCEMENT, "Tarihsiz duyuru", None, ("belirsiz", None)),
+    (EVENT, "Söyleşi", date(2026, 4, 14), ("eski", "2025-2026")),
+    (EVENT, "Söyleşi", date(2027, 3, 1), ("guncel", "2026-2027")),
+])
+def test_announcements_and_events_are_labelled_by_date(url, title, when, expected):
+    from backend.ingest.currency import timely_label
+    assert timely_label(url, title, when, date(2026, 12, 28)) == expected
+
+
+def test_page_and_url_dates_are_read():
+    from backend.ingest.currency import url_date, written_date
+    assert written_date("Tarih: 03 Ağustos 2018") == date(2018, 8, 3)
+    assert url_date(EVENT) == date(2026, 4, 14) and url_date(ANNOUNCEMENT) is None

@@ -9,7 +9,8 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 from backend.ingest.structure import BROKEN_GLYPHS, clean, drop_repeated_edges, split_articles
 
 BLOCKS = ["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "tr", "td", "div", "dt", "dd"]
-NOISE = re.compile(r"^(?:share to .*|global site tag.*|sitemizi kullanarak çerezlere.*|üniversitenizle paylaştığım kişisel veri.*|success! thanks for.*|mesajınız bize ulaşmıştır.*|i have read and accept.*|paylaş|yazdır|print|tıklayınız|ana ?sayfa|home)$", re.I)
+TRIAL_NOTICE = re.compile(r"sitefinity trial version|trial version of sitefinity", re.I)
+NOISE = re.compile(r"^(?:sitefinity trial version|you are running a trial version.*|to proceed with your evaluation.*|share to .*|global site tag.*|sitemizi kullanarak çerezlere.*|üniversitenizle paylaştığım kişisel veri.*|success! thanks for.*|mesajınız bize ulaşmıştır.*|i have read and accept.*|paylaş|yazdır|print|tıklayınız|ana ?sayfa|home)$", re.I)
 
 
 FORM_FIELDS = {"ad soyad", "e-posta", "cep telefonu", "onaylıyorum", "konu başlığı", "ilgilendiğiniz bölüm", "adınız",
@@ -99,6 +100,8 @@ def read_html(path: Path) -> dict:
     for tag in soup(["script", "style", "noscript", "nav", "header", "footer", "button", "select", "svg", "title"]):
         tag.decompose()
     root = soup.find("main") or soup.body or soup
+    stamp = root.select_one("span.date")
+    page_date = clean(stamp.get_text(" ")) if stamp else ""
 
     sections: list[dict] = [{"baslik": None, "lines": []}]
     for name, text, linked in _html_lines(root):
@@ -117,6 +120,9 @@ def read_html(path: Path) -> dict:
         lines = s["lines"]
         if _is_form([x for x, _ in lines]):
             lines = [(x, n) for x, n in lines if x.casefold().strip(" :*") not in FORM_FIELDS]
+            # Formdan sonra gelen içerik "Bize Ulaşın" başlığına ait değildir, önceki başlığın devamıdır
+            if (s["baslik"] or "").casefold().strip(" :*") in FORM_FIELDS:
+                s["baslik"] = result[-1]["baslik"] if result else None
         if not lines or FORM_HEADING.match(s["baslik"] or ""):
             continue
         size, linked = sum(len(x) for x, _ in lines), sum(n for _, n in lines)
@@ -125,4 +131,4 @@ def read_html(path: Path) -> dict:
                        "baglanti_orani": round(min(1, linked / size), 2)})
     text = "\n".join(filter(None, (x for s in result for x in (s["baslik"], s["metin"]))))
     status = "kisa" if len(text) < 200 else "baglanti_listesi" if total_linked / (total or 1) > 0.7 else "tamam"
-    return {"durum": status, "metin": text, "bolumler": result, "tablolar": []}
+    return {"durum": status, "metin": text, "bolumler": result, "tablolar": [], "sayfa_tarihi": page_date}

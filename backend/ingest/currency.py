@@ -6,6 +6,9 @@ from datetime import date
 DATE = r"(\d{1,2})\s*[./]\s*(\d{1,2})\s*[./]\s*((?:19|20)\d{2})"
 AMENDMENT_RE = re.compile(r"degisiklik yapilmasi|amendment|amending")
 PERIODIC = {"akademik_takvim", "burs_ucret"}
+# Belirli bir güne ait sayfalar: /duyurular/detay/..., /etkinlikler/detay/2026/04/14/...
+TIMELY_URL = re.compile(r"/(duyurular|haberler|etkinlikler|announcements?|news|events?)/(?:detay|detail)s?/", re.I)
+EVENT_URL = re.compile(r"/(?:etkinlikler|events?)/", re.I)
 
 
 MONTHS = {m: i for i, m in enumerate(
@@ -25,6 +28,37 @@ def _dates(text: str) -> list[date]:
         except ValueError:
             pass
     return result
+
+
+def written_date(text: str) -> date | None:
+    """'Tarih: 06 Mart 2026' veya 'Tarih: 06.03.2026'"""
+    for d, month, y in re.findall(r"(\d{1,2})\s+([a-z]+)\s+((?:19|20)\d{2})", fold(text or "")):
+        if month in MONTHS:
+            return next(iter(_dates(f"{d}.{MONTHS[month]}.{y}")), None)
+    return next(iter(_dates(text or "")), None)
+
+
+def url_date(url: str) -> date | None:
+    m = re.search(r"/(20\d{2})/(\d{1,2})/(\d{1,2})(?:/|$)", url)
+    return next(iter(_dates(f"{m[3]}.{m[2]}.{m[1]}")), None) if m else None
+
+
+def timely_label(url: str, title: str, when: date | None, today: date) -> tuple[str, str | None]:
+    """Duyuru, haber ve etkinlikler için -> (güncellik, akademik yıl). Bilgi yetmezse 'belirsiz'."""
+    now = current_academic_year(today)
+    if EVENT_URL.search(url) and when:
+        return ("eski" if when < today else "guncel"), current_academic_year(when)
+    if period := academic_year(title):
+        return ("eski" if period < now else "guncel"), period
+    if not when:
+        return "belirsiz", None
+    period = current_academic_year(when)
+    if period >= now:
+        return "guncel", period
+    # Yaz duyuruları çoğu zaman gelecek akademik yılla ilgilidir; son yazınkilere eski denemez
+    if when.month in (6, 7, 8) and when.year == int(now[:4]):
+        return "belirsiz", None
+    return "eski", period
 
 
 def date_in_text(text: str, today: date) -> date | None:
@@ -104,6 +138,17 @@ def label_documents(docs: list[dict], today: date) -> None:
         elif d["tur"] != "html":
             # Web sayfaları sürüm taşımaz; belge tarihi olmadan güncel denemez
             groups.setdefault((d["dil"], version_key(d["baslik"])), []).append(d)
+
+    for d in docs:
+        if d["guncellik"] != "belirsiz" or d["kategori"] == "yonetmelik_yonerge":
+            continue  # eski tarihli yönetmelik yürürlükte olabilir
+        title = f"{d['baslik']} {d.get('baglanti_metni') or ''}"
+        if TIMELY_URL.search(d["url"]):
+            when = date.fromisoformat(d["belge_tarihi"]) if d["belge_tarihi"] else None
+            d["guncellik"], period = timely_label(d["url"], title, when, today)
+        elif period := academic_year(title):
+            d["guncellik"] = "eski" if period < now else "guncel"
+        d["gecerlilik_donemi"] = d["gecerlilik_donemi"] or period
 
     for (_, key), group in groups.items():
         dated = [d for d in group if d["belge_tarihi"]]
