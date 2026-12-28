@@ -3,6 +3,9 @@
 Yalnızca /oibs/bologna/ altındaki, giriş istemeyen sayfaları okur. İndirilen dersler
 data/raw/catalog/ altında saklanır; script yeniden çalışınca yalnızca eksikleri indirir.
 
+Güncel müfredatta ayrıntısı yayımlanmamış dersler, bir önceki yılın müfredatındaki aynı
+kodlu dersten tamamlanır ve kaynağı "eski" olarak etiketlenir.
+
 Kullanım:
     python scripts/crawl_course_catalog.py --program-id 4 --limit 3   # deneme
     python scripts/crawl_course_catalog.py --program-id 4             # tüm program
@@ -86,6 +89,32 @@ def parse_curriculum(html: bytes | str) -> dict:
     }
 
 
+def previous_curriculum(html: bytes | str) -> tuple[str, str] | None:
+    """Seçili müfredattan bir önceki yılın ana müfredatı -> (değer, ad) | None.
+
+    ÇAP, yandal ve YÖS müfredatları farklı ders planları olduğu için dikkate alınmaz.
+    """
+    options = [(o.get("value", ""), clean(o.get_text()), o.has_attr("selected"))
+               for o in BeautifulSoup(html, "lxml").select("select[name=cmbYillar] option")]
+    if not options:
+        return None
+    current = next((name for _, name, selected in options if selected), options[0][1])
+    year = re.match(r"\d{4}", current)
+    if not year:
+        return None
+    for value, name, _ in options:
+        if name.startswith(str(int(year[0]) - 1)) and not re.search(r"ÇAP|YANDAL|YÖS", name, re.I):
+            return value, name
+    return None
+
+
+def form_fields(html: bytes | str, curriculum: str) -> dict[str, str]:
+    """Müfredat seçimini değiştiren form isteğinin alanları."""
+    soup = BeautifulSoup(html, "lxml")
+    fields = {h["name"]: h.get("value", "") for h in soup.select("input[type=hidden][name]")}
+    return {**fields, "__EVENTTARGET": "cmbYillar", "__EVENTARGUMENT": "", "cmbYillar": curriculum}
+
+
 def parse_course(html: bytes | str) -> dict:
     """Ders ayrıntı sayfası -> başlık bilgileri, ayrıntı alanları ve tablolar.
 
@@ -127,12 +156,12 @@ class Client:
         # robots.txt yoksa (404) kısıt da yoktur
         self.robots.parse(r.text.splitlines() if r.status_code == 200 else [])
 
-    def _request(self, url: str) -> httpx.Response:
+    def _request(self, url: str, data: dict | None = None) -> httpx.Response:
         for attempt in range(1, MAX_RETRY + 1):
             time.sleep(max(0.0, DELAY - (time.monotonic() - self.last)))
             self.last = time.monotonic()
             try:
-                r = self.http.get(url)
+                r = self.http.post(url, data=data) if data else self.http.get(url)
                 if r.status_code != 429 and r.status_code < 500:
                     return r
             except httpx.TransportError:
@@ -141,15 +170,38 @@ class Client:
             time.sleep(5 * attempt)
         raise RuntimeError(f"Sunucu yanıt vermedi: {url}")
 
-    def get(self, path: str) -> bytes:
+    def get(self, path: str, data: dict | None = None) -> bytes:
         url = BASE_URL + path
         if not self.robots.can_fetch(UA, url):
             raise PermissionError(f"robots.txt izin vermiyor: {url}")
-        r = self._request(url)
+        r = self._request(url, data)
         # Yönlendirme izlenmez: giriş sayfasına düşmek yerine hata verilir
         if r.status_code != 200:
             raise RuntimeError(f"HTTP {r.status_code}: {url}")
         return r.content
+
+
+def detail_path(course_id: str) -> str:
+    return f"progCourseDetails.aspx?curCourse={course_id}&lang=tr"
+
+
+def load_course(client: Client, raw: Path, course_id: str) -> dict:
+    """Dersi diskten, yoksa siteden okur. Yalnızca ayrıştırılabilen sayfalar saklanır."""
+    file = raw / f"{course_id}.html"
+    html = file.read_bytes() if file.exists() else client.get(detail_path(course_id))
+    detail = parse_course(html)
+    file.write_bytes(html)
+    return detail
+
+
+def with_source(course: dict, detail: dict, course_id: str, curriculum: str, status: str) -> dict:
+    """Ders planı bilgisi + ayrıntı + kaynağı. Plan ile ayrıntı çelişiyorsa fark kaynağa yazılır."""
+    summary = detail.get("ozet", {})
+    differences = {field: summary[label] for field, label in (("ad", "Adı"), ("akts", "AKTS"))
+                   if label in summary and summary[label].casefold() != course[field].casefold()}
+    source = {"mufredat": curriculum, "guncellik": status, "url": BASE_URL + detail_path(course_id),
+              "planla_farklar": differences}
+    return {**course, **detail, "ayrinti_kaynagi": source if detail["ayrinti_var"] else None}
 
 
 def main() -> int:
@@ -163,21 +215,34 @@ def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     client = Client()
-    page = client.get(f"progCourses.aspx?curSunit={args.program_id}&lang=tr")
+    plan_path = f"progCourses.aspx?curSunit={args.program_id}&lang=tr"
+    page = client.get(plan_path)
     (raw / "curriculum.html").write_bytes(page)
     data = parse_curriculum(page)
     todo = data["dersler"][: args.limit]
     print(f"{data['program']} | {data['mufredat']} | {len(data['dersler'])} ders", flush=True)
 
+    previous = previous_curriculum(page)
+    older: dict[str, dict] = {}
+    if previous:
+        old_page = client.get(plan_path, form_fields(page, previous[0]))
+        old_data = parse_curriculum(old_page)
+        if old_data["mufredat"] != previous[1]:
+            raise RuntimeError(f"Beklenen müfredat gelmedi: {old_data['mufredat']}")
+        (raw / "curriculum_previous.html").write_bytes(old_page)
+        older = {c["kod"]: c for c in old_data["dersler"]}
+        print(f"Önceki müfredat: {previous[1]} | {len(older)} ders", flush=True)
+
     done, failed = [], []
     for i, course in enumerate(todo, 1):
-        path = f"progCourseDetails.aspx?curCourse={course['ders_id']}&lang=tr"
-        file = raw / f"{course['ders_id']}.html"
         try:
-            html = file.read_bytes() if file.exists() else client.get(path)
-            detail = parse_course(html)
-            file.write_bytes(html)
-            done.append({**course, "url": BASE_URL + path, **detail})
+            detail = load_course(client, raw, course["ders_id"])
+            result = with_source(course, detail, course["ders_id"], data["mufredat"], "guncel")
+            old = older.get(course["kod"])
+            if not detail["ayrinti_var"] and old:
+                old_detail = load_course(client, raw, old["ders_id"])
+                result = with_source(course, old_detail, old["ders_id"], previous[1], "eski")
+            done.append(result)
         except (ValueError, RuntimeError, httpx.HTTPError) as e:
             failed.append(course["kod"])
             print(f"[HATA] {course['kod']}: {e}", flush=True)
@@ -191,7 +256,9 @@ def main() -> int:
         "dersler": done,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     empty = sum(not c["ayrinti_var"] for c in done)
-    print(f"Bitti: {len(done)} ders ({empty} tanesinin ayrıntısı girilmemiş), {len(failed)} hata -> {out.relative_to(ROOT).as_posix()}")
+    filled = sum((c["ayrinti_kaynagi"] or {}).get("guncellik") == "eski" for c in done)
+    print(f"Bitti: {len(done)} ders, {filled} tanesi önceki müfredattan tamamlandı, "
+          f"{empty} tanesinin ayrıntısı yok, {len(failed)} hata -> {out.relative_to(ROOT).as_posix()}")
     return 1 if failed else 0
 
 

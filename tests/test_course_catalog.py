@@ -5,7 +5,9 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from crawl_course_catalog import parse_course, parse_curriculum  # noqa: E402
+from crawl_course_catalog import (  # noqa: E402
+    form_fields, parse_course, parse_curriculum, previous_curriculum, with_source,
+)
 
 
 def course_row(course_id: int, code: str, name: str) -> str:
@@ -58,6 +60,42 @@ def test_course_without_record_is_marked_not_failed():
     course = parse_course('<table id="grdDers"><tr><td>Kayıt Yok...</td></tr></table>')
     assert course["ayrinti_var"] is False
     assert course["ozet"] == {} and course["ayrintilar"] == {}
+
+
+def options(*names: str) -> str:
+    items = "".join(f'<option value="{i}">{n}</option>' for i, n in enumerate(names))
+    return f'<input type="hidden" name="__VIEWSTATE" value="abc"><select name="cmbYillar">{items}</select>'
+
+
+def test_previous_curriculum_skips_special_programs():
+    page = options("2026 (2026 MÜFREDATI)", "2025 (2025 YANDAL MÜFREDATI)", "2025 (2025 ÇAP MÜFREDATI)",
+                   "2025 (2025 YÖS MÜFREDATI)", "2025 (2025 MÜFREDATI)", "2024 (2024 MÜFREDATI)")
+    assert previous_curriculum(page) == ("4", "2025 (2025 MÜFREDATI)")
+
+
+def test_previous_curriculum_does_not_jump_over_a_missing_year():
+    assert previous_curriculum(options("2026 (2026 MÜFREDATI)", "2024 (2024 MÜFREDATI)")) is None
+
+
+def test_form_fields_select_requested_curriculum():
+    fields = form_fields(options("2026", "2025"), "1")
+    assert fields["__VIEWSTATE"] == "abc"
+    assert fields["__EVENTTARGET"] == "cmbYillar" and fields["cmbYillar"] == "1"
+
+
+def test_source_marks_older_details_and_is_empty_without_details():
+    course = {"kod": "COME 305", "akts": "5"}
+    old = with_source(course, {"ayrinti_var": True}, "7", "2025", "eski")
+    assert old["akts"] == "5" and old["ayrinti_kaynagi"]["guncellik"] == "eski"
+    assert old["ayrinti_kaynagi"]["url"].endswith("curCourse=7&lang=tr")
+    assert with_source(course, {"ayrinti_var": False}, "7", "2025", "eski")["ayrinti_kaynagi"] is None
+
+
+def test_source_records_conflicts_with_current_plan():
+    course = {"kod": "COME 302", "ad": "Advanced Data Analysis", "akts": "5"}
+    detail = {"ayrinti_var": True, "ozet": {"Adı": "Information and Data Analysis", "AKTS": "5"}}
+    source = with_source(course, detail, "7", "2025", "eski")["ayrinti_kaynagi"]
+    assert source["planla_farklar"] == {"ad": "Information and Data Analysis"}
 
 
 @pytest.mark.parametrize("parse", [parse_course, parse_curriculum])
