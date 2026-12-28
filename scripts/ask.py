@@ -19,11 +19,19 @@ def main() -> int:
     r = answer(args.soru, think=not args.no_think)
     print(r["cevap"])
     if r["kaynaklar"]:
-        print("\nKaynaklar:")
-    for s in r["kaynaklar"]:
+        print("\nBelgede geçen ifadeler:")
+    for s in sorted(r["kaynaklar"], key=lambda s: not s["alintilar"]):  # kanıt cümlesi olanlar önce
         pages = f", s. {s['sayfalar'][0]}" if s["sayfalar"] else ""
-        print(f"[{s['no']}] {s['belge']} - {s['yer'] or ''}{pages} ({s['gecerlilik_donemi'] or s['guncellik']})\n    {s['url']}")
-    for message in (r["uyari"], "Cevapta kaynak gösterilmedi, doğrulanamaz." if r["kaynaksiz"] else None):
+        print(f"\n[{s['no']}] {s['belge']} - {s['yer'] or ''}{pages} ({s['gecerlilik_donemi'] or s['guncellik']})")
+        for text in s["alintilar"]:
+            print(f"    “{text}”")
+        print(f"    Belgeyi aç ve kontrol et: {s['link']}")
+    if r["ilgili_belgeler"]:
+        print("\nİlgili olabilecek belgeler" + (" (sorunun cevabını içermeyebilir):" if r["bulunamadi"] else ":"))
+        for d in r["ilgili_belgeler"]:
+            print(f"- {d['belge']}{' - ' + d['birim'] if d['birim'] else ''}\n    {d['link']}")
+    unverified = f"Şu değerler kaynaklarda bulunamadı: {', '.join(r['dogrulanamayan'])}. Alıntıları esas alın." if r["dogrulanamayan"] else None
+    for message in (unverified, r["uyari"], "Cevapta kaynak gösterilmedi, doğrulanamaz." if r["kaynaksiz"] else None):
         if message:
             print(f"\nUyarı: {message}")
     return 0

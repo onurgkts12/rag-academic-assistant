@@ -24,9 +24,7 @@ def load_chunks() -> list[dict]:
     processed = ROOT / "data" / "processed"
     docs = (json.loads(p.read_text(encoding="utf-8")) for p in sorted((processed / "documents").glob("*.json")))
     chunks = [c for d in docs if is_searchable(d) for c in chunk_document(d)]
-    for p in sorted((processed / "courses").glob("program_*.json")):
-        chunks += chunk_courses(json.loads(p.read_text(encoding="utf-8")))
-    return chunks
+    return chunks + chunk_courses(*(json.loads(p.read_text(encoding="utf-8")) for p in (processed / "courses").glob("program_*.json")))
 
 
 def main() -> int:
