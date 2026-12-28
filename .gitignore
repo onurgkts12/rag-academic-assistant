@@ -1,0 +1,28 @@
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Veri ve yerel depolama (scriptlerle yeniden üretilir)
+data/
+qdrant_storage/
+
+# Frontend
+node_modules/
+.next/
+
+# Editör ve işletim sistemi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Günlükler
+*.log
