@@ -1,0 +1,148 @@
+"""Belgeleri ve dersleri aranabilir parçalara böler. Her parça kaynağını ve güncelliğini taşır."""
+import re
+import uuid
+from urllib.parse import unquote, urlsplit
+
+MAX_CHARS = 1600
+OVERLAP = 200
+MIN_CHARS = 40
+CATALOG_URL = "https://obs.dogus.edu.tr/oibs/bologna/"
+CARRIED = ("url", "kategori", "tur", "dil", "guncellik", "gecerlilik_donemi", "belge_tarihi", "yeni_surum")
+
+
+UNITS = {
+    "myo": "Meslek Yüksekokulu", "lisansustu": "Lisansüstü Eğitim Enstitüsü", "iibf": "İktisadi ve İdari Bilimler Fakültesi",
+    "muhendislik": "Mühendislik Fakültesi", "sanattasarim": "Sanat ve Tasarım Fakültesi", "fef": "Fen-Edebiyat Fakültesi",
+    "hukuk": "Hukuk Fakültesi", "sbyo": "Sağlık Bilimleri Yüksekokulu", "ydb": "Yabancı Diller Bölümü", "tomer": "TÖMER",
+    "dousem": "Sürekli Eğitim Merkezi (DOUSEM)",
+}
+GENERIC_SEGMENTS = {"en", "tr", "programlar", "programmmes", "bolumler", "departments", "docs", "default-source", "detay", "detail",
+                    "default-calendar", "aday", "ogrenci", "duyurular", "haberler", "etkinlikler", "news", "events", "announcements"}
+
+
+def page_context(url: str) -> str | None:
+    """'Dersler' gibi genel başlıklı sayfaların hangi birime ait olduğunu adresinden bulur."""
+    parts = urlsplit(url)
+    if parts.path.startswith("/docs/"):
+        return None
+    segments = [s for s in unquote(parts.path).lower().split("/")[1:-1] if s and s not in GENERIC_SEGMENTS and not s.isdigit()]
+    names = [re.sub(r"\bi-(?=\w)", "i", s).replace("-", " ") for s in segments]
+    return " > ".join(filter(None, [UNITS.get((parts.hostname or "").split(".")[0]), *names])) or None
+
+
+def split_text(text: str, limit: int = MAX_CHARS, overlap: int = OVERLAP) -> list[str]:
+    """Metni önce satır, gerekirse cümle, en son kelime sınırından böler."""
+    units: list[str] = []
+    for line in text.split("\n"):
+        if len(line) <= limit:
+            units.append(line)
+            continue
+        for sentence in re.split(r"(?<=[.!?;])\s+", line):
+            while len(sentence) > limit:
+                cut = sentence.rfind(" ", 0, limit)
+                cut = cut if cut > 0 else limit
+                units.append(sentence[:cut])
+                sentence = sentence[cut:].strip()
+            units.append(sentence)
+
+    chunks, current = [], []
+    for unit in filter(None, (u.strip() for u in units)):
+        if current and sum(map(len, current)) + len(current) + len(unit) > limit:
+            chunks.append("\n".join(current))
+            # Son birimler sonraki parçanın başında yinelenir; bölünen cümlenin bağlamı kopmaz
+            tail: list[str] = []
+            while current and sum(map(len, tail)) + len(current[-1]) <= overlap:
+                tail.insert(0, current.pop())
+            current = tail if sum(map(len, tail)) + len(unit) < limit else []
+        current.append(unit)
+    if current:
+        chunks.append("\n".join(current))
+    return chunks
+
+
+def _chunk(doc: dict, order: int, place: str | None, text: str, pages=None, article=None) -> dict:
+    context = page_context(doc["url"]) if doc.get("tur") == "html" else None
+    heading = " > ".join(filter(None, (context, doc["baslik"], place)))
+    return {
+        "id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{doc['id']}/{order}")),
+        "belge_id": doc["id"], "belge": doc["baslik"], "birim": context, "yer": place, "madde": article, "sayfalar": pages,
+        "metin": text, "arama_metni": f"{heading}\n{text}", **{k: doc.get(k) for k in CARRIED},
+    }
+
+
+def _place(section: dict) -> str | None:
+    if section["tip"] == "madde":
+        label = section["madde"] if not section["madde"][0].isdigit() else f"Madde {section['madde']}"
+        return " - ".join(filter(None, (label, section.get("baslik"))))
+    return section.get("baslik")
+
+
+def chunk_document(doc: dict) -> list[dict]:
+    pieces: list[tuple] = []  # (yer, metin, sayfalar, madde)
+    calendar: list[dict] = []
+    loose: list[dict] = []    # aynı başlık altında birleştirilecek kısa bölümler
+
+    def flush() -> None:
+        if calendar:
+            text = "\n".join(f"{s['tarih']}: {s['metin']}" for s in calendar)
+            pages = [calendar[0]["sayfalar"][0], calendar[-1]["sayfalar"][1]] if calendar[0].get("sayfalar") else None
+            pieces.extend(("Takvim", part, pages, None) for part in split_text(text, 1000, 0))
+            calendar.clear()
+        if loose:
+            place = _place(loose[0])
+            text = "\n".join(f"{s['baslik']}\n{s['metin']}" if s.get("baslik") and s is not loose[0] else s["metin"] for s in loose)
+            pages = [loose[0]["sayfalar"][0], loose[-1]["sayfalar"][1]] if loose[0].get("sayfalar") else None
+            pieces.extend((place, part, pages, None) for part in split_text(text))
+            loose.clear()
+
+    for s in doc["bolumler"]:
+        if s["tip"] == "baslik" or not s.get("metin", "").strip():
+            continue
+        if s["tip"] == "takvim":
+            if loose:
+                flush()
+            calendar.append(s)
+        elif s["tip"] == "madde":
+            flush()
+            pieces.extend((_place(s), part, s.get("sayfalar"), s["madde"]) for part in split_text(s["metin"]))
+        else:
+            if calendar or sum(len(x["metin"]) for x in loose) + len(s["metin"]) > MAX_CHARS:
+                flush()
+            loose.append(s)
+    flush()
+    return [_chunk(doc, i, *p) for i, p in enumerate(pieces) if len(p[1]) >= MIN_CHARS or p[3]]
+
+
+def is_searchable(doc: dict) -> bool:
+    return not doc["kopya_asil"] and doc["durum"] in ("tamam", "kisa", "baglanti_listesi")
+
+
+def chunk_courses(catalog: dict) -> list[dict]:
+    """Her ders için bilgi parçaları ve her yarıyıl için bir ders listesi üretir."""
+    program, curriculum = catalog["program"], catalog["mufredat"]
+    base = {"kategori": "ders_katalogu", "tur": "ders", "dil": "tr", "belge_tarihi": None, "yeni_surum": None}
+    chunks: list[dict] = []
+    for course in catalog["dersler"]:
+        source = course.get("ayrinti_kaynagi") or {}
+        year = source.get("mufredat") or curriculum
+        lines = [f"Ders: {course['kod']} {course['ad']}", f"Program: {program}",
+                 f"Yarıyıl: {', '.join(map(str, course['yariyillar']))} | T+U+L: {course['tul']} | AKTS: {course['akts']} | Türü: {course['tur']}"]
+        details = course.get("ayrintilar") or {}
+        if not details:
+            lines.append("Bu dersin içerik ayrıntıları üniversitenin bilgi paketinde yayımlanmamış.")
+        lines += [f"{k}: {v}" for k, v in details.items() if v and k not in ("Bölümü / Programı", "Dersin Düzeyi", "Öğrenim Türü")]
+        lines += [f"Hafta {w['Hafta']}: {w['Konu']}" for w in course.get("haftalik_konular") or [] if w.get("Konu")]
+        lines += [f"Öğrenme çıktısı: {o['Açıklama']}" for o in course.get("ogrenme_ciktilari") or [] if o.get("Açıklama")]
+        lines += [f"Değerlendirme: {x['Yarıyıl Çalışmaları']} {x['Katkı']}" for x in course.get("degerlendirme") or []
+                  if x.get("Katkı") and "Toplam" not in x["Yarıyıl Çalışmaları"]]
+        doc = {**base, "id": f"ders-{catalog['program_id']}-{course['ders_id']}", "baslik": f"{course['kod']} {course['ad']}",
+               "url": source.get("url") or CATALOG_URL, "guncellik": source.get("guncellik") or "guncel", "gecerlilik_donemi": year}
+        parts = split_text("\n".join(lines))
+        chunks += [_chunk(doc, i, f"Ders bilgisi ({year})", part) for i, part in enumerate(parts)]
+
+    for term in sorted({t for c in catalog["dersler"] for t in c["yariyillar"]}):
+        rows = [f"{c['kod']} {c['ad']} | {c['tur']} | AKTS {c['akts']} | T+U+L {c['tul']}" for c in catalog["dersler"] if term in c["yariyillar"]]
+        doc = {**base, "id": f"plan-{catalog['program_id']}-{term}", "baslik": f"{program} ders planı", "url": CATALOG_URL,
+               "guncellik": "guncel", "gecerlilik_donemi": curriculum}
+        chunks += [_chunk(doc, i, f"{term}. yarıyıl dersleri", part) for i, part in enumerate(split_text("\n".join(rows)))]
+    return chunks
