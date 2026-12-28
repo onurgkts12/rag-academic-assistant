@@ -96,6 +96,36 @@ def academic_year(text: str) -> str | None:
     return None
 
 
+MONTH_NAMES = ("ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık")
+DATED = re.compile(rf"\d\s+({'|'.join(MONTH_NAMES)})\s+(20\d{{2}})")
+
+
+def year_from_dates(text: str, minimum: int = 5) -> str | None:
+    """Akademik yılı yazmayan takvimin yılı: tarihlerin çoğunun düştüğü akademik yıl.
+
+    Yaz öğretimi eylüle, güz hazırlıkları temmuza taştığı için hepsinin aynı yılda olması beklenmez.
+    """
+    found = DATED.findall(text.replace("İ", "i").replace("I", "ı").lower())
+    if len(found) < minimum:
+        return None
+    years = [current_academic_year(date(int(y), MONTH_NAMES.index(m) + 1, 1)) for m, y in found]
+    common = max(set(years), key=years.count)
+    return common if years.count(common) >= 0.6 * len(years) else None
+
+
+def asked_academic_year(question: str) -> str | None:
+    """"2026-2027 yaz okulu" ve "2027 bahar" -> "2026-2027"; "2026 güz" -> "2026-2027"."""
+    if period := academic_year(question):
+        return period
+    q = question.replace("İ", "i").replace("I", "ı").lower()
+    year = re.search(r"(?<!\d)20\d{2}(?!\d)", q)
+    if not year:
+        return None
+    if "güz" in q:
+        return f"{year[0]}-{int(year[0]) + 1}"
+    return f"{int(year[0]) - 1}-{year[0]}" if re.search(r"bahar|\byaz (?:okul|öğret|dönem)", q) else None
+
+
 def current_academic_year(today: date) -> str:
     start = today.year if today.month >= 9 else today.year - 1
     return f"{start}-{start + 1}"
@@ -124,6 +154,24 @@ def version_key(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", t).strip()
 
 
+REPEALED = re.compile(r"[^;\n]*?yürürlükten\s+kald[ıi]r[ıi]l", re.I)
+# Yönerge başlıklarının ortak sözcükleri; belgeyi tek başına ayırt etmez
+COMMON_WORDS = {"yonergesi", "yonetmeligi", "yonerge", "yonetmelik", "programi", "ve", "ile", "iliskin", "esaslari", "usul"}
+
+
+def mark_repealed(docs: list[dict]) -> None:
+    """Başka bir belgenin adını ve onay tarihini vererek yürürlükten kaldırdığı belgeyi "eski" yapar."""
+    rules = [d for d in docs if d["kategori"] == "yonetmelik_yonerge" and d["belge_tarihi"]]
+    for newer in rules:
+        for section in newer.get("bolumler", []):
+            for clause in REPEALED.findall(section["metin"]):
+                named, days = set(fold(re.sub(r"[^\w\s]", " ", clause)).split()), {x.isoformat() for x in _dates(clause)}
+                for old in rules:
+                    own = set(version_key(old["baslik"]).split()) - COMMON_WORDS
+                    if old["belge_tarihi"] in days and old["belge_tarihi"] < newer["belge_tarihi"] and own and own <= named:
+                        old["guncellik"], old["yeni_surum"] = "eski", newer.get("yeni_surum") or newer["id"]
+
+
 def label_documents(docs: list[dict], today: date) -> None:
     """Belgelere guncellik, yeni_surum, ayni_belge ve ana_belge alanlarını ekler (yerinde)."""
     now = current_academic_year(today)
@@ -146,7 +194,7 @@ def label_documents(docs: list[dict], today: date) -> None:
         if TIMELY_URL.search(d["url"]):
             when = date.fromisoformat(d["belge_tarihi"]) if d["belge_tarihi"] else None
             d["guncellik"], period = timely_label(d["url"], title, when, today)
-        elif period := academic_year(title):
+        elif period := academic_year(title) or d["gecerlilik_donemi"]:
             d["guncellik"] = "eski" if period < now else "guncel"
         d["gecerlilik_donemi"] = d["gecerlilik_donemi"] or period
 
@@ -162,6 +210,7 @@ def label_documents(docs: list[dict], today: date) -> None:
                                    if x is not d and x["belge_tarihi"] == d["belge_tarihi"]]
             else:
                 d["guncellik"], d["yeni_surum"] = "eski", newest["id"]
+    mark_repealed(docs)
 
     for d in docs:
         if d["degisiklik_belgesi"]:

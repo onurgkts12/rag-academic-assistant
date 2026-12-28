@@ -12,7 +12,7 @@ $python = "$root\.venv\Scripts\pythonw.exe"
 if ($Task -eq "weekly") {
     $name = "RAG Haftalik Guncelleme"; $arguments = "--log"; $hours = 2; $label = "her pazartesi 12:00"
 } else {
-    $name = "RAG Donem Basi Guncelleme"; $arguments = "--full --log"; $hours = 8; $label = "15 Eylul ve 15 Subat 12:00"
+    $name = "RAG Donem Basi Guncelleme"; $arguments = "--full --log"; $hours = 14; $label = "15 Eylul ve 15 Subat 12:00"
 }
 function Get-Job { Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue }
 

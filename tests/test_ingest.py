@@ -140,3 +140,27 @@ def test_page_and_url_dates_are_read():
     from backend.ingest.currency import url_date, written_date
     assert written_date("Tarih: 03 Ağustos 2018") == date(2018, 8, 3)
     assert url_date(EVENT) == date(2026, 4, 14) and url_date(ANNOUNCEMENT) is None
+
+
+def test_split_letters_are_composed():
+    from backend.ingest.readers import compose
+    assert compose({"metin": ["o\u0308g\u0306renci", 3, None]}) == {"metin": ["öğrenci", 3, None]}
+
+
+def test_directive_repealed_by_name_and_date_is_outdated():
+    from datetime import date
+
+    from backend.ingest.currency import label_documents
+
+    def directive(id_: str, title: str, when: str, text: str = "") -> dict:
+        return {"id": id_, "baslik": title, "url": "https://x.edu.tr/a.pdf", "kategori": "yonetmelik_yonerge", "tur": "pdf", "dil": "tr",
+                "belge_tarihi": when, "gecerlilik_donemi": None, "bolumler": [{"metin": text}]}
+    repeal = "30.12.2011 tarih, 2011/16 sayılı toplantıda onaylanan YANDAL Yönergesi yürürlükten kaldırılmıştır."
+    minor = directive("a", "YANDAL PROGRAMI YÖNERGESİ", "2011-12-30")
+    same_day = directive("b", "DİKEY GEÇİŞ YÖNERGESİ", "2011-12-30")
+    other_date = directive("c", "YANDAL YÖNERGESİ", "2013-01-01")
+    first = directive("d", "ÇİFT ANADAL VE YANDAL YÖNERGESİ", "2021-08-02", repeal)
+    latest = directive("e", "ÇİFT ANADAL VE YANDAL YÖNERGESİ", "2022-06-06", repeal)
+    label_documents([minor, same_day, other_date, first, latest], date(2026, 12, 28))
+    assert (minor["guncellik"], minor["yeni_surum"]) == ("eski", "e")
+    assert same_day["guncellik"] == other_date["guncellik"] == latest["guncellik"] == "guncel"
