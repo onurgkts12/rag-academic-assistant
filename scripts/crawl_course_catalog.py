@@ -87,13 +87,21 @@ def parse_curriculum(html: bytes | str) -> dict:
 
 
 def parse_course(html: bytes | str) -> dict:
-    """Ders ayrıntı sayfası -> başlık bilgileri, ayrıntı alanları ve tablolar."""
+    """Ders ayrıntı sayfası -> başlık bilgileri, ayrıntı alanları ve tablolar.
+
+    Üniversite dersin ayrıntısını girmemişse ("Kayıt Yok") ayrinti_var False döner.
+    """
     soup = BeautifulSoup(html, "lxml")
     head = soup.find(id="grdDers")
     if head is None:
         raise ValueError("Ders ayrıntı tablosu bulunamadı")
     rows = own_rows(head)
-    result: dict = {"ozet": dict(zip(cells(rows[0]), cells(rows[1]))), "ayrintilar": {}}
+    has_detail = len(rows) >= 2
+    result: dict = {
+        "ayrinti_var": has_detail,
+        "ozet": dict(zip(cells(rows[0]), cells(rows[1]))) if has_detail else {},
+        "ayrintilar": {},
+    }
 
     for label in soup.find_all("span", id=re.compile(r"^dlDers_.*Labelh_\d+$")):
         cell = label.find_parent("td")
@@ -182,7 +190,8 @@ def main() -> int:
         "indirme_tarihi": datetime.now().astimezone().isoformat(timespec="seconds"),
         "dersler": done,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Bitti: {len(done)} ders, {len(failed)} hata -> {out.relative_to(ROOT).as_posix()}")
+    empty = sum(not c["ayrinti_var"] for c in done)
+    print(f"Bitti: {len(done)} ders ({empty} tanesinin ayrıntısı girilmemiş), {len(failed)} hata -> {out.relative_to(ROOT).as_posix()}")
     return 1 if failed else 0
 
 

@@ -54,6 +54,12 @@ def test_course_reads_details_and_tables():
     assert course["haftalik_konular"] == []
 
 
+def test_course_without_record_is_marked_not_failed():
+    course = parse_course('<table id="grdDers"><tr><td>Kayıt Yok...</td></tr></table>')
+    assert course["ayrinti_var"] is False
+    assert course["ozet"] == {} and course["ayrintilar"] == {}
+
+
 @pytest.mark.parametrize("parse", [parse_course, parse_curriculum])
 def test_unexpected_page_raises(parse):
     with pytest.raises(ValueError):
