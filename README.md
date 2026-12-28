@@ -63,11 +63,19 @@ python scripts\crawl_site.py                 # tam tarama, kaldığı yerden dev
 
 Tarayıcı `robots.txt` kurallarını denetler, istekler arasında 1,5 saniye bekler ve giriş gerektiren sistemleri atlar. Toplanan belgeler repoya dahil değildir.
 
+## Metin çıkarma
+
+```bash
+python scripts/extract_text.py
+```
+
+İndirilen PDF, Word, Excel ve HTML dosyalarını yapısı korunmuş metne çevirir: yönetmelikler maddelere, takvimler tarihli kayıtlara ayrılır. Her belgeye güncellik etiketi (`guncel`, `eski`, `belirsiz`) verilir. Menüler ve tekrarlar temizlenir, kişi listesi içeren belgeler kapsam dışı bırakılır.
+
 ## Yol haritası
 
 - [x] Geliştirme ortamı
 - [ ] Veri toplama (son kontroller)
-- [ ] Metin çıkarma ve temizleme
+- [x] Metin çıkarma ve temizleme
 - [ ] Test seti
 - [ ] Baseline: RAG'siz LLM ve temel RAG
 - [ ] Chunking, embedding, retrieval ve reranking deneyleri

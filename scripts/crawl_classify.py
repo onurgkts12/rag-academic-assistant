@@ -1,6 +1,7 @@
 """Kategori / karar önerisi: sadece URL yolu ve başlığa bakar (içeriğe bakmaz)."""
 import re
 import unicodedata
+from urllib.parse import unquote
 
 KATEGORILER = [
     "yonetmelik_yonerge", "akademik_takvim", "bolum_ders_icerigi", "ogrenci_isleri",
@@ -38,7 +39,15 @@ KURALLAR = [
     (r"akademik-kadro|akademisyen|ozgecmis|kadro|faculty-member|atama|ilan|ihale|bap\b|proje", "personel_akademik"),
 ]
 
+DEPO_KLASORLERI = re.compile(r"/(?:default-document-library|form-kutuphanesi|librariesprovider\d+)(?=/)", re.I)
+
 HARIC_KALIPLARI = [
+    (r"danisma[-_ ]*kurul(?:u|lari)[-_ ]*.*(?:toplanti|tutanak|tutanag)", "danışma kurulu tutanağı"),
+    # Kişi adı içeren listeler: kişisel veri, bilgi tabanına alınmaz
+    (r"(?:ogrenci|aday|asil|yedek|kazanan|basvuru|sinav|katilimci)[-_ ]*(?:isim[-_ ]*)?liste|appointment[-_ ]*list|student[-_ ]*list|"
+     r"on[-_ ]*degerlendirme|degerlendirme[-_ ]*(?:tablosu|sonuc)|nihai[-_ ]*degerlendirme|yerlestirme[-_ ]*sonuc|"
+     r"sonuc[-_ ]*(?:liste|tablo)|kazananlar", "kişi listesi (kişisel veri)"),
+    (r"oz[-_ ]*degerlendirme[-_ ]*rapor|bildiri[-_ ]*(?:ozet|kitab)|abstract[-_ ]*book|teknik[-_ ]*sartname|ilan no", "rapor/bildiri/şartname"),
     (r"ihale|atama|akademik-kadro-ilan|personel-alim|bap\b|bilimsel-arastirma-proje|basin-kiti|basin-bulten", "personel/BAP/ihale/basın"),
     (r"/haberler/(19|20)\d\d|/news/(19|20)\d\d|arsiv|archive", "eski haber arşivi"),
     (r"akademik-kadro|akademisyen", "akademik personel listesi"),
@@ -54,6 +63,8 @@ DAHIL_KATEGORILER = {
 
 def siniflandir(url: str, baslik: str = "", anchor: str = "") -> tuple[str, str, str]:
     """-> (onerilen_kategori, onerilen_karar, gerekce)"""
+    # Türkçe karakterler adreste kodlu gelir (%C4%B0hale); dosya deposu klasörleri konu bildirmez
+    url = DEPO_KLASORLERI.sub("/", unquote(url))
     metin = _fold(f"{url} {baslik} {anchor}")
     yol = _fold(re.sub(r"^https?://[^/]+", "", url))
 
