@@ -14,6 +14,7 @@ from backend.retrieval.scope import asked_programs, asks_graduate, is_graduate, 
 
 # Ad kuralı: <embedding>_<chunking>
 COLLECTION = "bge-m3_structure-1600"
+CLAUSE_COLLECTION = "bge-m3_clause-500"  # deney: maddeler fıkra ve bentlere bölünür
 KEYWORD_WEIGHT = 0.15  # ölçüm: eval/RESULTS.md
 OUTDATED_PENALTY = 0.05  # aynı konuda güncel belge varsa eskisinin önüne geçsin
 YEARLY_PENALTY = 0.02    # eskidikçe daha geriye düşer
@@ -77,7 +78,8 @@ def rank(hits: list[dict], limit: int, per_document: int = 4, today: date | None
     return result[:limit]
 
 
-def search(question: str, limit: int = 6, collection: str = COLLECTION, keyword_weight: float = KEYWORD_WEIGHT) -> list[dict]:
+def search(question: str, limit: int = 6, collection: str = COLLECTION, keyword_weight: float = KEYWORD_WEIGHT,
+           per_document: int = 4) -> list[dict]:
     """Anlam ve kelime aramasını birleştirir. keyword_weight=0 yalnızca vektör araması yapar."""
     qdrant, vector = client(), embed([question])[0]
     points = qdrant.query_points(collection, query=vector, limit=limit * 10, with_payload=True).points
@@ -87,6 +89,6 @@ def search(question: str, limit: int = 6, collection: str = COLLECTION, keyword_
     if extra:
         points += qdrant.query_points(collection, query=vector, limit=len(extra), with_payload=True,
                                       query_filter=Filter(must=[HasIdCondition(has_id=list(extra))])).points
-    return rank([{**p.payload, "benzerlik": p.score, "kelime": keyword_weight * words.get(p.id, 0)} for p in points], limit,
+    return rank([{**p.payload, "benzerlik": p.score, "kelime": keyword_weight * words.get(p.id, 0)} for p in points], limit, per_document,
                 penalize=not asks_about_past(question, date.today()), question_language=language(question),
                 year=asked_academic_year(question), question=question)

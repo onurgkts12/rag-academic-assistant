@@ -78,7 +78,7 @@ def test_runaway_thinking_and_foreign_script_are_handled(monkeypatch):
                     {"content": "Ortalama 3,00 [1].", "bitis": "stop"}])
     used_thinking = []
     source |= {"puan": 0.9, "belge": "A", "url": "https://x.edu.tr/a"}
-    monkeypatch.setattr(module, "search", lambda q, n: [source])
+    monkeypatch.setattr(module, "search", lambda q, n, collection: [source])
     monkeypatch.setattr(module, "chat", lambda messages, think: used_thinking.append(think) or next(replies))
     monkeypatch.setattr(module, "add_quotes", lambda *a: None)
     result = module.answer("Ortalama?")

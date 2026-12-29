@@ -6,6 +6,10 @@ from urllib.parse import unquote, urlsplit
 MAX_CHARS = 1600
 OVERLAP = 200
 MIN_CHARS = 40
+CLAUSE_CHARS = 500  # "clause" yönteminde bir parçadaki kuralların toplam uzunluğu
+CLAUSE_CALENDAR_CHARS = 350
+# "(2) Öğrenci", "f) Öğrenci" gibi fıkra ve bent başları; PDF'lerde satır ortasında da kalabiliyor
+CLAUSE_START = re.compile(r"\n+|(?<=[.;:])\s+(?=(?:\(\d{1,2}\)|\d{1,2}\)|[a-zçğıöşü]\))\s*[A-ZÇĞİÖŞÜ])")
 CATALOG_URL = "https://obs.dogus.edu.tr/oibs/bologna/"
 MAX_PROGRAMS = 8  # ortak derste adı yazılan program sayısı
 CARRIED = ("url", "kategori", "tur", "dil", "guncellik", "gecerlilik_donemi", "belge_tarihi", "yeni_surum")
@@ -61,6 +65,27 @@ def split_text(text: str, limit: int = MAX_CHARS, overlap: int = OVERLAP) -> lis
     return chunks
 
 
+def split_clauses(text: str, limit: int = CLAUSE_CHARS) -> list[str]:
+    """Maddeyi fıkra ve bent sınırından böler; benzer kurallar aynı parçada karışmasın.
+
+    "Başvuru koşulları;" gibi bir giriş cümlesi, altındaki bentlerin her parçasında yinelenir.
+    """
+    if len(text) <= limit:
+        return [text]
+    chunks, current, intro = [], [], ""
+    for clause in filter(None, (c.strip() for c in CLAUSE_START.split(text))):
+        if re.match(r"\(\d{1,2}\)", clause):
+            intro = ""
+        if current and sum(map(len, current)) + len(current) + len(clause) > limit:
+            chunks.append("\n".join(current))
+            current = [intro] if intro else []
+        if clause.endswith((":", ";")) and re.match(r"\(\d{1,2}\)", clause) and len(clause) <= 200:
+            intro = clause
+        current.append(clause)
+    chunks.append("\n".join(current))
+    return [part for chunk in chunks for part in split_text(chunk)]
+
+
 def _chunk(doc: dict, order: int, place: str | None, text: str, pages=None, article=None) -> dict:
     context = page_context(doc["url"]) if doc.get("tur") == "html" else None
     heading = " > ".join(filter(None, (context, doc["baslik"], place)))
@@ -78,7 +103,8 @@ def _place(section: dict) -> str | None:
     return section.get("baslik")
 
 
-def chunk_document(doc: dict) -> list[dict]:
+def chunk_document(doc: dict, clauses: bool = False) -> list[dict]:
+    """clauses=True: maddeler fıkra ve bentlere, takvimler birkaç satırlık parçalara bölünür."""
     pieces: list[tuple] = []  # (yer, metin, sayfalar, madde)
     calendar: list[dict] = []
     loose: list[dict] = []    # aynı başlık altında birleştirilecek kısa bölümler
@@ -87,7 +113,7 @@ def chunk_document(doc: dict) -> list[dict]:
         if calendar:
             text = "\n".join(f"{s['tarih']}: {s['metin']}" for s in calendar)
             pages = [calendar[0]["sayfalar"][0], calendar[-1]["sayfalar"][1]] if calendar[0].get("sayfalar") else None
-            pieces.extend(("Takvim", part, pages, None) for part in split_text(text, 1000, 0))
+            pieces.extend(("Takvim", part, pages, None) for part in split_text(text, CLAUSE_CALENDAR_CHARS if clauses else 1000, 0))
             calendar.clear()
         if loose:
             place = _place(loose[0])
@@ -105,7 +131,7 @@ def chunk_document(doc: dict) -> list[dict]:
             calendar.append(s)
         elif s["tip"] == "madde":
             flush()
-            pieces.extend((_place(s), part, s.get("sayfalar"), s["madde"]) for part in split_text(s["metin"]))
+            pieces.extend((_place(s), part, s.get("sayfalar"), s["madde"]) for part in (split_clauses if clauses else split_text)(s["metin"]))
         else:
             if calendar or sum(len(x["metin"]) for x in loose) + len(s["metin"]) > MAX_CHARS:
                 flush()
