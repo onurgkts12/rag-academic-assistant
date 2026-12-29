@@ -209,3 +209,9 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 
 **Sonuç:** Cevabı olan 88 soruda 6 parça 66, 10 parça 72 tam doğru; yanlış bilgi içeren cevap 18'e karşı 11. Kural gereği 10 parça kaldı (p = 0,18; fark kesin kanıtlanmış değil).
 **Öğrenilen:** Aynı 10 parçalı cevaplar ikinci kez, kör puanlandığında 106 sorunun 7'sinde puan değişti. Birkaç soruluk farklar yorumlanırken bu pay hesaba katılmalı.
+
+## 29.12.2026: Önerilen örnekleme ayarları denemesi
+
+**Neden:** Tekrarlanabilirlik için sıcaklık 0 kullanılıyordu. Qwen3 belgesi düşünme açıkken bunu önermiyor (performans kaybı, tekrar döngüsü); önerilen: sıcaklık 0,6, top_p 0,95, top_k 20. Bu ayar hiç ölçülmemişti.
+**Ölçüm planı (sonuç görülmeden yazıldı):** Geliştirme setinin 106 sorusu `--seed 1` ile bir kez cevaplanır, 10 parçalı sıcaklık 0 cevaplarıyla ayar adı gizlenerek birlikte puanlanır. Düzeltme adımları sıcaklık 0'da kalır.
+**Karar kuralı:** Tam doğru sayısı daha yüksekse ve yanlış bilgi artmamışsa iki tohumla daha tekrarlanır; ortalaması da yüksekse ayar değişir. Yoksa sıcaklık 0 kalır.
