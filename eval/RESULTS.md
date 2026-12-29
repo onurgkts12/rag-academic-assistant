@@ -260,3 +260,15 @@ Yalnızca 10 parçayla doğru: s010, s023, s029, s041, s058, s061, s071, s075, s
 **Karar:** Önceden yazılan kurala göre 10 parça kaldı. Yön 10 parçadan yana, ama fark rastlantıyla da açıklanabilir.
 **Puanlamanın tutarlılığı:** 10 parçalı aynı cevaplar daha önce ayar adı bilinerek 71 doğru almıştı, kör puanlamada 72 aldı; 106 sorunun 7'sinde puan değişti (s002, s016, s025, s060, s063, s076, s080). Bu büyüklükte farklar yalnızca puanlamadan da doğabilir.
 Sınırlar: puanlar tek kişi tarafından verildi ve onaylanmadı. Düzeltmeler bu setin hatalarına bakılarak ve 10 parçayla yapıldı; bu, 10 parçanın lehine olabilir.
+
+### Deneme: Qwen3'ün önerdiği örnekleme ayarları (29.12.2026, geliştirme seti, küçük test, taslak)
+
+Sıcaklık 0 yerine 0,6 (top_p 0,95, top_k 20; `python eval/answers.py --seed 1`). Diğer her şey aynı. Puanlar ayar bilinerek verildi.
+
+| Grup | Soru | Sonuç |
+|---|---|---|
+| Sıcaklık 0 ile kusurlu olanlar | 17 | 6'sı düzeldi (s031, s033, s056, s060, s076, s099) |
+| Sıcaklık 0 ile doğru olanlardan rastgele 20 | 20 | 3'ü bozuldu (s010, s023, s078) |
+
+Bozulma oranı 72 doğru cevaba oranlanırsa yaklaşık 11 soru eder; düzelen 6'dan fazla. **Karar: sıcaklık 0 kaldı**, 106 soruluk ölçüm yapılmadı.
+Sınır: 20 soruluk örnek küçük. Bozulanlardan yalnızca s078'de ana cevap kendisiyle çelişiyor; s010 ve s023'te ana cevap doğru, yanına yanlış bilgi eklenmiş. Ayarın kesin olarak zararlı olduğu değil, yararının görülmediği söylenebilir.
