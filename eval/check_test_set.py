@@ -1,7 +1,8 @@
 """Test setini denetler: her alıntı kaynak belgede birebir geçmeli, cevapsız soruların kaynağı olmamalı.
 
 Kullanım:
-    python eval/check_test_set.py
+    python eval/check_test_set.py                       geliştirme seti
+    python eval/check_test_set.py eval/final_set.json   final seti; geliştirme setiyle ortak soru ve alıntı da aranır
 """
 import json
 import re
@@ -50,6 +51,16 @@ def problems(items: list[dict], load) -> list[str]:
     return found
 
 
+def overlaps(items: list[dict], other: list[dict]) -> list[str]:
+    """Final setinde, geliştirme setinde de bulunan soru veya alıntı olmamalı."""
+    questions = {norm(q["soru"]).lower() for q in other}
+    quotes = {(s["belge_id"], norm(s["alinti"])) for q in other for s in q["kaynaklar"]}
+    found = [f"{q['id']}: soru öbür sette de var" for q in items if norm(q["soru"]).lower() in questions]
+    return found + [f"{q['id']}: alıntı öbür sette de var: {s['alinti'][:70]}"
+                    for q in items for s in q["kaynaklar"]
+                    if any(d == s["belge_id"] and (norm(s["alinti"]) in a or a in norm(s["alinti"])) for d, a in quotes)]
+
+
 def load_course(program_id: str, code: str) -> dict | None:
     """Ders kataloğundaki dersin aramada kullanılan metinleri."""
     path = COURSES / f"program_{program_id}.json"
@@ -69,8 +80,11 @@ def load_document(doc_id: str) -> dict | None:
 
 
 def main() -> int:
-    items = json.loads(TEST_SET.read_text(encoding="utf-8"))
+    path = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else TEST_SET
+    items = json.loads(path.read_text(encoding="utf-8"))
     found = problems(items, load_document)
+    if path != TEST_SET:
+        found += overlaps(items, json.loads(TEST_SET.read_text(encoding="utf-8")))
     print(f"{len(items)} soru", dict(Counter(q["tur"] for q in items)))
     print("\n".join(found) or "Sorun yok")
     return 1 if found else 0

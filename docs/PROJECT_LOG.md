@@ -84,3 +84,84 @@ Tek örnektir; genel karşılaştırma bütün test setiyle yapılacak.
 | Düzey ve birim önceliği | %84, eklendi. Lisansüstü ağırlığı 0,10 olunca iki soru geriledi, bu yüzden 0,05 seçildi |
 | Modele 15 parça vermek | Arama isabeti artıyor (%86) ama 18 soruluk denemede cevaplar iyileşmedi, ortanca süre 29'dan 47 saniyeye çıktı. **6 parçada kalındı** |
 | Reranking (bge-reranker-v2-m3) | En iyi ayarda %78, soru başına yaklaşık 16 saniye ek süre. Kazanç küçük olduğu için **eklenmedi** |
+
+## 29.12.2026: Bütün test setiyle cevap ölçümü (taslak)
+
+- RAG 88 sorunun 60'ını (%68), aynı model belgesiz 8'ini (%9) tam doğru cevapladı. Yanlış bilgi içeren cevap %62'den %27'ye indi. Puanlar henüz onaylanmadı.
+- Cevabı olmayan sorularda fark çıkmadı (ikisi de 15/18). RAG'in kazancı bilinmeyeni söylemekte değil, var olan bilgiyi doğru vermekte.
+- Test setinde onaylanmamış 86 sorunun 68'inde beklenen cevap kaynağıyla karşılaştırıldı, yanlış bulunmadı. İki soruda belirsizlik var: s028 (yönergedeki "aile sporcu indirimleri" ifadesi) ve s029 (isteğe bağlı hazırlık istisnası).
+
+| Bulunan hata türü | Örnek |
+|---|---|
+| Doğru madde bulundu, içindeki yanlış kural seçildi | s016: çift anadal için yandalın yarıyıl sınırı; s031: 36 yerine 45 AKTS; s078: yasak olan derse "evet" |
+| Takvimde komşu satırın tarihi alındı | s024: başvuru yerine sonuç ilanı; s030: başvuru yerine kayıt tarihi (başvuru satırı aramada gelmedi) |
+| Kural yanlış öğrenci grubuna bağlandı | s075: hazırlık sınıfının kesintisi; s012 ve s027: "yalnızca lisansüstü" |
+| Bilgi birkaç belgeye dağılınca eksik kaldı | s058, s062, s068 |
+
+Mevcut değer denetimi bu hataların hiçbirini yakalamadı: yazılan sayı veya tarih kaynakta gerçekten geçiyor, ama başka bir kurala ait.
+
+**Hata nedeni:** 28 kusurlu cevabın 17'sinde doğru metin modelin önündeydi. Aynı model yalnızca doğru parçayla 17 sorunun 14'ünü doğru cevapladı.
+Yani asıl sorun modelin bilgisi değil, benzer ama ilgisiz parçaların onu yanıltması. Planlanan ilk deneme: cevaptan önce ilgili parçaları seçtirmek.
+
+**Deneme, eklenmedi:** Cevaptan önce ilgili parçaları seçtirmek doğruluğu artırmadı (60'tan 61'e, 88 soru). 11 soru düzeldi, 10 soru bozuldu. Küçük model seçerken de hata yapıyor ve gereken metni bazen eliyor.
+Kalan hataların bir bölümü tek parçanın içindeki benzer kurallardan geliyor (s016, s022, s031). Yalnızca hatalı soruların ağırlıkta olduğu bir grupla ölçmek yanıltıcı çıktı; karar bütün setle verilmeli.
+Ek bulgu: değer düzeltme adımı bir cevaba kendi talimatından bir cümle karıştırdı (s072), henüz düzeltilmedi.
+
+**Deneme, eklenmedi:** Maddeleri fıkra ve bentlere bölmek (12 parça) doğruluğu 60'tan 68'e çıkardı, ama aynı uzunlukta metin alan mevcut dizin 69'a çıktı. Küçük parçaların kendi katkısı görülmedi. Kontrol koşusu olmasaydı kazanç yanlış nedene bağlanacaktı.
+**Karar:** Modele 6 yerine 10 parça veriliyor. Doğru cevap 60'tan 69'a (88 soru), yanlış bilgi içeren cevap 24'ten 15'e indi; ortanca süre 18 saniyeden 23 saniyeye çıktı. Deney dizini karşılaştırma için duruyor, sistem onu kullanmıyor.
+Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s059, s062, s068, s079.
+
+## 29.12.2026: Final seti taslağı
+
+**Neden:** Modele 10 parça verme kararı, geliştirme setinin (`eval/test_set.json`) sonuçlarına bakılarak alındı. Aynı set artık tarafsız bir sonuç vermez.
+**Yapılan:** `eval/final_set.json` için 36 soru yazıldı: 14 doğrudan, 9 çok parçalı, 5 yorum, 2 güncellik, 6 cevapsız. Sorular sistem çalıştırılmadan, yalnızca belgelerden yazıldı. Hepsi onay bekliyor.
+**Denetim:** Bütün alıntılar belgelerde birebir bulundu, geliştirme setiyle ortak soru veya alıntı yok. `eval/check_test_set.py` artık dosya adı alıyor ve bu ortaklığı da arıyor.
+**Kural:** Final seti onaylanmadan ölçülmeyecek, sonucuna bakılarak ayar değiştirilmeyecek.
+**Sınır:** Soruları yazan, sistemin hatalarını da biliyordu; konu seçimi tam tarafsız sayılmaz. 36 soru küçük farkları göstermeye yetmez.
+
+## 29.12.2026: Final seti ölçümü (taslak)
+
+- RAG 30 sorunun 18'ini (%60), aynı model belgesiz hiçbirini tam doğru cevapladı. Geliştirme setindeki %78 tekrarlanmadı; raporlanacak sonuç final setininki.
+- En sık hata: ana cevap doğru, yanına başka bir gruba veya döneme ait kural ekleniyor (f014 doktora kuralı, f024 dışarıdan gelen öğrencinin ücreti, f015 güz yerine bahar tarihleri).
+- f017 ve f015'te gereken metnin bir kısmı aramada gelmedi. Model f017'de "üst sınır belirtilmemiş" dedi; eksik metni "kural yok" diye yorumladı.
+- Yeni bulgu: Tez Kılavuzu 2026 ile Lisansüstü Yönetmeliği tez izleme komitesinin kişi sayısında çelişiyor (dört ve üç). Set hazırlanırken yapılan çelişki taraması bunu kaçırdı. Sistem de çelişkiyi bildirmiyor.
+- Bu set artık görüldü. Bundan sonraki ayarlar için kullanılmayacak; yeni bir iyileştirmenin bağımsız kanıtı için yeni sorular gerekir.
+
+## 29.12.2026: Doğruluğu artırma araştırması
+
+| Çalışma | Bulgu | Bize etkisi |
+|---|---|---|
+| Heihe Üniversitesi, öğrenci yönetmelikleri, 4-9B modeller (doi.org/10.47772/IJRISS.2026.101200166) | Hibrit arama + reranker + madde bazlı parça; cevaplanabilir sorularda 0,88-0,93. 19 seçilmiş belge | Mimari bizimkiyle aynı; en belirgin fark belge sayısı (bizde 3.043) |
+| RAGTurk, Türkçe (arXiv 2602.03652) | Reranker + komşu parça + sıralama 78,7'den 84,6'ya; altı modülü üst üste koymak 79,6'da kaldı | Tek tek ekle, ölç |
+| The Distracting Effect (arXiv 2505.06914) | Konuya yakın ama ilgisiz parçalar, doğru metin varken de doğruluğu düşürüyor | Bizim en sık hatamız |
+| LLMQuoter (arXiv 2501.05554) | Yalnızca doğru alıntı verilince 3B model %58'den %83'e; alıntıyı seçen model ayrıca eğitilmiş | Eğitimsiz seçim bizde kazandırmadı |
+
+- Heihe yarım doğruya 0,5 puan veriyor. Aynı hesapla bizim sonuç geliştirme setinde 0,88, final setinde 0,75. Puanlayan ve sorular farklı olduğu için bire bir kıyas değil.
+- Reranker daha önce denendi: aramada 1 soru kazandırdı, soru başına yaklaşık 16 saniye ekledi. Cevap doğruluğuna etkisi ölçülmedi.
+- Final setinde doğru cevapların ortanca uzunluğu 208, kusurluların 530 karakter. Uzun cevaplarda sorulmayan ekler hata getiriyor olabilir; soru zorluğu da etkili olabileceği için neden-sonuç kanıtı değil.
+
+## 29.12.2026: Yanlış kapsam etiketi
+
+**Sorun:** Burs Yönergesi bütün öğrencileri kapsıyor, ama dosyası enstitünün sitesinde durduğu için modele "yalnızca lisansüstü" diye veriliyordu. Model de "%30 başarı bursu lisansüstü içindir" yazıyordu (s012). Kapsam, dosyanın durduğu siteden çıkarılıyordu.
+**Çözüm:** Başlığı "Doğuş Üniversitesi ... Yönergesi/Yönetmeliği" olan ve birim adı geçmeyen belge, hangi sitede dursa da üniversite geneli sayılıyor. Beş belgenin etiketi değişti.
+**Sonuç:** 3 cevap düzeldi (s012, s027, s079), 1 cevap bozuldu (s025); cevapsız sorulardan s089 da düzeldi.
+
+## 29.12.2026: Kısa cevap kuralı (kazandırmadı)
+
+**Deneme:** Sistem mesajına "yalnızca sorulanı cevapla" kuralı eklendi, 106 sorunun tamamı ölçüldü.
+**Sonuç:** 8 cevap düzeldi, 8 cevap bozuldu. Sorulmayan yanlış ekler azaldı (s033, s063, s077); buna karşılık model koşulları kısaltırken hata yaptı (s027 "ücretlidir", s072 "en fazla 6 yarıyıl", s075 bahar ücreti).
+**Karar:** Seçenek kodda duruyor (`--concise`), varsayılan kapalı.
+
+## 29.12.2026: Source verification ön denemesi (kazandırmadı)
+
+**Deneme:** `backend/generation/check.py`, kayıtlı cevabı cümlelere bölüyor ve `qwen3:8b`'ye atıf yapılan kaynaklarla karşılaştırtıyor. Desteklenmeyen ek cümleler siliniyor, ilk cümle yalnızca bildiriliyor.
+
+| Yöntem | Sonuç |
+|---|---|
+| Her cümleye gerekçe, düşünmesiz (6 kusurlu cevap) | Cevap başına 11-21 sn; 4 cevapta hiçbir hata bulmadı |
+| Yalnızca hatalı cümleler, düşünmesiz (14 cevap) | 2-10 sn; doğru cümleleri de hatalı saydı (s001, s002, s067, s071) |
+| Yalnızca hatalı cümleler, düşünmeli (7 kusurlu, 4 doğru cevap) | Ortanca 31 sn; kusurlu cevapların hiçbiri tam düzelmedi, 4 doğru cevabın 2'sinden doğru cümle sildi |
+
+**Ayrıntı:** Düşünmeli yöntem s031'de ana cevabın hatalı olduğunu bildirdi. s033'te yanlış cümleyi buldu, ama yanında üç doğru cümleyi de sildi. s025, s062, s067 ve s099'daki hataları kaçırdı.
+**Karar:** Adım cevap akışına bağlanmadı. Cevabı yazan küçük model kendi hatasını güvenilir biçimde bulamadı.
+**Sınır:** Örnek küçük ve cevaplar seçilerek alındı; tüm set ölçülmedi. Kontrole yalnızca atıf yapılan kaynaklar verildi, yanlış atıfta doğru cümle de desteksiz görünebilir.

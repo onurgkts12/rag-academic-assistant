@@ -194,3 +194,5 @@ Karşılaşılan sorunlar, çözümler ve denemeler: [docs/PROJECT_LOG.md](docs/
 | Qdrant | Hibrit aramayı destekler, Docker ile kolay kurulur |
 | bge-m3 | Çok dilli, 1024 boyutlu vektör üretir |
 | Ollama ile yerel LLM | API maliyeti yok, deneyler aynı modelle tekrarlanabilir |
+| Modele 6 yerine 10 parça vermek | 88 soruda tam doğru cevap 60'tan 69'a (%78) çıktı; ayarda kullanılmamış 30 soruda 18 (%60) (taslak puanlama, `eval/RESULTS.md`) |
+| Kapsamı dosyanın durduğu siteden değil, belge başlığından okumak | Enstitü sitesinde duran genel Burs Yönergesi "yalnızca lisansüstü" sanılıyordu; düzeltmeyle 88 soruda doğru cevap 69'dan 71'e çıktı (taslak puanlama) |
