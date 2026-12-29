@@ -206,3 +206,6 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 **Neden:** Son ölçümde parça sayısı ile düzeltmeler birlikte değişmişti; hangisinin etkili olduğu bilinmiyor.
 **Ölçüm planı (sonuç görülmeden yazıldı):** Geliştirme setinin 106 sorusu, bütün düzeltmeler açıkken 6 parçayla yeniden cevaplanır; 10 parçalı cevaplar önceki ölçümden alınır. İki cevap ayar adı gizlenerek puanlanır.
 **Karar kuralı:** 6 parçanın tam doğru sayısı en az 10 parçanınki kadarsa ve yanlış bilgi içeren cevabı daha fazla değilse 6'ya dönülür (daha hızlı ve sade); yoksa 10 kalır.
+
+**Sonuç:** Cevabı olan 88 soruda 6 parça 66, 10 parça 72 tam doğru; yanlış bilgi içeren cevap 18'e karşı 11. Kural gereği 10 parça kaldı (p = 0,18; fark kesin kanıtlanmış değil).
+**Öğrenilen:** Aynı 10 parçalı cevaplar ikinci kez, kör puanlandığında 106 sorunun 7'sinde puan değişti. Birkaç soruluk farklar yorumlanırken bu pay hesaba katılmalı.

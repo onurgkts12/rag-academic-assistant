@@ -241,3 +241,22 @@ Hiç kullanılmamış 40 soru, ölçümden önce onaylandı ve commit edildi (`e
 **Düzeltmelerin etkisi doğrulanmadı:** g007 ve g018 düzeldi; g015, g023, g026, g029 ve g032 bozuldu (p = 0,45). Fark rastlantı olabilir; iyileşme de kötüleşme de kanıtlanmış sayılmaz. Birden çok değişiklik birlikte ölçüldüğü için hangisinin etkili olduğu bu tablodan çıkmaz.
 Şimdiki sürümün 10 kusurlu cevabının 7'sinde bütün alıntılar modelin önündeydi (g006, g015, g023, g028, g029, g032, g033).
 Sınırlar: puanlar tek kişi tarafından verildi ve onaylanmadı. Düz LLM kaynak göstermediği için gizlemeye rağmen tanınabiliyordu. g029'da önceki sürümün içeriği doğru, ama cevap Türkçe soruya İngilizce geldi; doğru sayıldı. "Önemli Tarihler" sayfasının önceki güncellik etiketi, kayıtlardaki değerle elle geri kuruldu.
+
+### 6 ve 10 parça, bütün düzeltmeler açıkken (29.12.2026, geliştirme seti, taslak)
+
+106 soru 6 parçayla yeniden cevaplandı; 10 parçalı cevaplar önceki ölçümden alındı (metni değişen sorularda en son cevap). İki cevap ayar adı gizlenip karıştırılarak puanlandı, adlar açıldıktan sonra puan değiştirilmedi (`answer_grades.json`: `rag_6_kor`, `rag_10_kor`).
+
+| Cevabı olan 88 soru | 6 parça | 10 parça |
+|---|---|---|
+| Doğru | 66 (%75) | 72 (%82) |
+| Kısmen doğru | 16 | 14 |
+| Yanlış | 6 | 2 |
+| En az bir yanlış bilgi | 18 (%20) | 11 (%13) |
+| Cevabı olmayan 18 soruda doğru | 15 | 17 |
+| Bütün alıntılar modele ulaştı | 74 | 77 |
+| Ortanca / en uzun süre (106 soru) | 17 / 75 sn | 20,6 / 70 sn |
+
+Yalnızca 10 parçayla doğru: s010, s023, s029, s041, s058, s061, s071, s075, s078, s097. Yalnızca 6 parçayla doğru: s033, s056, s060, s076 (işaret testi p = 0,18).
+**Karar:** Önceden yazılan kurala göre 10 parça kaldı. Yön 10 parçadan yana, ama fark rastlantıyla da açıklanabilir.
+**Puanlamanın tutarlılığı:** 10 parçalı aynı cevaplar daha önce ayar adı bilinerek 71 doğru almıştı, kör puanlamada 72 aldı; 106 sorunun 7'sinde puan değişti (s002, s016, s025, s060, s063, s076, s080). Bu büyüklükte farklar yalnızca puanlamadan da doğabilir.
+Sınırlar: puanlar tek kişi tarafından verildi ve onaylanmadı. Düzeltmeler bu setin hatalarına bakılarak ve 10 parçayla yapıldı; bu, 10 parçanın lehine olabilir.

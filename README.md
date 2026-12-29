@@ -194,6 +194,6 @@ Karşılaşılan sorunlar, çözümler ve denemeler: [docs/PROJECT_LOG.md](docs/
 | Qdrant | Hibrit aramayı destekler, Docker ile kolay kurulur |
 | bge-m3 | Çok dilli, 1024 boyutlu vektör üretir |
 | Ollama ile yerel LLM | API maliyeti yok, deneyler aynı modelle tekrarlanabilir |
-| Modele 6 yerine 10 parça vermek | 88 soruda tam doğru cevap 60'tan 69'a (%78) çıktı; ayarda kullanılmamış 30 soruda 18 (%60); ikinci final setinde 6 parçalı önceki sürüm 26/33, 10 parçalı sürüm 23/33, yani kazanç doğrulanmadı (taslak puanlama, `eval/RESULTS.md`) |
+| Modele 6 yerine 10 parça vermek | 88 soruda tam doğru cevap 60'tan 69'a (%78) çıktı; ayarda kullanılmamış 30 soruda 18 (%60); ikinci final setinde 6 parçalı önceki sürüm 26/33, 10 parçalı sürüm 23/33, yani kazanç orada doğrulanmadı; yalnızca parça sayısı değiştirilen kör karşılaştırmada 88 soruda 6 parça 66, 10 parça 72 doğru (p = 0,18), 10 kaldı (taslak puanlama, `eval/RESULTS.md`) |
 | Kapsamı dosyanın durduğu siteden değil, belge başlığından okumak | Enstitü sitesinde duran genel Burs Yönergesi "yalnızca lisansüstü" sanılıyordu; düzeltmeyle 88 soruda doğru cevap 69'dan 71'e çıktı (taslak puanlama) |
 | Takvim parçalarına dönem ve düzey yazmak, yerine yenisi gelen belgeyi göstermemek | Aynı işlem her dönem yinelendiği için model tarihleri karıştırıyordu |
