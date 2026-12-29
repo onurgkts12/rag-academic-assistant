@@ -178,3 +178,11 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 **Ara sonuç:** İlk iki düzeltmeden sonra s069 bozuldu (bahar yerine yaz tarihleri); dönem başlıkları eklenince düzeldi.
 **Sonuç:** s024'ün tarihleri ve s030 düzeldi, toplam doğru sayısı 71'de kaldı. Düzeltmeler veri hatası giderdiği için kalıyor.
 **Denendi, eklenmedi:** Birbirine çok benzeyen parçaları ayıklamak. 75'ten fazla sorunun metnini değiştirdi, aramada ek kazanç getirmedi.
+
+## 29.12.2026: İkinci final seti taslağı
+
+**Neden:** İlk final seti görüldü ve hataları incelendi; düzeltmelerin etkisi onunla tarafsız ölçülemez.
+**Yapılan:** Hiç kullanılmamış 40 soru yazıldı (`eval/final_set_2.json`): 15 doğrudan, 10 çok parçalı, 6 yorum, 2 güncellik, 7 cevapsız. Sorular sistem çalıştırılmadan, yalnızca belgelerden yazıldı. `check_test_set.py` artık öbür bütün setlerle ortak soru ve alıntı arıyor.
+**Elenen sorular:** Türkçe düzeyi (yönerge B2, enstitü sayfası C1 istiyor), hazırlık sınıfının kampüsü ve ikamet izni süresi. Belgeler bu konularda birbirinden farklı bilgi veriyor.
+**Durum:** 40 soru onaylandı ve ölçümden önce donduruldu.
+**Ölçüm planı (ölçümden önce yazıldı):** Üç sistem 40 soruyu birer kez cevaplar: önceki sürüm (`9b1c516`: 6 parça, eski kapsam etiketi ve eski takvim dizini), şimdiki sürüm (10 parça ve düzeltmeler), belgesiz düz LLM. Üçünde de `qwen3:8b`. Cevaplar sistem adı gizlenip karıştırılarak puanlanır. Sonuca göre soru veya ayar değiştirilmez.

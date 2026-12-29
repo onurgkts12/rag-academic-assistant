@@ -2,7 +2,7 @@
 
 Kullanım:
     python eval/check_test_set.py                       geliştirme seti
-    python eval/check_test_set.py eval/final_set.json   final seti; geliştirme setiyle ortak soru ve alıntı da aranır
+    python eval/check_test_set.py eval/final_set.json   final seti; öbür setlerle ortak soru ve alıntı da aranır
 """
 import json
 import re
@@ -17,6 +17,7 @@ from backend.ingest.chunking import chunk_courses  # noqa: E402
 DOCS = ROOT / "data" / "processed" / "documents"
 COURSES = ROOT / "data" / "processed" / "courses"
 TEST_SET = ROOT / "eval" / "test_set.json"
+SETS = [TEST_SET, ROOT / "eval" / "final_set.json", ROOT / "eval" / "final_set_2.json"]
 TYPES = {"dogrudan", "cok_parcali", "yorum", "cevapsiz", "guncellik"}
 
 
@@ -52,7 +53,7 @@ def problems(items: list[dict], load) -> list[str]:
 
 
 def overlaps(items: list[dict], other: list[dict]) -> list[str]:
-    """Final setinde, geliştirme setinde de bulunan soru veya alıntı olmamalı."""
+    """Bir final setinde, başka bir sette de bulunan soru veya alıntı olmamalı."""
     questions = {norm(q["soru"]).lower() for q in other}
     quotes = {(s["belge_id"], norm(s["alinti"])) for q in other for s in q["kaynaklar"]}
     found = [f"{q['id']}: soru öbür sette de var" for q in items if norm(q["soru"]).lower() in questions]
@@ -84,7 +85,9 @@ def main() -> int:
     items = json.loads(path.read_text(encoding="utf-8"))
     found = problems(items, load_document)
     if path != TEST_SET:
-        found += overlaps(items, json.loads(TEST_SET.read_text(encoding="utf-8")))
+        for other in SETS:
+            if other != path and other.exists():
+                found += overlaps(items, json.loads(other.read_text(encoding="utf-8")))
     print(f"{len(items)} soru", dict(Counter(q["tur"] for q in items)))
     print("\n".join(found) or "Sorun yok")
     return 1 if found else 0

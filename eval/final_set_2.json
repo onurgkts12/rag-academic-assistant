@@ -1,0 +1,582 @@
+[
+ {
+  "id": "g001",
+  "soru": "Danışman hocam öğrencilerle görüşmek için haftada en az kaç saat ayırmak zorunda?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "Haftada en az bir saat yüz yüze görüşme saati belirleyip ilan eder.",
+  "kaynaklar": [
+   {
+    "belge_id": "711b9e30b2ac",
+    "madde": "7",
+    "alinti": "haftada en az bir saat yüz-yüze danışman görüşme saatleri"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g002",
+  "soru": "DÜİYES sonucum kaç yıl geçerli?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "Beş yıl.",
+  "kaynaklar": [
+   {
+    "belge_id": "a0aa68fb7fa7",
+    "madde": "5",
+    "alinti": "DÜİYES’in geçerlilik süresi beş yıldır"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g003",
+  "soru": "Mezun olduktan sonra diplomam en geç ne kadar sürede hazırlanır?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "Mezuniyet tarihinden itibaren en geç 2 ay içinde.",
+  "kaynaklar": [
+   {
+    "belge_id": "8c5c65545df1",
+    "madde": "13",
+    "alinti": "Diplomalar mezuniyet tarihinden itibaren en geç 2 ay içinde hazırlanır"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g004",
+  "soru": "Yeni bir öğrenci kulübü kurmak istiyorum. Hangi belgelerle nereye başvurmalıyım?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "Amaç ve faaliyet konularını belirten başvuru dilekçesi, yönetim kurulu listesi formu, kulüp tüzüğü ve akademik danışman onay formu ile Sağlık Kültür Spor Hizmetleri Müdürlüğüne.",
+  "kaynaklar": [
+   {
+    "belge_id": "44983ca8bca6",
+    "madde": "6",
+    "alinti": "başvuru dilekçesi, yönetim kurulu listesi formu, kulüp tüzüğü ve akademik danışman onay formu ile Sağlık Kültür Spor Hizmetleri Müdürlüğüne başvurulması gerekir"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g005",
+  "soru": "Doğuş Üniversitesinde ön lisansı bitirdim, DGS ile yine Doğuş’ta ücretli bir lisans programına yerleştim. Yüzde kaç indirim alırım?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "O yılın öğretim ücreti üzerinden %10 (mezun indirimi).",
+  "kaynaklar": [
+   {
+    "belge_id": "f96ddbb11f34",
+    "madde": "24",
+    "alinti": "ilgili akademik yıl için ödeyeceği öğretim ücreti üzerinden %10 indirim uygulanmaktadır"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g006",
+  "soru": "Türkiye’deki bir liseden Abitur diplomasıyla mezun oldum, notum 2,3. Ücretli bir lisans programında indirim alabilir miyim?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "Evet, %25. Abitur notunun 2,5 veya daha iyi olması gerekir; 2,3 bu şartı sağlar.",
+  "kaynaklar": [
+   {
+    "belge_id": "f96ddbb11f34",
+    "madde": "17",
+    "alinti": "öğrenim ücreti üzerinden %25 oranında indirim uygulanır. ABITUR diploma notu 2,5 veya daha iyi olanlara"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g007",
+  "soru": "Burslu İletişim Bilimleri bölümünün 2026 YKS taban puanı kaç?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "375,91871 (SÖZ).",
+  "kaynaklar": [
+   {
+    "belge_id": "96e1b9ae725d",
+    "alinti": "İletişim Bilimleri (Burslu) SÖZ 375,91871"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g008",
+  "soru": "Fakülte öğrenci temsilcisi kaç yıl için seçilir?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "İki yıl için.",
+  "kaynaklar": [
+   {
+    "belge_id": "7cae97192cd6",
+    "madde": "8",
+    "alinti": "seçime katılanların çoğunluğuyla ve iki yıl için seçilir"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g009",
+  "soru": "Türkçe Psikoloji bölümünde Sosyal Psikoloji (PSİ 223) dersi kaç AKTS?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "8 AKTS.",
+  "kaynaklar": [
+   {
+    "belge_id": "ders:4211:PSİ 223",
+    "alinti": "PSİ 223 Sosyal Psikoloji | Zorunlu | AKTS 8"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g010",
+  "soru": "Mimarlık bölümünde Mimari Tasarım II (MİMA 201) dersinin finali yüzde kaç etkiliyor?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "%70.",
+  "kaynaklar": [
+   {
+    "belge_id": "ders:44:MİMA 201",
+    "alinti": "Yarıyıl Sonu Sınavı % 70"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g011",
+  "soru": "2026-2027 bahar döneminde yüksek lisans bütünleme sınavları hangi tarihlerde?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "24-28 Mayıs 2027.",
+  "kaynaklar": [
+   {
+    "belge_id": "ade8999e2fc2",
+    "alinti": "24-28 Mayıs 2027 Bütünleme Sınavı Tarihleri"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g012",
+  "soru": "2026-2027 bahar döneminde lisans bitirme projesini en geç ne zaman teslim etmeliyim?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "10 Mayıs 2027.",
+  "kaynaklar": [
+   {
+    "belge_id": "155369af7459",
+    "alinti": "10 Mayıs 2027 Bitirme Projesi / Yönlendirilmiş Çalışma Ödevlerinin Son Teslim Tarihi"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g013",
+  "soru": "Yüksek lisans tez savunma sınavı kaç dakika sürer?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "En az 45, en çok 90 dakika.",
+  "kaynaklar": [
+   {
+    "belge_id": "40e843122b97",
+    "madde": "33",
+    "alinti": "Tez sınavı süresi en az 45, en çok 90 dakikadır"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g014",
+  "soru": "Tezsiz yüksek lisans yaparken lisans programlarından en fazla kaç ders alabilirim?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "En çok üç ders; lisans öğrenimi sırasında alınmamış olmaları şartıyla.",
+  "kaynaklar": [
+   {
+    "belge_id": "40e843122b97",
+    "madde": "35",
+    "alinti": "Öğrencinin alacağı derslerin en çok üçü, lisans öğrenimi sırasında alınmamış olması koşuluyla, lisans derslerinden seçilebilir"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g015",
+  "soru": "Yurt dışından SAT sonucumla başvuracağım. SAT sonucu kaç yıl geçerli sayılıyor?",
+  "tur": "dogrudan",
+  "beklenen_cevap": "2 yıl.",
+  "kaynaklar": [
+   {
+    "belge_id": "ffe5a973bbdf",
+    "madde": "10",
+    "alinti": "üniversite giriş sınavı statüsünde olan sınavların (SAT vs.) geçerlilik süreleri 2 yıldır"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g016",
+  "soru": "4 Ocak 2027’deki DÜİYES’e giremezsem mazeret sınavı var mı, bir sonraki DÜİYES ne zaman?",
+  "tur": "cok_parcali",
+  "beklenen_cevap": "DÜİYES için mazeret sınavı yapılmaz. Sonraki DÜİYES 26 Mayıs 2027’de.",
+  "kaynaklar": [
+   {
+    "belge_id": "a0aa68fb7fa7",
+    "madde": "13",
+    "alinti": "DÜİYES için mazeret sınavı düzenlenmez"
+   },
+   {
+    "belge_id": "155369af7459",
+    "alinti": "26 Mayıs 2027 Doğuş Üniversitesi İngilizce Yeterlik Sınavı (DÜİYES)"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g017",
+  "soru": "Erasmus öğrenim hibesinin yüzde kaçı gitmeden ödeniyor, kalanı ne zaman veriliyor?",
+  "tur": "cok_parcali",
+  "beklenen_cevap": "Vize alındıktan ve gerekli belgeler verildikten sonra %80’i ödenir. Kalan %20, dönüşte belgeler teslim edilip öğrenci anketi ve çevrimiçi dil sınavı tamamlanınca ödenir.",
+  "kaynaklar": [
+   {
+    "belge_id": "128356ec0cec",
+    "madde": "9",
+    "alinti": "Vizesini alan öğrenciye hak ettiği hibe miktarının %80’lik kısmının yapılabilmesi için"
+   },
+   {
+    "belge_id": "128356ec0cec",
+    "madde": "9",
+    "alinti": "tamamlaması halinde öğrencinin kalan %20’lik hibe ödeme işlemleri başlatılır"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g018",
+  "soru": "Dört yıllık bölümümü bitiremeden ayrılırsam ön lisans diploması alabilir miyim, şartları ne?",
+  "tur": "cok_parcali",
+  "beklenen_cevap": "Evet. İlk dört yarıyılın bütün zorunlu ve seçmeli dersleri ile ortak zorunlu dersler başarılmış ve dördüncü yarıyıl sonu genel ortalama en az 2.00 olmalı.",
+  "kaynaklar": [
+   {
+    "belge_id": "0479ef2eab90",
+    "madde": "37",
+    "alinti": "dördüncü yarıyıl sonu AGNO’su en az 2.00 olan öğrencilere, ilgili mevzuat hükümleri ve YÖK kararları çerçevesinde önlisans diploması verilir"
+   },
+   {
+    "belge_id": "8c5c65545df1",
+    "madde": "5",
+    "alinti": "ilk iki yılın derslerinin tümünü başaran ve gerekli akademik ortalamayı sağlayan"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g019",
+  "soru": "Staj yerimi kendi isteğimle değiştirirsem yaptığım günler sayılır mı, yeni staja ne zaman başlayabilirim?",
+  "tur": "cok_parcali",
+  "beklenen_cevap": "Mücbir sebep yoksa önceki staj günleri kabul edilmez. Yeni staja, evraklar sorumlu öğretim elemanına teslim edildikten 15 gün sonra başlanabilir. Değişiklik için form, öğretim elemanının uygunluğu ve komisyon onayı gerekir.",
+  "kaynaklar": [
+   {
+    "belge_id": "af1aa0a32dd4",
+    "madde": "8",
+    "alinti": "Mücbir sebepler dışında staj yeri değişikliği durumunda, önceden yapılmış staj günleri kabul edilmez"
+   },
+   {
+    "belge_id": "af1aa0a32dd4",
+    "madde": "8",
+    "alinti": "ilgili evrakları sorumlu öğretim elemanına teslim ettikten 15 gün sonra başlayabilirler"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g020",
+  "soru": "Başka bir üniversitede yüksek lisans yapıyorum. Doğuş’a yatay geçiş için ortalamam kaç olmalı, 2026-2027 bahar dönemi için son başvuru ne zaman?",
+  "tur": "cok_parcali",
+  "beklenen_cevap": "Genel ortalama en az 2.50 olmalı; ayrıca en az bir yarıyıl tamamlanmış ve alınan bütün dersler başarılmış olmalı. Son başvuru 5 Şubat 2027.",
+  "kaynaklar": [
+   {
+    "belge_id": "40e843122b97",
+    "madde": "12",
+    "alinti": "genel not ortalamasının 4’lük sistemde yüksek lisans için en az 2.50"
+   },
+   {
+    "belge_id": "ade8999e2fc2",
+    "alinti": "05 Şubat 2027 Programlar Arası Yatay Talepleri İçin Son Başvuru Tarihi"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g021",
+  "soru": "2025-2026 güz döneminde tezli yüksek lisansa başladım. Tezimi teslim etmek için yayın yapmam gerekiyor mu, 2026-2027 bahar döneminde yayın koşulu en geç ne zaman onaylanmalı?",
+  "tur": "cok_parcali",
+  "beklenen_cevap": "Evet (2025-2026’dan önce kaydolanlara uygulanmaz). Birinci yazar olarak indeksli dergide makale, indeksli uluslararası konferansta tam metin bildiri veya uygun yayınevinden kitap bölümü şartlarından biri gerekir. Anabilim dalı onayı için son tarih 4 Haziran 2027.",
+  "kaynaklar": [
+   {
+    "belge_id": "40e843122b97",
+    "madde": "32",
+    "alinti": "öğrencinin yüksek lisans tezini teslim edebilmesi için, öğrencinin birinci yazar olarak yer alacak şekilde"
+   },
+   {
+    "belge_id": "40e843122b97",
+    "madde": "Geçici 2",
+    "alinti": "2025-2026 eğitim-öğretim yılından önce kayıt yaptırmış öğrencilere uygulanmaz"
+   },
+   {
+    "belge_id": "ade8999e2fc2",
+    "alinti": "04 Haziran 2027 Tezli Yüksek Lisans Programlarında Mezuniyet Yayın Koşulunun Anabilim Dalı Onayı İçin Son Tarih"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g022",
+  "soru": "Yaz okulunda kaydolduğum dersi sonradan bırakabilir miyim, param iade edilir mi?",
+  "tur": "cok_parcali",
+  "beklenen_cevap": "Yaz öğretiminde ders eklenebilir ama bırakılamaz ve dersten çekilene ücret iadesi yapılmaz. Yalnızca ders açılmazsa ücret iade edilir.",
+  "kaynaklar": [
+   {
+    "belge_id": "9a12acabd9d2",
+    "madde": "9",
+    "alinti": "Bu süre içinde öğrenciler ders ekleme yapabilir, ancak ders bırakma yapamaz"
+   },
+   {
+    "belge_id": "9a12acabd9d2",
+    "madde": "11",
+    "alinti": "Dersten çekilmelerde ücret iadesi yapılmaz"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g023",
+  "soru": "Zorunlu stajımı yurt dışında yapabilir miyim, sigortamı üniversite öder mi?",
+  "tur": "cok_parcali",
+  "beklenen_cevap": "Evet; sorumlu öğretim elemanının uygunluğu ve komisyon onayıyla yapılabilir. Yurt dışı stajının sigorta primlerini üniversite karşılamaz, sorumluluk öğrencidedir.",
+  "kaynaklar": [
+   {
+    "belge_id": "af1aa0a32dd4",
+    "madde": "10",
+    "alinti": "tüm sorumluluk kendilerine ait olmak üzere (sigorta işlemleri, sözleşme, protokol v.b.) yurt dışında da yapabilirler"
+   },
+   {
+    "belge_id": "af1aa0a32dd4",
+    "madde": "10",
+    "alinti": "ödenecek primler yükseköğretim kurumları tarafından karşılanmaz"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g024",
+  "soru": "Lisanslı sporcuyum. Sporcu bursu için hangi şartlar var, en fazla yüzde kaç indirim veriliyor?",
+  "tur": "cok_parcali",
+  "beklenen_cevap": "Son 3 yılda milli sporcu olmak, milli sporcu belgeli faal sporcu olmak, başvuru yılında ikinci lig ve üstünde faal oynamak veya uluslararası alanda ülkeyi temsil edip madalya almış olmak. En fazla %100 indirim; disiplin cezası alan yararlanamaz.",
+  "kaynaklar": [
+   {
+    "belge_id": "f96ddbb11f34",
+    "madde": "15",
+    "alinti": "son 3 yıl içerisinde milli sporcu olmak"
+   },
+   {
+    "belge_id": "f96ddbb11f34",
+    "madde": "15",
+    "alinti": "en fazla %100 oranında indirim olarak uygulanır"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g025",
+  "soru": "İş yerimde aldığım eğitimler ve çalışma deneyimim derslerden muafiyet sağlar mı, kaç saat kaç AKTS sayılır ve sınırı ne?",
+  "tur": "cok_parcali",
+  "beklenen_cevap": "Belgelenirse sağlayabilir. Hizmet içi eğitimde 25 saat, pratik çalışmada 50 saat 1 AKTS sayılır; üst sınır 10 AKTS’dir. İş yeri uygulaması/staj gibi dersler için ayrıca 10 AKTS daha kazanılabilir.",
+  "kaynaklar": [
+   {
+    "belge_id": "c56a7de004ea",
+    "madde": "10",
+    "alinti": "Alınan hizmet içi eğitimlerin her 25 saati 1 AKTS; pratik çalışmalar ile kazanılan yetkinliklerin her 50 saati 1 AKTS olarak sayılır"
+   },
+   {
+    "belge_id": "c56a7de004ea",
+    "madde": "10",
+    "alinti": "Bu şekilde kazanılan muafiyet kredisi 10 AKTS’yi aşamaz"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g026",
+  "soru": "Bitirme projemi sağlık sorunum yüzünden zamanında yetiştiremedim. Dersten hemen kalır mıyım?",
+  "tur": "yorum",
+  "beklenen_cevap": "Hayır. Mazeret varsa S notu verilir ve çalışma, final/proje sunumlarının bitiminden itibaren iki hafta içinde tamamlanır. O sürede de bitmezse F verilir.",
+  "kaynaklar": [
+   {
+    "belge_id": "0479ef2eab90",
+    "madde": "26",
+    "alinti": "mazereti nedeniyle zamanında yerine getirememiş öğrencilere (S) harf notu verilir"
+   },
+   {
+    "belge_id": "1b15e39987af",
+    "madde": "10",
+    "alinti": "Bu süre sonunda tamamlanmayan çalışmalara dersin koordinatörü tarafından (F) harf notu verilir"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g027",
+  "soru": "D+ aldığım dersi ortalamamı yükseltmek için tekrar aldım ama bu kez D geldi. Eski notum geçerli olur mu?",
+  "tur": "yorum",
+  "beklenen_cevap": "Hayır. Önceki not ne olursa olsun son alınan not geçerlidir; notunuz D olur.",
+  "kaynaklar": [
+   {
+    "belge_id": "0479ef2eab90",
+    "madde": "24",
+    "alinti": "Tekrarlanan derslerden önceden alınmış not ne olursa olsun, alınan son not geçerlidir"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g028",
+  "soru": "Geçen yıl bir dersten devamsızlıktan (DZ) kaldım, bu yıl tekrar alıyorum. Derse devam etmek zorunda mıyım?",
+  "tur": "yorum",
+  "beklenen_cevap": "Evet. Tekrar edilen derslerde devam aranmaz, ama devamsızlıktan kalınan dersler bunun dışındadır.",
+  "kaynaklar": [
+   {
+    "belge_id": "0479ef2eab90",
+    "madde": "22",
+    "alinti": "devamsızlık (DZ) nedeniyle başarısız olunan dersler hariç, tekrar edilen derslerde devam zorunluluğu aranmaz"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g029",
+  "soru": "Ödevimi baştan sona yapay zekâya yazdırabilir miyim? Yalnızca yazım hatalarını düzelttirsem sorun olur mu?",
+  "tur": "yorum",
+  "beklenen_cevap": "Baştan sona yazdırmak yasaktır (ikame kullanım). Dil ve yazım düzeltmesi serbesttir ve beyan gerektirmez.",
+  "kaynaklar": [
+   {
+    "belge_id": "f425ce4eb890",
+    "alinti": "Minimal kullanım: dil ve yazım → serbest"
+   },
+   {
+    "belge_id": "f425ce4eb890",
+    "alinti": "İkame kullanım: üretim, çözüm → yasaktır"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g030",
+  "soru": "Son sınıftayım ve yıllık ücreti ödedim. Güz dönemi sonunda mezun olursam bahar ücretini geri alabilir miyim?",
+  "tur": "yorum",
+  "beklenen_cevap": "Evet. Mezuniyeti güz sonunda kesinleşen öğrenci, bunu gösteren belgeyle başvurursa bahar dönemi ücreti iade edilir.",
+  "kaynaklar": [
+   {
+    "belge_id": "b018c22ad0ff",
+    "madde": "11",
+    "alinti": "mezuniyet durumunu kanıtlayan belge ile başvurması durumunda bahar dönemi ücreti iade edilir"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g031",
+  "soru": "ÖSYM’den %50 indirimli yerleştim, ortalamam 1.80’e düştü. İndirimim kesilir mi?",
+  "tur": "yorum",
+  "beklenen_cevap": "Hayır, ortalamanın düşmesi indirimi etkilemez. İndirim lisansta 4+1, ön lisansta 2+1 yıl geçerlidir (hazırlık hariç).",
+  "kaynaklar": [
+   {
+    "belge_id": "1047cfb73b12",
+    "alinti": "Not ortalamanın düşmüş olması burs ve indirimlerini etkilemez"
+   },
+   {
+    "belge_id": "f96ddbb11f34",
+    "madde": "27",
+    "alinti": "ön lisans programları için 2+1 yıl; lisans programları için 4+1 yıl geçerlidir"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g032",
+  "soru": "Burslu Hukuk bölümünün taban puanı 2025’e göre 2026’da yükseldi mi?",
+  "tur": "guncellik",
+  "beklenen_cevap": "Evet: 2025’te 407,13709, 2026’da 424,81242.",
+  "kaynaklar": [
+   {
+    "belge_id": "5c7d2d46bff9",
+    "alinti": "Hukuk (Burslu) EA 407.13709"
+   },
+   {
+    "belge_id": "96e1b9ae725d",
+    "alinti": "Hukuk (Burslu) EA 424,81242"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g033",
+  "soru": "2017 tarihli Erasmus yönergesi hâlâ geçerli mi?",
+  "tur": "guncellik",
+  "beklenen_cevap": "Hayır. 24.01.2022 tarihli Erasmus+ Öğrenci ve Personel Hareketliliği Yönergesi onu yürürlükten kaldırdı.",
+  "kaynaklar": [
+   {
+    "belge_id": "128356ec0cec",
+    "madde": "23",
+    "alinti": "Doğuş Üniversitesi Erasmus Öğrenci Öğrenim/ Staj ve Personel Hareketliliği Yönergesi yürürlükten kaldırılmıştır"
+   }
+  ],
+  "onay": true
+ },
+ {
+  "id": "g034",
+  "soru": "Kütüphane hafta içi akşam kaçta kapanıyor?",
+  "tur": "cevapsiz",
+  "beklenen_cevap": "Bu bilgi belgelerde yok.",
+  "kaynaklar": [],
+  "onay": true
+ },
+ {
+  "id": "g035",
+  "soru": "Kampüste eduroam kablosuz ağına nasıl bağlanırım?",
+  "tur": "cevapsiz",
+  "beklenen_cevap": "Bu bilgi belgelerde yok.",
+  "kaynaklar": [],
+  "onay": true
+ },
+ {
+  "id": "g036",
+  "soru": "Kampüste eşyalarım için dolap kiralayabilir miyim, ücreti ne kadar?",
+  "tur": "cevapsiz",
+  "beklenen_cevap": "Bu bilgi belgelerde yok.",
+  "kaynaklar": [],
+  "onay": true
+ },
+ {
+  "id": "g037",
+  "soru": "2027 bahar döneminde Dudullu kampüsüne ring servisi saat kaçta kalkıyor?",
+  "tur": "cevapsiz",
+  "beklenen_cevap": "Bu bilgi belgelerde yok.",
+  "kaynaklar": [],
+  "onay": true
+ },
+ {
+  "id": "g038",
+  "soru": "2027 YKS’de burslu Bilgisayar Mühendisliğinin taban puanı kaç oldu?",
+  "tur": "cevapsiz",
+  "beklenen_cevap": "Bu bilgi belgelerde yok.",
+  "kaynaklar": [],
+  "onay": true
+ },
+ {
+  "id": "g039",
+  "soru": "Kampüse köpeğimi getirebilir miyim?",
+  "tur": "cevapsiz",
+  "beklenen_cevap": "Bu bilgi belgelerde yok.",
+  "kaynaklar": [],
+  "onay": true
+ },
+ {
+  "id": "g040",
+  "soru": "Boğaziçi Üniversitesinde yaz okulu ücreti ne kadar?",
+  "tur": "cevapsiz",
+  "beklenen_cevap": "Bu bilgi belgelerde yok.",
+  "kaynaklar": [],
+  "onay": true
+ }
+]
