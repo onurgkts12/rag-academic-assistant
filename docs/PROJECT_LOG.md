@@ -215,3 +215,8 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 **Neden:** Tekrarlanabilirlik için sıcaklık 0 kullanılıyordu. Qwen3 belgesi düşünme açıkken bunu önermiyor (performans kaybı, tekrar döngüsü); önerilen: sıcaklık 0,6, top_p 0,95, top_k 20. Bu ayar hiç ölçülmemişti.
 **Ölçüm planı (sonuç görülmeden yazıldı):** Geliştirme setinin 106 sorusu `--seed 1` ile bir kez cevaplanır, 10 parçalı sıcaklık 0 cevaplarıyla ayar adı gizlenerek birlikte puanlanır. Düzeltme adımları sıcaklık 0'da kalır.
 **Karar kuralı:** Tam doğru sayısı daha yüksekse ve yanlış bilgi artmamışsa iki tohumla daha tekrarlanır; ortalaması da yüksekse ayar değişir. Yoksa sıcaklık 0 kalır.
+**Plan değişikliği (sonuç görülmeden):** 106 soruluk ölçüm 6 soruda durduruldu. Önce sıcaklık 0 ile kusurlu olan 17 soru denenir. Yalnızca kusurlu sorular seçildiği için bu deneme iyileşmeyi olduğundan büyük gösterir; ayar kararı bununla verilmez.
+**Küçük test 1 (17 kusurlu soru, tohum 1, puanlar açık verildi):** 6'sı düzeldi (s031, s033, s056, s060, s076, s099), 11'i kusurlu kaldı. s026 yeni bir yanlış tarih yazdı.
+**Küçük test 2 (sonuç görülmeden yazıldı):** Sıcaklık 0 ile doğru olan 72 cevaplanabilir sorudan rastgele 20'si (`random.Random(20)`) aynı ayarla denenir. Net kazanç, 72 soruya oranlanan bozulma düzelen 6'dan azsa vardır.
+**Sonuç:** 20 doğru cevabın 3'ü bozuldu (s010, s023, s078). Oranlanınca bozulma düzelmeden fazla olduğu için sıcaklık 0 kaldı; 106 soruluk ölçüm yapılmadı. Seçenek kodda kapalı duruyor (`--seed`).
+**Öğrenilen:** Yalnızca kusurlu sorularda denemek yanıltıcı: 17'de 6 düzelme tek başına başarı gibi görünüyordu.
