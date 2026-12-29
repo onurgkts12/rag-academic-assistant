@@ -200,3 +200,20 @@ Kısa cevap kuralında ortanca uzunluk 354'ten 231 karaktere, süre 23 saniyeden
 
 **Karar:** Kapsam düzeltmesi kalıyor, çünkü etiket belgeye göre yanlıştı. Kısa cevap kuralı kapalı kalıyor, doğru sayısını artırmadı.
 Sınırlar: puanlar tek kişi tarafından, hangi ayar olduğu bilinerek verildi ve onaylanmadı.
+
+### Eski sürüm ve takvim düzeltmeleri (29.12.2026, geliştirme seti, taslak)
+
+Üç düzeltme birlikte: yerine yenisi gelen belgeler gösterilmiyor, "Önemli Tarihler" sayfası 2025-2026 olarak etiketlendi, takvim parçalarında dönem ve düzey yazıyor.
+
+| Cevabı olan 88 soru | Kapsam düzeltmesi | Üç düzeltmeyle |
+|---|---|---|
+| Doğru | 71 (%81) | 71 (%81) |
+| Kısmen doğru | 15 | 16 |
+| Yanlış | 2 | 1 |
+| En az bir yanlış bilgi | 14 | 14 |
+| Cevabı olmayan 18 soruda doğru | 16 | 16 |
+| Bütün alıntılar modele ulaştı | 76 | 77 |
+
+Doğruya dönen: s030, s077. Doğruyken bozulan: s056, s079. s024 yanlıştan kısmen doğruya çıktı.
+Yalnızca modele giden metni değişen sorular yeniden çalıştırıldı. s056, s077 ve s079 tarih sorusu değil; modele giden metin biraz değişince cevap da değişiyor.
+Sınırlar: puanlar tek kişi tarafından, hangi ayar olduğu bilinerek verildi ve onaylanmadı.

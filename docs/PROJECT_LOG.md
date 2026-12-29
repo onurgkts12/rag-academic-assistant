@@ -165,3 +165,16 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 **Ayrıntı:** Düşünmeli yöntem s031'de ana cevabın hatalı olduğunu bildirdi. s033'te yanlış cümleyi buldu, ama yanında üç doğru cümleyi de sildi. s025, s062, s067 ve s099'daki hataları kaçırdı.
 **Karar:** Adım cevap akışına bağlanmadı. Cevabı yazan küçük model kendi hatasını güvenilir biçimde bulamadı.
 **Sınır:** Örnek küçük ve cevaplar seçilerek alındı; tüm set ölçülmedi. Kontrole yalnızca atıf yapılan kaynaklar verildi, yanlış atıfta doğru cümle de desteksiz görünebilir.
+
+## 29.12.2026: Kalan hataların incelenmesi ve takvim düzeltmeleri
+
+**İnceleme:** Kusurlu 17 cevabın 12'sinde gereken metin modele eksiksiz ulaşıyor. 5'inde (s024, s030, s057, s068, s098) arama metnin bir kısmını veya tamamını getiremiyor.
+
+**Bulunan hatalar ve çözümler:**
+- Bu yılın takviminin iki sürümü birden modele gidiyordu. Yerine yenisi gelen 5 belge artık gösterilmiyor; soru "eski", "önceki" diyorsa veya geçmiş bir yılı soruyorsa gösteriliyor.
+- "Önemli Tarihler" sayfası 2025-2026 takvimiydi, ama "28 Oca 2026" gibi kısaltılmış aylar tanınmadığı için "belirsiz" kalmıştı. Kısaltmalar eklendi.
+- Takvimdeki "BAHAR DÖNEMİ", "YAZ ÖĞRETİMİ", "DOKTORA" başlıkları parçalama sırasında atılıyordu ve dönemler aynı parçada karışıyordu. Artık dönem ve düzey her parçanın başlığında yazıyor. Tek hücrede kaldığı için kaybolan tarihli satırlar da ekleniyor.
+
+**Ara sonuç:** İlk iki düzeltmeden sonra s069 bozuldu (bahar yerine yaz tarihleri); dönem başlıkları eklenince düzeldi.
+**Sonuç:** s024'ün tarihleri ve s030 düzeldi, toplam doğru sayısı 71'de kaldı. Düzeltmeler veri hatası giderdiği için kalıyor.
+**Denendi, eklenmedi:** Birbirine çok benzeyen parçaları ayıklamak. 75'ten fazla sorunun metnini değiştirdi, aramada ek kazanç getirmedi.

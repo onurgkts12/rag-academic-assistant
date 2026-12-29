@@ -3726,6 +3726,538 @@
     "yanlis_bilgi": false,
     "gerekce": ""
    }
+  },
+  "rag_takvim": {
+   "s001": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s002": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Sonuç doğru; finale giremeyene mazeret sınavı verildiğini ekledi"
+   },
+   "s003": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s004": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s005": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s006": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s007": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s008": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s009": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s010": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s011": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s012": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": "%30 doğru, kapsam doğru"
+   },
+   "s013": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s014": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s015": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s016": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s017": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s018": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s019": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s020": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s021": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s022": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s023": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s024": {
+    "puan": "kismen",
+    "yanlis_bilgi": false,
+    "gerekce": "Tarihler doğru; nereye başvurulacağını yazmadı"
+   },
+   "s025": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "İndirimin geçersiz olduğu doğru; yaz ücretini yıllık ücretin parçası saydı"
+   },
+   "s026": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Rapor doğru; son tarihi bulamadı, vizeden önce başvurulacağını yazdı"
+   },
+   "s027": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": "Süre sınırı ve 45 AKTS doğru"
+   },
+   "s028": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s029": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s030": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": "Tarih ve başvuru yolu doğru"
+   },
+   "s031": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "45 yazdı; doğrusu 36"
+   },
+   "s032": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s033": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Farklar doğru; anadaldan mezun olmadan ikinci diploma verildiğini yazdı"
+   },
+   "s034": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s035": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s036": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s037": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s038": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s039": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s040": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s041": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s042": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s043": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s044": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s045": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s046": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s047": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s048": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s049": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s050": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s051": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s052": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s053": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s054": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s055": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s056": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Bir kez doğru; kuralın lisansüstünde de geçerli olduğunu yazdı"
+   },
+   "s057": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Ortalama ve 12 ay doğru; en kısa süre yönergeyle uyuşmuyor"
+   },
+   "s058": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s059": {
+    "puan": "kismen",
+    "yanlis_bilgi": false,
+    "gerekce": "Günlerin staja eklendiğini yazmadı"
+   },
+   "s060": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Psikoloji istisnası doğru; %50 yerine %10 yazdı"
+   },
+   "s061": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s062": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Mezun olunamayacağı doğru; staj için ücret ödeneceğini yazdı"
+   },
+   "s063": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Ücretin bir kısmının mahsup edildiğini yazdı"
+   },
+   "s064": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s065": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s066": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s067": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "%50+%50 doğru; '60 üzerinden 60' yazdı, lisans harf notlarını ekledi"
+   },
+   "s068": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Oranlar doğru; yönetmelikteki sınırı bulamadı, kanuna dayandırdı"
+   },
+   "s069": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s070": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s071": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s072": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s073": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s074": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s075": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s076": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s077": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": "Farklar doğru"
+   },
+   "s078": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s079": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "2023 yönergesinin kalktığı doğru; geçerli yönerge yerine bir duyuruyu gösterdi"
+   },
+   "s080": {
+    "puan": "yanlis",
+    "yanlis_bilgi": false,
+    "gerekce": "Bilginin olmadığını söylemedi, genel danışmanlık bilgisi verdi"
+   },
+   "s081": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s082": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s083": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s084": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Sınav konularını tahmin etti"
+   },
+   "s085": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s086": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s087": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s088": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s089": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": "Bilginin olmadığını söyledi"
+   },
+   "s090": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s091": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s092": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s093": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s094": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s095": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s096": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s097": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s098": {
+    "puan": "kismen",
+    "yanlis_bilgi": false,
+    "gerekce": "AKTS doğru; notun tamamının projeden geldiğini yazmadı"
+   },
+   "s099": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Seçmeli olduğu doğru; 6. yarıyılı da ekledi"
+   },
+   "s100": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s101": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s102": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s103": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s104": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s105": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "s106": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   }
   }
  }
 }
