@@ -20,10 +20,10 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from backend.ingest.corpus import mark_duplicates, remove_boilerplate  # noqa: E402
-from backend.ingest.currency import (  # noqa: E402
+from backend.ingest.currency import (year_from_dates,   # noqa: E402
     PERIODIC, TIMELY_URL, academic_year, find_date, label_documents, url_date, written_date)
 from backend.ingest.privacy import contains_person_list, redact  # noqa: E402
-from backend.ingest.readers import TRIAL_NOTICE, read_html, read_paged  # noqa: E402
+from backend.ingest.readers import TRIAL_NOTICE, compose, read_html, read_paged  # noqa: E402
 from backend.ingest.structure import ARTICLE_RE, CHAPTER_RE, clean  # noqa: E402
 from backend.ingest.versions import (  # noqa: E402
     PENDING_PATH, SUPERSEDED_PATH, active_rows, apply_versions, load_json)
@@ -68,14 +68,14 @@ def extract(row: dict, today: date) -> dict:
     kind = row["tur"]
     calendar = row["onerilen_kategori"] == "akademik_takvim"
     if kind == "html":
-        content = read_html(path)
+        content = compose(read_html(path))
     elif kind in ("pdf", "docx", "xlsx"):
-        content = read_paged(path, calendar)
+        content = compose(read_paged(path, calendar))
     else:
         content = {"durum": "desteklenmiyor", "metin": "", "bolumler": [], "tablolar": []}
 
     text = content.pop("metin")
-    link_title = clean(row["baslik"])
+    link_title = compose(clean(row["baslik"]))
     title = link_title if kind == "html" or calendar else document_title(text, link_title)
     when, source = find_date(link_title, row["url"], text if kind != "html" else "", row["sayfadaki_tarih"], today)
     if kind == "html" and TRIAL_NOTICE.search(title):  # site yazılımının uyarısı başlık olarak gelmiş
@@ -91,6 +91,8 @@ def extract(row: dict, today: date) -> dict:
     period = None
     if row["onerilen_kategori"] in PERIODIC:
         period = academic_year(link_title) or academic_year(row["url"]) or academic_year(text[:1500])
+    if not period and re.search(r"takvi|önemli tarihler", link_title, re.I):
+        period = year_from_dates(text)
     if contains_person_list(text):
         content = {"durum": "kapsam_disi", "kapsam_disi_nedeni": "kişi listesi (kişisel veri)"}
     elif kind != "html":  # bağlantı metni "tıklayınız" olabilir; belgenin kendi başlığına da bakılır

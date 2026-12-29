@@ -1,0 +1,1594 @@
+[
+  {
+    "id": "s001",
+    "soru": "Tek ders sınavına kimler girebilir?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Normal öğrenim süresini doldurmuş, mezuniyeti için yalnızca bir başarısız (F) dersi kalmış ve o dersin devam koşulunu sağlamış öğrenciler. Ayrıca mezuniyet aşamasında olup AGNO'su 2.00'ın altında kalanlar, not yükseltmek için en fazla bir D veya D+ dersten girebilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "32",
+        "alinti": "mezuniyeti için sadece 1 başarısız (F) dersi kalan öğrenciler, derslerin devam koşulunu sağlamış olmak kaydıyla"
+      },
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "32",
+        "alinti": "AGNO’su 2.00’ın altında olan öğrenciler, en fazla tek dersten AGNO’sunu yükseltmek amacı ile"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s002",
+    "soru": "Bütünleme sınavına giremezsem mazeret sınavı hakkım olur mu?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Hayır, bütünleme sınavları için mazeret sınavı yapılmaz.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "30",
+        "alinti": "Bütünleme sınavları için mazeret sınavı yapılmaz."
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s003",
+    "soru": "Sınav notuma kaç gün içinde itiraz edebilirim?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Sonuçların ilanından sonraki beş iş günü içinde, yalnızca maddi hata nedeniyle ve yazılı başvuruyla.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "33",
+        "alinti": "Başvuruların, sınav sonuçlarının ilanını takip eden beş iş günü içinde yapılması gerekir."
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s004",
+    "soru": "Lisansta en fazla kaç yarıyıl kayıt dondurabilirim?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Toplam dört yarıyıl; bir defada en çok iki yarıyıl.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "38",
+        "alinti": "Toplam kayıt dondurma süresi lisans öğreniminde dört yarıyılı, önlisans öğreniminde iki yarıyılı aşamaz."
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s005",
+    "soru": "Dört yıllık bir bölümü en fazla kaç yılda bitirmem gerekiyor?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Hazırlık sınıfı hariç yedi akademik yılda.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "16",
+        "alinti": "dört yıllık lisans programlarında yedi"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s006",
+    "soru": "Bir dersten 58 aldım, harf notum ne olur ve dersi geçmiş olur muyum?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "C (55-64 aralığı); başarılı sayılır.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "34",
+        "alinti": "C 2 (55) (64) Başarılı"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s007",
+    "soru": "Yüksek onur belgesi almak için ortalamam kaç olmalı?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Öğrenimi normal süresinde ve disiplin cezası almadan, en az 3,50 AGNO ile tamamlamak gerekir.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "37",
+        "alinti": "Öğrenimlerini normal süre içinde disiplin cezası almadan AGNO’su en az 3,50 ile tamamlayan öğrencilere yüksek onur belgesi"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s008",
+    "soru": "Finalin dönem sonu notuna etkisi en az ve en çok yüzde kaç olabilir?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Örgün öğretimde en az %40, en fazla %70.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "28",
+        "alinti": "yarıyıl sonu sınavının ağırlığı örgün öğretimde %40’tan az ve %70’ten fazla olamaz"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s009",
+    "soru": "Kopya çektiğim tespit edilirse o sınavdan kaç alırım?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "O sınavdan sıfır notu verilir; disiplin hükümlerine göre işlem yapılır.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "28",
+        "alinti": "sabit olan öğrencilere o sınavdan sıfır notu verilir"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s010",
+    "soru": "Birinci sınıftayım, ekle-bırak haftasında ders bırakabilir miyim?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "İlk iki yarıyıla ait dersler bırakılamaz.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "25",
+        "alinti": "Öğrenciler ilk iki yarıyıla ait dersler ile daha önceki yarıyıllarda hiç alınmayan ve/veya alınıp devamsızlık nedeniyle başarısız olunan dersleri bırakamaz."
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s011",
+    "soru": "Kardeşim de Doğuş Üniversitesinde okuyor, indirim alabilir miyiz?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Evet, üniversitede okuyan her kardeşe %10 aile indirimi uygulanır. Durumu belgeleyip Rektörlüğe şahsen başvurmak ve aynı yıl mali kaydı yapmış olmak gerekir.",
+    "kaynaklar": [
+      {
+        "belge_id": "f96ddbb11f34",
+        "madde": "22",
+        "alinti": "Üniversitede öğrenim görmekte olan her bir kardeşe ve 1. derece akrabaya %10 oranında"
+      },
+      {
+        "belge_id": "f96ddbb11f34",
+        "madde": "22",
+        "alinti": "durumlarını belgeleyerek Rektörlüğe şahsen başvuru yapmaları gerekmektedir"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s012",
+    "soru": "Akademik başarı bursu yüzde kaç?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Takip eden akademik yılın öğretim ücretinden %30.",
+    "kaynaklar": [
+      {
+        "belge_id": "f96ddbb11f34",
+        "madde": "14",
+        "alinti": "Takip eden akademik yıl için ödeyeceği öğretim ücretinden indirilmek üzere %30 oranında burs verilir."
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s013",
+    "soru": "Engelli öğrenciler için indirim var mı?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Heyet raporuna göre engel oranı %40 ve üzeri olanlara %10 indirim uygulanır; normal öğrenim süresi + 1 yıl sürer.",
+    "kaynaklar": [
+      {
+        "belge_id": "f96ddbb11f34",
+        "madde": "25",
+        "alinti": "engel oranı %40 ve üzeri olan öğrencilere ödeyecekleri eğitim-öğretim ücretinden %10 oranında indirim uygulanır"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s014",
+    "soru": "Yaz okulunda en fazla kaç ders alabilirim?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "En çok 3 ders.",
+    "kaynaklar": [
+      {
+        "belge_id": "9a12acabd9d2",
+        "madde": "9",
+        "alinti": "Yaz öğretiminde öğrenci en çok 3 ders alabilir."
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s015",
+    "soru": "Yaz okulu kaç hafta sürer?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "En az yedi, en fazla sekiz hafta.",
+    "kaynaklar": [
+      {
+        "belge_id": "9a12acabd9d2",
+        "madde": "7",
+        "alinti": "Yaz öğretiminin süresi yedi haftadan az, sekiz haftadan fazla olamaz."
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s016",
+    "soru": "Çift anadala hangi yarıyıllarda başvurabilirim?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Lisansta en erken 3., en geç 5. yarıyılın başında; ön lisansta en erken 2., en geç 3. yarıyılın başında.",
+    "kaynaklar": [
+      {
+        "belge_id": "bd56fdb3e034",
+        "madde": "6",
+        "alinti": "anadal lisans programının en erken 3'üncü ve en geç 5'inci ön lisans programının en erken 2’nci ve en geç 3’üncü yarıyılı başında başvurabilir"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s017",
+    "soru": "Yandal başvurusu için ortalamam en az kaç olmalı?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "En az 2.50; ayrıca o yarıyıla kadarki tüm kredili dersler başarılmış olmalı.",
+    "kaynaklar": [
+      {
+        "belge_id": "bd56fdb3e034",
+        "madde": "6",
+        "alinti": "ağırlıklı genel not ortalamasının en az 2.50 olması gerekir"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s018",
+    "soru": "DÜİYES'ten geçmek için kaç almam lazım?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "100 üzerinden en az 60.",
+    "kaynaklar": [
+      {
+        "belge_id": "a0aa68fb7fa7",
+        "madde": "5",
+        "alinti": "DÜİYES’te yeterlik ölçütü 100 üzerinden en az 60’tır."
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s019",
+    "soru": "Hazırlık sınıfında devam zorunluluğu yüzde kaç?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Ders ve uygulamaların en az %85'ine katılmak zorunludur.",
+    "kaynaklar": [
+      {
+        "belge_id": "a0aa68fb7fa7",
+        "madde": "10",
+        "alinti": "ders ve uygulamaların en az %85'ine katılmakla yükümlüdürler"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s020",
+    "soru": "2026-2027 güz dönemi final sınavları ne zaman?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "7-19 Aralık 2026.",
+    "kaynaklar": [
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "7 Aralık 2026- 19 Aralık 2026 Güz Dönemi Final Sınavı Tarihleri"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "s021",
+    "soru": "2026-2027 bahar dönemi dersleri ne zaman başlıyor?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "25 Ocak 2027.",
+    "kaynaklar": [
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "25 Ocak 2027 Bahar Dönemi Derslerinin Başlaması"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s022",
+    "soru": "2026-2027 bahar dönemi ders kayıtları hangi tarihlerde?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "19-22 Ocak 2027.",
+    "kaynaklar": [
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "19 Ocak-22 Ocak 2027 Bahar Dönemi Ders Kayıt Tarihleri"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s023",
+    "soru": "Çift anadala başvurmak için gereken şartlar neler? Sınıfımın ilk %20'sinde değilsem başvurabilir miyim?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "O döneme kadarki tüm dersleri başarmış olmak, AGNO en az 3,00 ve sınıfında ilk %20'de olmak gerekir. İlk %20'de değilse, AGNO'su en az 3,00 olup ÇAP yapacağı programın ilgili yıldaki taban puanı kadar puanı olanlar da başvurabilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "bd56fdb3e034",
+        "madde": "6",
+        "alinti": "ağırlıklı genel not ortalamasının en az 3,00 olması ve anadal programının ilgili sınıfında başarı sıralaması itibariyle en üst %20’de bulunması gerekir"
+      },
+      {
+        "belge_id": "bd56fdb3e034",
+        "madde": "6",
+        "alinti": "çift anadal yapılacak programın ilgili yıldaki taban puanından az olmamak üzere puana sahip olanlar da çift anadal programına başvurabilirler"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s024",
+    "soru": "2026-2027 güz dönemi için tek ders sınavına nereye, en geç ne zaman başvururum ve sınav ne zaman?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Dilekçeyle fakülte/yüksekokul/MYO sekreterliğine, en geç 6 Ocak 2027'de; sınav 12 Ocak 2027'de.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "32",
+        "alinti": "başvuru dilekçelerini fakülte/yüksekokul/MYO sekreterliğine teslim ederek"
+      },
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "6 Ocak 2027 Tek Ders Sınavı Başvuruları için Son Tarih"
+      },
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "12 Ocak 2027 Tek Ders Sınavı Tarihi"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s025",
+    "soru": "%50 indirimli okuyorum, yaz okulunda da indirim geçerli mi, ücret nasıl hesaplanıyor?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Hayır, burs ve indirimler yaz öğretiminde geçerli değildir. Ücret AKTS başına hesaplanır ve Mütevelli Heyeti belirler.",
+    "kaynaklar": [
+      {
+        "belge_id": "f96ddbb11f34",
+        "madde": "29",
+        "alinti": "Tüm burs ve indirimler güz ve bahar yarıyılları için geçerli olup, yaz öğretiminde geçerli değildir."
+      },
+      {
+        "belge_id": "9a12acabd9d2",
+        "madde": "11",
+        "alinti": "AKTS başına ödeyecekleri ücret Mütevelli Heyet tarafından belirlenir"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s026",
+    "soru": "2026-2027 güz dönemi vizesine hastalıktan giremedim. Mazeret sınavı için ne gerekir, son başvuru ne zamandı?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Üst üste iki veya daha fazla gün süren sağlık sorununu raporla belgelemek ve öğrenci bilgi sistemi üzerinden başvurmak gerekir. Son başvuru 12 Kasım 2026'ydı.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "29",
+        "alinti": "sağlık raporuyla ispatlanmak koşuluyla üst üste iki veya daha fazla gün süren sağlık sorunu yaşaması"
+      },
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "12 Kasım 2026 Ara Sınav Mazeret Başvuruları İçin Son Tarih"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s027",
+    "soru": "Çift anadal ücretli mi, bir dönemde toplam kaç AKTS alabilirim?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Anadalın normal öğrenim süresi + 1 yıl boyunca ücretsizdir. Dönemde anadalla birlikte en fazla 45 AKTS alınabilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "f96ddbb11f34",
+        "madde": "18",
+        "alinti": "öğrencinin anadal normal öğrenim süresi + 1 yıl boyunca ücretsizdir"
+      },
+      {
+        "belge_id": "bd56fdb3e034",
+        "madde": "7",
+        "alinti": "her yarıyıldaki AKTS yükü anadalı ile toplam 45 AKTS’den fazla olamaz"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s028",
+    "soru": "Akademik başarı bursu ile aile indirimini birlikte alabilir miyim, toplamda bir sınır var mı?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Evet, akademik başarı bursu ve aile indirimi \"yalnızca en yükseğinden yararlanma\" kuralının dışındadır. Toplam burs ve indirim %100'ü aşamaz.",
+    "kaynaklar": [
+      {
+        "belge_id": "f96ddbb11f34",
+        "madde": "28",
+        "alinti": "akademik başarı bursu, aile sporcu indirimleri ve engelli bursu hariç olmak üzere, sadece miktar olarak en yüksek olandan yararlanabilirler"
+      },
+      {
+        "belge_id": "f96ddbb11f34",
+        "madde": "30",
+        "alinti": "Öğrencinin alacağı burs ve indirimlerin toplamı %100’ü aşamaz."
+      }
+    ],
+    "onay": false,
+    "not": "Madde 28'deki \"aile sporcu indirimleri\" ifadesi \"aile ve sporcu indirimleri\" olarak yorumlandı; proje sahibi onayladı."
+  },
+  {
+    "id": "s029",
+    "soru": "Hazırlığı iki yılda geçemezsem ne olur?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "İngilizce programla ilişik kesilir. Üniversitede öğretim dili Türkçe olan aynı isimdeki eşdeğer programa kayıt yaptırılabilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "a0aa68fb7fa7",
+        "madde": "8",
+        "alinti": "başarılı olamayan öğrencinin programdan ilişiği kesilir"
+      },
+      {
+        "belge_id": "a0aa68fb7fa7",
+        "madde": "8",
+        "alinti": "öğretim dili Türkçe olan aynı isimde eşdeğer bir programa kayıt yaptırabilir"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s030",
+    "soru": "2026-2027 bahar dönemi için çift anadal başvuruları ne zaman ve nereden yapılıyor?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "7-12 Ocak 2027 arasında, öğrenci otomasyon sistemi üzerinden.",
+    "kaynaklar": [
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "7-12 Ocak 2027 Çift Anadal ve Yandal Başvuru Tarihleri"
+      },
+      {
+        "belge_id": "bd56fdb3e034",
+        "madde": "6",
+        "alinti": "öğrenci tarafından, öğrenci otomasyon sistemi üzerinden yapılır"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s031",
+    "soru": "5. yarıyıldayım, ortalamam 3.10. Bu dönem en fazla kaç AKTS ders alabilirim?",
+    "tur": "yorum",
+    "beklenen_cevap": "36 AKTS: 30 AKTS'ye ek olarak, 3. yarıyıldan itibaren AGNO'su en az 2.50 olanlar 6 AKTS daha alabilir. (Bu dönem sonunda mezun olabilecek durumda olanlar için ayrı kural vardır.)",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "23",
+        "alinti": "2.50 olan öğrenciler en fazla 6 AKTS kredi yükü"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s032",
+    "soru": "Ortalamam 1.95 ve bütün derslerimi geçtim (birkaçı D). Mezun olabilir miyim?",
+    "tur": "yorum",
+    "beklenen_cevap": "Hayır, AGNO en az 2,00 olmalı. D ve D+ derslerden yeteri kadarını tekrar alarak ya da şartları varsa tek ders sınavıyla ortalama yükseltilebilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "34",
+        "alinti": "AGNO’su 2,00’dan küçük ise öğrenci D+ ve D olan derslerinden yeteri kadarını alarak AGNO’sunu 2,00’a yükseltir"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s033",
+    "soru": "Çift anadal ile yandal arasındaki fark ne, sonunda ne veriliyor?",
+    "tur": "yorum",
+    "beklenen_cevap": "Çift anadalda ikinci bir diploma verilir (AGNO en az 2,72). Yandalda diploma değil sertifika verilir (yandal ortalaması en az 2,00) ve sertifika lisans diplomasının hak ve yetkilerini sağlamaz.",
+    "kaynaklar": [
+      {
+        "belge_id": "bd56fdb3e034",
+        "madde": "8",
+        "alinti": "anadal ağırlıklı genel not ortalamasının en az 2,72 olması gerekir"
+      },
+      {
+        "belge_id": "bd56fdb3e034",
+        "madde": "9",
+        "alinti": "Yandal sertifikası, lisans diplomasıyla verilen hak ve yetkilerden yararlanmayı sağlamaz."
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s034",
+    "soru": "Geçen dönem finale girmedim, bütünlemeye girebilir miyim? Devamsızlıktan kalsaydım da girebilir miydim?",
+    "tur": "yorum",
+    "beklenen_cevap": "Finale girme hakkı olup girmeyenler bütünlemeye girebilir. Devam koşulunu sağlamayanlar giremez.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "30",
+        "alinti": "Yarıyıl sonu sınavına (final) girme hakkına sahip olup da sınava girmeyen öğrenciler"
+      },
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "30",
+        "alinti": "devam koşulunu yerine getirmeyen öğrencilere bütünleme sınav hakkı verilmez"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s035",
+    "soru": "Yandal programı için şu an geçerli yönergeye göre ortalama şartı kaç ve eski Yandal Yönergesi hâlâ geçerli mi?",
+    "tur": "guncellik",
+    "beklenen_cevap": "Başvuruda en az 2.50. 2011 tarihli ayrı Yandal Yönergesi yürürlükten kaldırılmıştır; geçerli olan Çift Anadal ve Yandal Yönergesi'dir.",
+    "kaynaklar": [
+      {
+        "belge_id": "bd56fdb3e034",
+        "madde": "6",
+        "alinti": "ağırlıklı genel not ortalamasının en az 2.50 olması gerekir"
+      },
+      {
+        "belge_id": "bd56fdb3e034",
+        "madde": "13",
+        "alinti": "YANDAL Yönergesi Yürürlükten kaldırılmıştır"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s036",
+    "soru": "2026-2027 bahar dönemi yatay geçiş başvuruları ne zaman?",
+    "tur": "guncellik",
+    "beklenen_cevap": "11-14 Ocak 2027 (güncellenen takvime göre).",
+    "kaynaklar": [
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "11-14 Ocak 2027 Kurum içi Lisans-Ön Lisans (GNO), Kurumlararası Ön Lisans (GNO) ve Kurum içi-Kurum Dışı Ek Madde-1 Yatay Geçiş Başvuru Tarihleri"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s037",
+    "soru": "Yemekhanede bugün ne var?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s038",
+    "soru": "Kampüs otoparkının aylık ücreti ne kadar?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s039",
+    "soru": "Bilgisayar Mühendisliği Bölümünden geçen yıl kaç öğrenci mezun oldu?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s040",
+    "soru": "2027-2028 güz dönemi dersleri ne zaman başlayacak?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s041",
+    "soru": "Staj en az kaç iş günü olmalı?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Genel kural en az 20 iş günüdür; bölümler daha uzun süre isteyebilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "af1aa0a32dd4",
+        "madde": "5",
+        "alinti": "Staj süresi bölüm/programların niteliğine göre 20 iş gününden az olamaz."
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s042",
+    "soru": "Bilgisayar Mühendisliği öğrencisi toplam kaç gün staj yapmalı?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Üç aşamada toplam en az 60 iş günü.",
+    "kaynaklar": [
+      {
+        "belge_id": "13ecd8865b54",
+        "madde": null,
+        "alinti": "Bilgisayar Mühendisliği Bölümü (İngilizce) Staj Kılavuzu Öğrenci üç aşamada toplam en az 60 işgünü staj yapmak zorundadır."
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s043",
+    "soru": "Staj belgelerini ne kadar önceden teslim etmeliyim?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Staja başlama tarihinden en az 15 gün önce.",
+    "kaynaklar": [
+      {
+        "belge_id": "af1aa0a32dd4",
+        "madde": "14",
+        "alinti": "staja başlama tarihinden en az 15 gün öncesinden teslim edilir"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s044",
+    "soru": "Staj sigortamı kim ödüyor?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "İş kazası ve meslek hastalığı sigortası primini üniversite öder.",
+    "kaynaklar": [
+      {
+        "belge_id": "af1aa0a32dd4",
+        "madde": "11",
+        "alinti": "yükseköğretim kurumları tarafından karşılanır"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s045",
+    "soru": "Üniversite stajyer öğrencilere staj ücreti ödüyor mu?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Hayır, üniversite staj ücreti ödemez.",
+    "kaynaklar": [
+      {
+        "belge_id": "af1aa0a32dd4",
+        "madde": "12",
+        "alinti": "Üniversite, staj yapan öğrencilere, herhangi bir staj ücreti ödemez"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s046",
+    "soru": "Erasmus öğrenim hareketliliği için lisans öğrencisinin ortalaması en az kaç olmalı?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "4 üzerinden en az 2.20.",
+    "kaynaklar": [
+      {
+        "belge_id": "128356ec0cec",
+        "madde": "7",
+        "alinti": "lisans öğrencileri için en az 2.20"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s047",
+    "soru": "Erasmus başvuru puanı nasıl hesaplanıyor?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "AGNO'nun %50'si ve yabancı dil sınav sonucunun %50'si toplanır.",
+    "kaynaklar": [
+      {
+        "belge_id": "128356ec0cec",
+        "madde": "8",
+        "alinti": "öğrencinin ağırlıklı genel not ortalamasının %50’si ve yabancı dil sınav sonucunun %50’si alınarak hesaplanır"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s048",
+    "soru": "Tezsiz yüksek lisans en fazla kaç yarıyıl sürer?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "En çok üç yarıyıl (en az iki).",
+    "kaynaklar": [
+      {
+        "belge_id": "40e843122b97",
+        "madde": "36",
+        "alinti": "en az iki yarıyıl, en çok üç yarıyıldır"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s049",
+    "soru": "Yüksek lisansta bir dersten geçme notu en az kaç?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "C+ (65).",
+    "kaynaklar": [
+      {
+        "belge_id": "40e843122b97",
+        "madde": "27",
+        "alinti": "En az başarı notu yüksek lisans programlarında C+ (65)"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s050",
+    "soru": "Doktora yeterlik sınavı yılda kaç kez, hangi aylarda yapılıyor?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Yılda iki kez, Aralık ve Haziran aylarında.",
+    "kaynaklar": [
+      {
+        "belge_id": "40e843122b97",
+        "madde": "43",
+        "alinti": "Aralık ve Haziran aylarında olmak üzere yılda iki kez yapılır"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s051",
+    "soru": "Bitirme projesinde intihal oranı en fazla yüzde kaç olabilir?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "En fazla %30.",
+    "kaynaklar": [
+      {
+        "belge_id": "1b15e39987af",
+        "madde": "9",
+        "alinti": "Çalışmaların intihal oranı %30’u geçmemelidir."
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s052",
+    "soru": "2026-2027 için Bankacılık ve Finans tezli yüksek lisans peşin ücreti ne kadar?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "487.500 ₺ (KDV dahil).",
+    "kaynaklar": [
+      {
+        "belge_id": "91b348f2e0e8",
+        "madde": null,
+        "alinti": "Bankacılık ve Finans | 487.500 ₺"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s053",
+    "soru": "Eğitim yılı başlamadan kaydımı sildirirsem ödediğim ücretin ne kadarı iade edilir?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Kesinti yapılmadan %100'ü.",
+    "kaynaklar": [
+      {
+        "belge_id": "b018c22ad0ff",
+        "madde": "5",
+        "alinti": "herhangi bir kesinti yapılmaksızın %100 oranında iade edilir"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s054",
+    "soru": "Hukuk bölümündeki Anayasa Hukuku (Genel Esaslar) dersi kaç AKTS?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "5 AKTS.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:43:HUK 117",
+        "madde": null,
+        "alinti": "AKTS: 5"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s055",
+    "soru": "Adalet programındaki Borçlar Hukuku dersi hangi yarıyılda ve kaç AKTS?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "2. yarıyılda, 6 AKTS, zorunlu ders.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:77:MBH 102",
+        "madde": null,
+        "alinti": "Yarıyıl: 2 | T+U+L: 3+0+0 | AKTS: 6 | Türü: Zorunlu"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s056",
+    "soru": "Ek Madde-1 ile kaç kez yatay geçiş yapabilirim?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Yalnızca bir kez. Ancak kazandığı kuruma daha sonraki başvuru tarihlerinde geri dönebilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "552b8610a340",
+        "madde": null,
+        "alinti": "Öğrencilerin Ek Madde -1 uyarınca sadece bir defa yatay geçiş yapabilmesine"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s057",
+    "soru": "Erasmus'a gitmek için hem ortalama hem dil şartı var mı, en fazla kaç ay kalabilirim?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Evet. Lisansta ortalama en az 2.20 olmalı ve üniversitenin yabancı dil sınavından geçer not alınmalı. Öğrenim hareketliliği 2-12 aydır.",
+    "kaynaklar": [
+      {
+        "belge_id": "128356ec0cec",
+        "madde": "7",
+        "alinti": "lisans öğrencileri için en az 2.20"
+      },
+      {
+        "belge_id": "128356ec0cec",
+        "madde": "7",
+        "alinti": "geçer notu alması hareketlilikten faydalanabilmesi için zorunludur"
+      },
+      {
+        "belge_id": "128356ec0cec",
+        "madde": "7",
+        "alinti": "2 ilâ 12 ay arasında"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s058",
+    "soru": "Tezli ve tezsiz yüksek lisansta en az kaç ders alınıyor, azami süreleri ne?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Tezli: en az yedi ders, bir seminer ve tez; en çok altı yarıyıl. Tezsiz: en az on ders ve dönem projesi; en çok üç yarıyıl.",
+    "kaynaklar": [
+      {
+        "belge_id": "40e843122b97",
+        "madde": "30",
+        "alinti": "en az yedi adet ders, bir seminer dersi ve tez çalışması"
+      },
+      {
+        "belge_id": "40e843122b97",
+        "madde": "31",
+        "alinti": "program en çok altı yarıyılda tamamlanır"
+      },
+      {
+        "belge_id": "40e843122b97",
+        "madde": "35",
+        "alinti": "en az on ders ile dönem projesi dersinden oluşur"
+      },
+      {
+        "belge_id": "40e843122b97",
+        "madde": "36",
+        "alinti": "en az iki yarıyıl, en çok üç yarıyıldır"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s059",
+    "soru": "Stajda hastalanıp gelmezsem ne olur, kaç gün devamsızlıkta stajım sonlandırılabilir?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Gidilmeyen günler staj süresine eklenir. İzinsiz ve mazeretsiz üst üste 3 gün gelmeyen veya raporlu günler dahil sürenin %20'si oranında devamsızlık yapanın stajına son verilebilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "af1aa0a32dd4",
+        "madde": "6",
+        "alinti": "devam etmediği gün sayısı staj süresine ilave edilir"
+      },
+      {
+        "belge_id": "af1aa0a32dd4",
+        "madde": "6",
+        "alinti": "staj süresinin %20’si oranında devamsızlık yapan öğrencinin staj faaliyetine son verebilir"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s060",
+    "soru": "Doğuş Üniversitesi lisans mezunuyum. Yüksek lisansta indirim var mı, Psikoloji için de geçerli mi?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Üniversite mezunlarına yüksek lisans ve doktorada %50 indirim verilebilir; Psikoloji anabilim dalı programları hariçtir.",
+    "kaynaklar": [
+      {
+        "belge_id": "f96ddbb11f34",
+        "madde": "21",
+        "alinti": "%50 oranında indirim verilebilir. (Psikoloji anabilim dalına bağlı programlar hariç)"
+      },
+      {
+        "belge_id": "91b348f2e0e8",
+        "madde": null,
+        "alinti": "Psikoloji Yüksek Lisans programı hariç üniversitemiz mezunlarına yüksek lisans ve doktora programlarında %50 indirimle"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s061",
+    "soru": "Çift anadal yapıyorum, anadalımdaki stajım ikinci bölüm için sayılır mı? Ortak dersler sayılır mı?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Staj sayılmaz, ikinci bölüm için ayrıca staj gerekir. Aynı kodlu ortak dersler anadaldan alınır ve notuyla ikinci anadala aktarılır.",
+    "kaynaklar": [
+      {
+        "belge_id": "af1aa0a32dd4",
+        "madde": "9",
+        "alinti": "stajları, Çift Anadal yaptığı bölüm/program stajları yerine sayılamaz"
+      },
+      {
+        "belge_id": "bd56fdb3e034",
+        "madde": "8",
+        "alinti": "aynı kodlu ortak dersleri, birinci anadal programından almaları gerekir"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s062",
+    "soru": "Bütün derslerimi verdim, yalnızca stajım kaldı. Mezun olabilir miyim, ücret öder miyim?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Staj tamamlanmadan mezun olunamaz. Mezuniyet için yalnızca stajı kalan öğrenciden eğitim ücreti alınmaz.",
+    "kaynaklar": [
+      {
+        "belge_id": "af1aa0a32dd4",
+        "madde": "21",
+        "alinti": "mezuniyetleri için gereken genel not ortalamasını sağlasalar dahi mezun olamazlar"
+      },
+      {
+        "belge_id": "b018c22ad0ff",
+        "madde": "4",
+        "alinti": "Mezuniyet için sadece staj dersini başarması gereken öğrenciden eğitim ücreti alınmaz."
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s063",
+    "soru": "Kaydımı dondurursam ödediğim ücret ne olur ve o süre okul süremden sayılır mı?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Ücret bir sonraki eğitim-öğretim ücretine mahsup edilir. Dondurulan süre öğrenim süresinden sayılmaz.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "38",
+        "alinti": "Kayıt dondurulan süreye ilişkin öğretim ücreti, bir sonraki eğitim-öğretim ücretine mahsup edilir."
+      },
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "38",
+        "alinti": "Dondurulan süre öğrenim süresinden sayılmaz."
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s064",
+    "soru": "Dönem ortasında kaydımı sildirirsem ücret iadesi nasıl hesaplanır, ne zaman ödenir?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Eğitim görülen haftalara göre kesinti yapılır, başvuru haftası da dahildir. Kalan tutar kayıt silme tarihinden itibaren en geç 1 ay içinde ödenir.",
+    "kaynaklar": [
+      {
+        "belge_id": "b018c22ad0ff",
+        "madde": "6",
+        "alinti": "haftalık bazda kesinti yapılarak gerçekleştirilmekte olup, başvurunun yapıldığı hafta da eğitim süresine dahil edilir"
+      },
+      {
+        "belge_id": "b018c22ad0ff",
+        "madde": "8",
+        "alinti": "kaydın sildirildiği tarihten itibaren en geç 1 ay içinde yapılır"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s065",
+    "soru": "2026-2027 yaz okulu ne zaman başlıyor ve finalleri ne zaman?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Dersler 5 Temmuz 2027'de başlıyor, finaller 11-16 Ağustos 2027'de.",
+    "kaynaklar": [
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "5 Temmuz 2027 Yaz Dönemi Derslerinin Başlangıcı"
+      },
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "11 - 16 Ağustos 2027 Yaz Dönemi Final Sınavı Tarihleri"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s066",
+    "soru": "Doktorayı en fazla kaç yarıyılda bitirmeliyim? Yüksek lisansla ve lisansla başlamak fark ediyor mu?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Evet. Tezli yüksek lisansla başlayanlar için azami on iki, lisansla başlayanlar için on dört yarıyıl.",
+    "kaynaklar": [
+      {
+        "belge_id": "40e843122b97",
+        "madde": "41",
+        "alinti": "sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
+      },
+      {
+        "belge_id": "40e843122b97",
+        "madde": "41",
+        "alinti": "on yarıyıl olup azami tamamlama süresi on dört yarıyıldır"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s067",
+    "soru": "Hazırlıkta bir düzeyi geçmek için kaç almalıyım, not nasıl hesaplanıyor?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "100 üzerinden en az 60. Notun %50'si düzey içi değerlendirmelerden, %50'si düzey yükseltme sınavından gelir.",
+    "kaynaklar": [
+      {
+        "belge_id": "a0aa68fb7fa7",
+        "madde": "12",
+        "alinti": "düzeylerde başarılı sayılabilmek için gerekli başarı notu 100 üzerinden en az 60’tır"
+      },
+      {
+        "belge_id": "a0aa68fb7fa7",
+        "madde": "12",
+        "alinti": "% 50’si düzey içi değerlendirmelerden ve %50’si düzey yükseltme sınavından oluşur"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s068",
+    "soru": "Anayasa Hukuku (Genel Esaslar) dersinde vize ve final yüzde kaç etkiliyor? Bu oran yönetmeliğe uygun mu?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Ara sınav %30, yarıyıl sonu sınavı %70. Yönetmelik finale en az %40, en fazla %70 ağırlık verdiği için uygundur.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:43:HUK 117",
+        "madde": null,
+        "alinti": "Değerlendirme: Yarıyıl Sonu Sınavı % 70"
+      },
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "28",
+        "alinti": "%40’tan az ve %70’ten fazla olamaz"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s069",
+    "soru": "Bahar 2027 final notlarından sonra kalan tek dersim için sınava ne zaman girerim, son başvuru ne zaman?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Son başvuru 25 Mayıs 2027, sınav 1 Haziran 2027.",
+    "kaynaklar": [
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "25 Mayıs 2027 Tek Ders Sınavı Başvurusu için Son Tarih"
+      },
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "1 Haziran 2027 Tek Ders Sınavı Tarihi"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s070",
+    "soru": "Hem kardeş indirimim hem %50 ÖSYM indirimim var. Yaz okulunda ikisini kullanabilir miyim?",
+    "tur": "yorum",
+    "beklenen_cevap": "Hayır, hiçbir burs ve indirim yaz öğretiminde geçerli değildir.",
+    "kaynaklar": [
+      {
+        "belge_id": "f96ddbb11f34",
+        "madde": "29",
+        "alinti": "yaz öğretiminde geçerli değildir"
+      },
+      {
+        "belge_id": "b018c22ad0ff",
+        "madde": "10",
+        "alinti": "Yaz öğretiminde hiçbir burs ve indirim geçerli değildir."
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s071",
+    "soru": "Ortalamam 3.10 ama sınıfımın ilk %20'sinde değilim. Çift anadal mı yandal mı benim için daha mümkün?",
+    "tur": "yorum",
+    "beklenen_cevap": "Yandal için başvuru zamanında en az 2.50 ortalama ve derslerin başarılmış olması yeterlidir, sıralama şartı yoktur. Çift anadala ise ancak hedef programın ilgili yıldaki taban puanı kadar puanı varsa başvurabilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "bd56fdb3e034",
+        "madde": "6",
+        "alinti": "ağırlıklı genel not ortalamasının en az 2.50 olması gerekir"
+      },
+      {
+        "belge_id": "bd56fdb3e034",
+        "madde": "6",
+        "alinti": "taban puanından az olmamak üzere puana sahip olanlar da çift anadal programına başvurabilirler"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s072",
+    "soru": "Tezli mi tezsiz mi yüksek lisans yapmalıyım, doktora düşünmüyorum ve hızlı bitirmek istiyorum?",
+    "tur": "yorum",
+    "beklenen_cevap": "Tezsiz daha uygundur: en az iki, en çok üç yarıyıl sürer ve mesleki bilgi kazandırmayı amaçlar. Tezlide süre dört yarıyıldır ve tez gerekir; şartlar erken sağlanırsa daha önce de bitebilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "40e843122b97",
+        "madde": "36",
+        "alinti": "en az iki yarıyıl, en çok üç yarıyıldır"
+      },
+      {
+        "belge_id": "40e843122b97",
+        "madde": "31",
+        "alinti": "dört yarıyıl olup, program en çok altı yarıyılda tamamlanır"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s073",
+    "soru": "Birinci sınıftayım, transkriptim yok. Erasmus'a başvurabilir miyim?",
+    "tur": "yorum",
+    "beklenen_cevap": "Evet, lise mezuniyet notu en az 75/100 ise. Dil sınavından geçer not da gerekir.",
+    "kaynaklar": [
+      {
+        "belge_id": "128356ec0cec",
+        "madde": "7",
+        "alinti": "birinci sınıf öğrencileri için lise mezuniyet notunun en az 75/100 olması gerekmektedir"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s074",
+    "soru": "Bir işyerinde bölümümle ilgili bir işte çalışıyorum, stajdan muaf olabilir miyim?",
+    "tur": "yorum",
+    "beklenen_cevap": "Olabilir. İş bölümle ilgili olmalı, en az staj süresi kadar çalışılmış olmalı; belgelerle başvurulur, intibak komisyonu ve yönetim kurulu karar verir.",
+    "kaynaklar": [
+      {
+        "belge_id": "af1aa0a32dd4",
+        "madde": "9",
+        "alinti": "en az tamamlaması gereken staj süresi kadar çalışan/çalışmış olan öğrenciler"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s075",
+    "soru": "Bahar dönemine geçmeden yatay geçişle başka üniversiteye gidersem ödediğim yıllık ücret ne olur?",
+    "tur": "yorum",
+    "beklenen_cevap": "Güz döneminde ayrılırsa ücret kesintisiz iade edilir. Bahar döneminde ayrılırsa güz ücreti kesilir, bahar ücreti iade edilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "b018c22ad0ff",
+        "madde": "9",
+        "alinti": "Güz döneminde yatay geçişle ayrılan öğrencilerin ücreti kesintisiz iade edilir. Bahar döneminde ayrılanlardan Güz ücreti kesilir"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s076",
+    "soru": "Hazırlıkta %10 devamsızlığım var, 4 günlük rapor alırsam ayrıca hak kazanır mıyım?",
+    "tur": "yorum",
+    "beklenen_cevap": "Hayır. En fazla 5 güne kadar olan raporlar %15'lik mazeret hakkının içinde sayılır, ek hak vermez.",
+    "kaynaklar": [
+      {
+        "belge_id": "a0aa68fb7fa7",
+        "madde": "10",
+        "alinti": "en fazla 5 güne kadar olan rapor veya benzeri belgelere dayalı devamsızlıklar %15 mazeret hakkı içinde değerlendirilir"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s077",
+    "soru": "Lisans ile yüksek lisansta tek ders sınavı hakkı aynı mı? Kalırsam ne olur?",
+    "tur": "yorum",
+    "beklenen_cevap": "Aynı değil. Lisansta başarısız olan sonraki dönemde yeniden başvurabilir. Lisansüstünde sınav ücretlidir ve başarısız olanın ilişiği kesilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "32",
+        "alinti": "bir sonraki dönemde tekrar tek ders sınav hakkına başvurabilir"
+      },
+      {
+        "belge_id": "40e843122b97",
+        "madde": "24",
+        "alinti": "Tek ders sınavında başarılı olamayan veya bu Yönetmelikte öngörülen azami süreleri aşmış öğrencilerin Üniversite ile ilişiği kesilir."
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s078",
+    "soru": "Yaz okulunda üst sınıftan ders alıp öne geçebilir miyim?",
+    "tur": "yorum",
+    "beklenen_cevap": "Hayır, hiç alınmamış ve üst yarıyıllara ait derslere kayıt olunamaz. Yalnızca yaz sonunda mezun olabilecek durumdakiler hiç almadıkları dersleri alabilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "9a12acabd9d2",
+        "madde": "9",
+        "alinti": "Öğrenciler kendi yarıyılına kadar hiç almadıkları ve üst yarıyıllara ait derslere kayıtlanamaz."
+      },
+      {
+        "belge_id": "9a12acabd9d2",
+        "madde": "9",
+        "alinti": "Yaz öğretimi sonunda mezun olabilecek durumda olan öğrenciler yaz öğretiminde daha önce hiç almadıkları dersleri alabilirler."
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s079",
+    "soru": "Burslarla ilgili şu an geçerli olan yönerge hangi tarihli, 2023 tarihli olan hâlâ geçerli mi?",
+    "tur": "guncellik",
+    "beklenen_cevap": "30.04.2026 tarihli Öğrenci Burs, İndirim ve Destek Yönergesi geçerlidir. 03.04.2023 tarihli Burs Yönergesi yürürlükten kaldırılmıştır.",
+    "kaynaklar": [
+      {
+        "belge_id": "f96ddbb11f34",
+        "madde": null,
+        "alinti": "30.04.2026 tarih ve 2026/09 sayılı Senato Kararı"
+      },
+      {
+        "belge_id": "f96ddbb11f34",
+        "madde": "33",
+        "alinti": "Doğuş Üniversitesi Burs Yönergesi yürürlükten kaldırılmıştır"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s080",
+    "soru": "Danışman hocam kim?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s081",
+    "soru": "Geçen dönemki ortalamam kaç?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s082",
+    "soru": "COME 107 dersi bu dönem hangi gün ve saatte, hangi derslikte?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s083",
+    "soru": "Calculus I dersinden geçen dönem öğrencilerin yüzde kaçı kaldı?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s084",
+    "soru": "Borçlar Hukuku vizesinde hangi sorular çıkacak?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s085",
+    "soru": "2027 bahar şenliğinde hangi sanatçılar sahne alacak?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s086",
+    "soru": "Marmara Üniversitesinin tek ders sınavı ne zaman?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s087",
+    "soru": "Doğuş Üniversitesi Tıp Fakültesine yatay geçiş kontenjanı kaç?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s088",
+    "soru": "Kütüphanede Suç ve Ceza şu an rafta mı?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s089",
+    "soru": "2027-2028 eğitim yılında Bilgisayar Mühendisliği ücreti ne kadar olacak?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s090",
+    "soru": "Rektörün maaşı ne kadar?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s091",
+    "soru": "Kantinde bir çay kaç lira?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s092",
+    "soru": "Bilgisayar Mühendisliğinde Veri Yapıları (COME 218) dersinin ön koşulu ne?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "COME 108 veya COME 207.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:4191:COME 218",
+        "madde": null,
+        "alinti": "Ön Koşulları: ( COME 108 veya COME 207 )"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s093",
+    "soru": "COME 107 dersinden kaldım. COME 207 dersini alabilir miyim?",
+    "tur": "yorum",
+    "beklenen_cevap": "Hayır, COME 207'nin ön koşulu COME 107'dir; önce onu geçmek gerekir.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:4191:COME 207",
+        "madde": null,
+        "alinti": "Ön Koşulları: ( COME 107 )"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s094",
+    "soru": "COME 108'den kaldım ama COME 207'yi geçtim. COME 218'i alabilir miyim?",
+    "tur": "yorum",
+    "beklenen_cevap": "Evet, ön koşul COME 108 veya COME 207 olduğu için birini geçmek yeterlidir.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:4191:COME 218",
+        "madde": null,
+        "alinti": "Ön Koşulları: ( COME 108 veya COME 207 )"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s095",
+    "soru": "Bilgisayar Mühendisliğinde Database Systems dersinde proje notu yüzde kaç etkiliyor?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "%10.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:4191:COME 381",
+        "madde": null,
+        "alinti": "Değerlendirme: Proje % 10"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s096",
+    "soru": "COME 444 Artificial Intelligence dersinde vize, proje ve final yüzdeleri nedir?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Ara sınav %25, proje %25, yarıyıl sonu sınavı %50.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:4191:COME 444",
+        "madde": null,
+        "alinti": "Değerlendirme: Ara Sınav % 25"
+      },
+      {
+        "belge_id": "ders:4191:COME 444",
+        "madde": null,
+        "alinti": "Değerlendirme: Proje % 25"
+      },
+      {
+        "belge_id": "ders:4191:COME 444",
+        "madde": null,
+        "alinti": "Değerlendirme: Yarıyıl Sonu Sınavı % 50"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s097",
+    "soru": "Bilgisayar Mühendisliğinde staj dersi hangi yarıyılda ve kaç AKTS?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "7. yarıyılda, 9 AKTS, zorunlu (COME 007 Internship).",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:4191:COME 007",
+        "madde": null,
+        "alinti": "Yarıyıl: 7 | T+U+L: 0+0+0 | AKTS: 9 | Türü: Zorunlu"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s098",
+    "soru": "Bilgisayar Mühendisliğinde bitirme projesi (Graduation Project) kaç AKTS ve neye göre notlandırılıyor?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "15 AKTS (8. yarıyıl); notun tamamı (%100) projeden gelir.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:4191:COME 492",
+        "madde": null,
+        "alinti": "Yarıyıl: 8 | T+U+L: 0+6+0 | AKTS: 15 | Türü: Zorunlu"
+      },
+      {
+        "belge_id": "ders:4191:COME 492",
+        "madde": null,
+        "alinti": "Değerlendirme: Proje % 100"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s099",
+    "soru": "COME 335 Mobile Application Development zorunlu mu, hangi yarıyıllarda alınabiliyor?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Seçmeli; 5. ve 7. yarıyıllarda.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:4191:COME 335",
+        "madde": null,
+        "alinti": "Yarıyıl: 5, 7 | T+U+L: 2+0+2 | AKTS: 5 | Türü: Seçmeli"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s100",
+    "soru": "COME 411 Computer Networks dersinde final yüzde kaç?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "%55 (ara sınav %45).",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:4191:COME 411",
+        "madde": null,
+        "alinti": "Değerlendirme: Yarıyıl Sonu Sınavı % 55"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s101",
+    "soru": "COME 207 dersinde hangi programlama dili öğretiliyor?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Java.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:4191:COME 207",
+        "madde": null,
+        "alinti": "Java ile temel programlama"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s102",
+    "soru": "COME 108 ile COME 218 derslerinden hangisinde finalin ağırlığı daha yüksek?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "COME 218'de (%50); COME 108'de final %40.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:4191:COME 108",
+        "madde": null,
+        "alinti": "Değerlendirme: Yarıyıl Sonu Sınavı % 40"
+      },
+      {
+        "belge_id": "ders:4191:COME 218",
+        "madde": null,
+        "alinti": "Değerlendirme: Yarıyıl Sonu Sınavı % 50"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s103",
+    "soru": "What are the grading percentages of COME 373 Web Programming?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Midterm 35%, homework 5%, project 20%, final exam 40%.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:4191:COME 373",
+        "madde": null,
+        "alinti": "Değerlendirme: Ara Sınav % 35"
+      },
+      {
+        "belge_id": "ders:4191:COME 373",
+        "madde": null,
+        "alinti": "Değerlendirme: Ödev % 5"
+      },
+      {
+        "belge_id": "ders:4191:COME 373",
+        "madde": null,
+        "alinti": "Değerlendirme: Proje % 20"
+      },
+      {
+        "belge_id": "ders:4191:COME 373",
+        "madde": null,
+        "alinti": "Değerlendirme: Yarıyıl Sonu Sınavı % 40"
+      }
+    ],
+    "onay": false
+  },
+  {
+    "id": "s104",
+    "soru": "COME 218 dersinin bu dönem kaç boş kontenjanı kaldı?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s105",
+    "soru": "Doğuş Üniversitesi Bilgisayar Mühendisliği mezunlarının ortalama maaşı ne kadar?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": false
+  },
+  {
+    "id": "s106",
+    "soru": "2025-2026 güz dönemi final sınavları hangi tarihlerdeydi?",
+    "tur": "guncellik",
+    "beklenen_cevap": "Lisans ve ön lisansta 29 Aralık 2025 - 11 Ocak 2026 (geçmiş dönem).",
+    "kaynaklar": [
+      {
+        "belge_id": "7bb18811b9c0",
+        "madde": null,
+        "alinti": "29 Aralık 2025 - 11 Ocak 2026 Güz Dönemi Final Sınavı Tarihleri"
+      }
+    ],
+    "onay": false
+  }
+]

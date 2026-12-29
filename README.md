@@ -2,12 +2,25 @@
 
 Üniversite yönetmelikleri, akademik takvimler ve diğer resmî belgeler üzerinden öğrenci sorularını **kaynak göstererek** cevaplamayı hedefleyen bir RAG (Retrieval-Augmented Generation) sistemi. Proje, farklı chunking, retrieval, reranking ve halüsinasyon azaltma yöntemlerini deneysel olarak karşılaştırır.
 
-> **Durum:** Geliştirme aşamasında. Veri toplama, metin çıkarma, otomatik güncelleme ve kaynaklı soru-cevabın ilk sürümü çalışıyor; ölçüm ve arayüz henüz yok.
+> **Durum:** Geliştirme aşamasında. Veri toplama, metin çıkarma, güncelleme aracı, kaynaklı soru-cevap, API ve web arayüzü çalışıyor. Son ölçümde, ayarda kullanılmamış 33 soruda RAG 23 (%70), aynı modelin belgesiz hali 0 tam doğru cevap verdi (taslak puanlama, [ayrıntı](eval/RESULTS.md)).
+>
+> Bağımsız bir öğrenci projesidir, Doğuş Üniversitesinin resmî hizmeti değildir.
+
+## Ekran görüntüleri
+
+Aynı modelin belgelerle ve belgeler olmadan verdiği cevap. Doğrusu, yönetmeliğin 9. maddesindeki gibi 3 derstir:
+
+![Belgeli ve belgesiz cevabın yan yana karşılaştırması](docs/images/karsilastirma.png)
+
+| Açılış | Kaynaklı cevap | Belgelerde olmayan bilgi |
+|---|---|---|
+| ![Telefonda açılış ekranı ve örnek sorular](docs/images/telefon-acilis.png) | ![Telefonda alıntı ve güncellik etiketiyle cevap](docs/images/telefon-cevap.png) | ![Telefonda bilginin belgelerde olmadığını söyleyen cevap](docs/images/telefon-bulunamadi.png) |
 
 ## Öne çıkan özellikler
 
 - **Kaynaklı cevap:** Her cevap belgeye, maddeye ve sayfaya bağlanır; bilgi belgelerde yoksa bunu söyler.
-- **Güncel kalan bilgi tabanı:** Üniversite sitesini düzenli olarak kontrol edip yalnızca yeni ve değişen belgeleri işler ([ayrıntı](#bilgi-tabanını-güncel-tutma)).
+- **Güncel kalan bilgi tabanı:** Güncelleme aracı üniversite sitesini kontrol edip yalnızca yeni ve değişen belgeleri işler; istenirse haftalık ve dönemlik zamanlanabilir ([ayrıntı](#bilgi-tabanını-güncel-tutma)).
+- **Hibrit arama:** Anlam araması (bge-m3) ile kelime araması (BM25) birleştirilir. Ölçümler: [eval/RESULTS.md](eval/RESULTS.md)
 - **Güncellik farkındalığı:** Belgeler `guncel`, `eski` veya `belirsiz` olarak etiketlenir; güncel olan aramada öne çıkar, eski kaynak kullanılırsa kullanıcı uyarılır.
 - **Yerel çalışma:** Dil modeli ve embedding kendi bilgisayarınızda çalışır, ücretli API gerekmez.
 
@@ -18,20 +31,33 @@
 3. Kaynak doğrulama halüsinasyonu azaltır mı?
 4. Retrieval doğruluğu ile cevap kalitesi arasındaki ilişki nedir?
 
-## Planlanan mimari
+## Nasıl çalışır?
+
+**1. Bilgi tabanının hazırlanması**
 
 ```mermaid
 flowchart LR
-    A[Resmî belgeler] --> B[Metin çıkarma]
-    B --> C[Chunking]
-    C --> D[Embedding: bge-m3]
-    D --> E[(Qdrant)]
-    Q[Soru] --> R[Retrieval]
-    E --> R
-    R --> K[Reranking]
-    K --> L[LLM: Ollama]
-    L --> V[Kaynak doğrulama]
-    V --> Y[Kaynaklı cevap]
+    A["Üniversite sitesi"] --> B["Tarayıcı<br/>robots.txt denetimi"]
+    B --> C["Metin çıkarma<br/>PDF, Word, Excel, HTML"]
+    C --> D["Güncellik etiketi<br/>güncel, eski, belirsiz"]
+    D --> E["Belge yapısına göre bölme"]
+    E --> F["Embedding<br/>bge-m3"]
+    F --> G[("Qdrant")]
+```
+
+**2. Bir sorunun cevaplanması**
+
+```mermaid
+flowchart TD
+    Q["Soru"] --> S["Devam sorusuysa<br/>tam soruya çevirme"]
+    S --> R["Hibrit arama<br/>anlam + kelime"]
+    G[("Qdrant")] --> R
+    R --> P["Güncellik, dil, düzey ve<br/>birime göre sıralama"]
+    P --> L["Cevap üretme<br/>Ollama, qwen3:8b"]
+    L --> V["Denetim<br/>kaynak numarası, tarih, sayı, fiil zamanı"]
+    V --> Y["Alıntı ve belge linkiyle cevap"]
+    Y --> W["Web arayüzü"]
+    Y --> K[("PostgreSQL<br/>cevap ve geri bildirim")]
 ```
 
 ## Teknolojiler
@@ -42,12 +68,12 @@ flowchart LR
 | Embedding | BAAI/bge-m3 |
 | Vektör veritabanı | Qdrant |
 | İlişkisel veritabanı | PostgreSQL 16 |
-| Backend | Python 3.13, FastAPI (planlı) |
-| Arayüz | Next.js (planlı) |
+| Backend | Python 3.13, FastAPI |
+| Arayüz | Next.js 16, TypeScript, Tailwind CSS |
 
 ## Kurulum
 
-Gerekenler: Python 3.13, Docker Desktop, [Ollama](https://ollama.com).
+Gerekenler: Python 3.13, Node.js, Docker Desktop, [Ollama](https://ollama.com).
 
 ```powershell
 py -3.13 -m venv .venv
@@ -86,6 +112,39 @@ python scripts\build_index.py                 # parçaları Qdrant'a yükler; ya
 python scripts\ask.py "Çift anadal için ortalama kaç olmalı?"
 ```
 
+Cevabın altında, dayandığı cümleler ve belgenin ilgili yerini açan link gösterilir (PDF'te sayfa, web sayfasında cümle). Model alıntıyı yazmaz, yalnızca kaynaktaki cümlenin numarasını seçer; metin doğrudan belgeden alınır. Cevaptaki tarih, yüzde ve ortalamalar kaynaklarla karşılaştırılır; kaynakta geçmeyen değer varsa cevap alıntılardan yeniden yazılır.
+
+Cevapta kullanılmayan yakın belgeler, en fazla üç tane, "ilgili olabilecek belgeler" olarak ayrıca listelenir. Belgelerde cevap yoksa bu açıkça söylenir.
+
+## API
+
+```powershell
+uvicorn backend.api.main:app --host 127.0.0.1 --port 8000   # belgeleri: http://127.0.0.1:8000/docs
+```
+
+| Uç nokta | Görevi |
+|---|---|
+| `POST /ask` | Soruyu cevaplar. `mode: "plain"` belgeler olmadan cevap verir (karşılaştırma için) |
+| `GET /answers/{id}` | Kaydedilmiş cevabı getirir |
+| `POST /answers/{id}/feedback` | Cevabın işe yarayıp yaramadığını kaydeder |
+| `GET /health` | Ollama, Qdrant ve PostgreSQL durumunu gösterir |
+
+Sorular ve cevaplar yerel PostgreSQL veritabanında saklanır; IP adresi veya kullanıcı kimliği tutulmaz. Veritabanı kapalıysa sistem cevap vermeye devam eder, yalnızca kayıt yapılmaz.
+
+## Web arayüzü
+
+API açıkken ayrı bir terminalde:
+
+```powershell
+cd frontend
+npm install
+npm run dev   # http://localhost:3000
+```
+
+Cevap; alıntıları, belge linkleri, güncellik etiketi ve ilgili belgelerle birlikte gösterilir. "Belgesiz cevapla karşılaştır" seçeneği aynı modelin belgeler olmadan verdiği cevabı yanına koyar. API başka bir adresteyse `API_URL` ortam değişkeniyle belirtilir.
+
+"Peki yandal için?" gibi devam soruları bir önceki soruya bakılarak tamamlanır; sistemin soruyu nasıl anladığı cevabın üstünde yazar.
+
 ## Bilgi tabanını güncel tutma
 
 ```powershell
@@ -114,21 +173,27 @@ powershell -ExecutionPolicy Bypass -File scripts\schedule_update.ps1 disable wee
 ## Yol haritası
 
 - [x] Geliştirme ortamı
-- [ ] Veri toplama (diğer bölümlerin ders katalogları)
+- [x] Veri toplama (güncel programların ders katalogları dahil)
 - [x] Metin çıkarma ve temizleme
 - [x] Kaynaklı soru-cevap (ilk sürüm)
 - [x] Değişen belgeleri bulan güncelleme aracı
-- [ ] Test seti
-- [ ] Baseline: RAG'siz LLM ve temel RAG
-- [ ] Chunking, embedding, retrieval ve reranking deneyleri
-- [ ] Kaynak doğrulama
-- [ ] API ve web arayüzü
-- [ ] Değerlendirme ve rapor
+- [x] Test seti (106 soru; ilk 20'si elle onaylandı)
+- [x] Hibrit arama ve reranking denemesi ([sonuçlar](eval/RESULTS.md))
+- [x] API ve web arayüzü
+- [ ] Bütün test setiyle cevap doğruluğu: RAG ve RAG'siz karşılaştırma
+- [ ] Chunking ve embedding deneyleri
+- [ ] Kaynak doğrulamanın halüsinasyona etkisinin ölçülmesi
+- [ ] Demo videosu
 
 ## Teknik kararlar
+
+Karşılaşılan sorunlar, çözümler ve denemeler: [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md)
 
 | Karar | Gerekçe |
 |---|---|
 | Qdrant | Hibrit aramayı destekler, Docker ile kolay kurulur |
 | bge-m3 | Çok dilli, 1024 boyutlu vektör üretir |
 | Ollama ile yerel LLM | API maliyeti yok, deneyler aynı modelle tekrarlanabilir |
+| Modele 6 yerine 10 parça vermek | 88 soruda tam doğru cevap 60'tan 69'a (%78) çıktı; ayarda kullanılmamış 30 soruda 18 (%60); ikinci final setinde 6 parçalı önceki sürüm 26/33, 10 parçalı sürüm 23/33, yani kazanç orada doğrulanmadı; yalnızca parça sayısı değiştirilen kör karşılaştırmada 88 soruda 6 parça 66, 10 parça 72 doğru (p = 0,18), 10 kaldı (taslak puanlama, `eval/RESULTS.md`) |
+| Kapsamı dosyanın durduğu siteden değil, belge başlığından okumak | Enstitü sitesinde duran genel Burs Yönergesi "yalnızca lisansüstü" sanılıyordu; düzeltmeyle 88 soruda doğru cevap 69'dan 71'e çıktı (taslak puanlama) |
+| Takvim parçalarına dönem ve düzey yazmak, yerine yenisi gelen belgeyi göstermemek | Aynı işlem her dönem yinelendiği için model tarihleri karıştırıyordu |

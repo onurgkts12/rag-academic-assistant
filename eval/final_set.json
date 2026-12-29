@@ -1,0 +1,540 @@
+[
+  {
+    "id": "f001",
+    "soru": "Muafiyet sonucuma kaç gün içinde itiraz edebilirim?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Derslerin otomasyon sistemine işlenmesinden itibaren 5 iş günü içinde, dilekçeyle dekanlığa/müdürlüğe.",
+    "kaynaklar": [
+      {
+        "belge_id": "c56a7de004ea",
+        "madde": "5",
+        "alinti": "itiraz süresi, derslerin otomasyon sistemine işlemesi itibariyle 5 (beş) iş günüdür"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f002",
+    "soru": "Dört yıllık bölümde okuyorum, sosyal transkript için en az kaç puan toplamalıyım?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "En az 500 puan.",
+    "kaynaklar": [
+      {
+        "belge_id": "cc07777f5e4a",
+        "madde": "7",
+        "alinti": "dört yıl eğitim veren bölüm/programlar için en az “500”"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f003",
+    "soru": "Öğrenci temsilciliğine aday olmak için ortalamam en az kaç olmalı?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "4 üzerinden en az 2,75.",
+    "kaynaklar": [
+      {
+        "belge_id": "7cae97192cd6",
+        "madde": "6",
+        "alinti": "Genel not ortalamasının 4 üzerinden 2,75 ve üstü olması"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f004",
+    "soru": "Öğrenci kimlik kartımı kaybettim, yenisini nasıl alırım?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Kart Başvuru Formu doldurulur, belirlenen bedelin yatırıldığını gösteren dekontla birlikte Öğrenci İşleri Müdürlüğüne verilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "7",
+        "alinti": "Kart Başvuru Formunu doldurarak Rektörlük tarafından belirlenen bedelin yatırıldığını gösteren dekontla birlikte Öğrenci İşleri Müdürlüğüne sunulması gerekir"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f005",
+    "soru": "Görevli öğrenci olarak ayda en fazla kaç saat çalışabilirim?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Ayda en fazla 60 saat.",
+    "kaynaklar": [
+      {
+        "belge_id": "1c0310efbf30",
+        "madde": null,
+        "alinti": "ayda en fazla 60 saat çalışabilmekte"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f006",
+    "soru": "Yemekhane hangi saatler arasında açık?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Hafta içi her gün 11.30-14.00.",
+    "kaynaklar": [
+      {
+        "belge_id": "560561c1f958",
+        "madde": null,
+        "alinti": "Hafta içi her gün 11.30-14.00 saatleri arasında"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f007",
+    "soru": "Üniversitenin kendi yurdu var mı?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Hayır, üniversiteye ait yurt yok.",
+    "kaynaklar": [
+      {
+        "belge_id": "ad835357919d",
+        "madde": null,
+        "alinti": "Üniversitemize ait yurdumuz bulunmamaktadır"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f008",
+    "soru": "Uluslararası Bakalorya (IB) diploma notum 36, yüzde kaç burs alırım?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "Tam ücretli lisans programına kayıtta %35.",
+    "kaynaklar": [
+      {
+        "belge_id": "f96ddbb11f34",
+        "madde": "17",
+        "alinti": "35-39 %35"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f009",
+    "soru": "2026-2027 Executive MBA tezsiz yüksek lisans ücreti ne kadar?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "464.000 TL (KDV dahil).",
+    "kaynaklar": [
+      {
+        "belge_id": "14be915ca201",
+        "madde": null,
+        "alinti": "Executive MBA | 464.000 ₺"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f010",
+    "soru": "2026-2027 bahar dönemi vizeleri hangi tarihlerde?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "15-27 Mart 2027.",
+    "kaynaklar": [
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "15 Mart-27 Mart 2027 Ön Lisans ve Lisans Bahar Dönemi Ara Sınav Tarihleri"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f011",
+    "soru": "Bilgisayar Programcılığında Algoritma ve Programlama dersi kaç AKTS ve hangi yarıyılda?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "6 AKTS, 1. yarıyıl.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:29:BLP 1001",
+        "madde": null,
+        "alinti": "Yarıyıl: 1 | T+U+L: 2+2+0 | AKTS: 6"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f012",
+    "soru": "Hemşirelik Esasları (HEM 102) dersinde uygulama notu yüzde kaç etkiliyor?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "%30.",
+    "kaynaklar": [
+      {
+        "belge_id": "ders:4134:HEM 102",
+        "madde": null,
+        "alinti": "Değerlendirme: Uygulama % 30"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f013",
+    "soru": "Lisans öğrencisi başka bir üniversiteden özel öğrenci olarak ders almak için en az kaç yarıyıl okumuş olmalı?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "En az iki yarıyılı tamamlamış olmalı.",
+    "kaynaklar": [
+      {
+        "belge_id": "7ed07ba20add",
+        "madde": "4",
+        "alinti": "lisans programlarının en az iki yarıyılını"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f014",
+    "soru": "Tezli yüksek lisansta tez danışmanı en geç ne zamana kadar önerilir?",
+    "tur": "dogrudan",
+    "beklenen_cevap": "En geç birinci yarıyıl sonuna kadar.",
+    "kaynaklar": [
+      {
+        "belge_id": "40e843122b97",
+        "madde": "32",
+        "alinti": "bir tez danışmanını en geç birinci yarıyıl sonuna kadar Enstitüye önerir"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f015",
+    "soru": "Azami süremi doldurdum, ek sınav hakkım kaç tane? 2026-2027 güz dönemi için son başvuru ve sınavlar ne zaman?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "İki ek sınav hakkı. Son başvuru 7 Ocak 2027, sınavlar 12-13 Ocak 2027.",
+    "kaynaklar": [
+      {
+        "belge_id": "4d5b5b92f540",
+        "madde": null,
+        "alinti": "başarısız oldukları bütün dersler için iki ek sınav hakkı verilir"
+      },
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "7 Ocak 2027 Azami Öğrenim Süresini Dolduran ve 44. Madde Kapsamında Ek Sınav Hakkı Olan Öğrenciler İçin Son Başvuru Tarihi"
+      },
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "12-13 Ocak 2027 Azami Öğrenim Süresini Dolduran ve 44. Madde Kapsamında Ek Sınav Hakkı Olan Öğrenciler İçin Sınav Tarihleri"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f016",
+    "soru": "Diplomamı kaybettim ne yapmalıyım? Diplomam yalnızca yıpransaydı da gazete ilanı gerekir miydi?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Kayıpta gazeteye kayıp ilanı verilir; ilan, nüfus cüzdanı sureti ve ücret dekontuyla başvurulur, ikinci nüsha düzenlenir. Yıpranmada gazete ilanı gerekmez; dilekçe, eski diploma ve nüfus cüzdanı suretiyle başvurulur.",
+    "kaynaklar": [
+      {
+        "belge_id": "8c5c65545df1",
+        "madde": "19",
+        "alinti": "yurt genelinde yayımlanan gazetelerden birine kayıp ilânı verir"
+      },
+      {
+        "belge_id": "8c5c65545df1",
+        "madde": "21",
+        "alinti": "(gazete ilanı hariç) duplikata düzenlenir"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f017",
+    "soru": "Önceki üniversitemdeki derslerden muaf olmak için hangi belgeleri vermeliyim, en fazla ne kadar muafiyet alabilirim?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Dilekçe, onaylı ders içerikleri ve onaylı transkript; fotokopi ya da onaysız belge kabul edilmez. Muafiyet, programın mezuniyet AKTS toplamının %75'ini geçemez.",
+    "kaynaklar": [
+      {
+        "belge_id": "c56a7de004ea",
+        "madde": "5",
+        "alinti": "onaylanmış (mühürlü, kaşeli ve imzalı) ders içerikleri ve not belgesi (transkript) eklenmelidir"
+      },
+      {
+        "belge_id": "c56a7de004ea",
+        "madde": "6",
+        "alinti": "toplam AKTS kredi yükünün %75’ini geçemez"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f018",
+    "soru": "Yüksek lisansta kaydımı en fazla ne kadar dondurabilirim, bu süre öğrenim süremden sayılır mı?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Bir defada en çok bir yarıyıl, toplamda en fazla iki yarıyıl (askerlikte askerlik süresi kadar). Öğrenim süresinden sayılmaz.",
+    "kaynaklar": [
+      {
+        "belge_id": "40e843122b97",
+        "madde": "16",
+        "alinti": "bu süre tüm öğrenim süresi için iki yarıyılı aşamaz"
+      },
+      {
+        "belge_id": "40e843122b97",
+        "madde": "16",
+        "alinti": "Bu süre öğrenim süresinden sayılmaz"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f019",
+    "soru": "Doktora yeterliği geçtim. Tez önerimi ne kadar sürede savunmalıyım, raporu komiteye ne zaman vermeliyim, komite kaç kişi?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "En geç altı ay içinde savunulur; yazılı rapor savunmadan en az on beş gün önce dağıtılır; tez izleme komitesi üç öğretim üyesinden oluşur.",
+    "kaynaklar": [
+      {
+        "belge_id": "40e843122b97",
+        "madde": "45",
+        "alinti": "en geç altı ay içinde yapacağı araştırmanın başlığını"
+      },
+      {
+        "belge_id": "40e843122b97",
+        "madde": "45",
+        "alinti": "sözlü savunmadan en az on beş gün önce tez izleme komitesi üyelerine dağıtır"
+      },
+      {
+        "belge_id": "40e843122b97",
+        "madde": "44",
+        "alinti": "Tez izleme komitesi üç öğretim üyesinden oluşur"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f020",
+    "soru": "Yüksek lisans tezinde ve tezsiz programın projesinde Turnitin benzerlik oranı en fazla kaç olabilir?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Tezde en fazla %20, projede en fazla %25; ikisinde de tek kaynak benzerliği en fazla %5.",
+    "kaynaklar": [
+      {
+        "belge_id": "10b7bc18eaf2",
+        "madde": null,
+        "alinti": "Benzerlik oranının en fazla %20, tek kaynak benzerlik oranının en fazla %5"
+      },
+      {
+        "belge_id": "95415ac87b94",
+        "madde": null,
+        "alinti": "Benzerlik oranının en fazla %25, tek kaynak benzerlik oranının en fazla %5"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f021",
+    "soru": "2026-2027 bahar vizesine giremezsem mazeret başvurusunun son günü ne, mazeret sınavları ne zaman?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Son başvuru 7 Nisan 2027, mazeret sınavları 13-15 Nisan 2027.",
+    "kaynaklar": [
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "7 Nisan 2027 Ara Sınav Mazeret Başvuruları İçin Son Tarih"
+      },
+      {
+        "belge_id": "155369af7459",
+        "madde": null,
+        "alinti": "13-15 Nisan 2027 Ara Sınav Mazeret Sınavı Tarihleri"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f022",
+    "soru": "Psikolojik danışmanlık için nasıl randevu alırım, görüşme ne kadar sürer?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "E-posta gönderilir ya da mesai saatlerinde ofise gidilip bilgi formu doldurulur ve randevu kartı alınır. Görüşme 40-50 dakika sürer.",
+    "kaynaklar": [
+      {
+        "belge_id": "c1a67af56dc0",
+        "madde": null,
+        "alinti": "“bilgi formu” doldurmaları ve “randevu kartı” almaları gerekmektedir"
+      },
+      {
+        "belge_id": "c1a67af56dc0",
+        "madde": null,
+        "alinti": "40-50 dakika arası sürmektedir"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f023",
+    "soru": "Okul ücretini iki ayrı kredi kartıyla ödeyebilir miyim, senet kabul ediliyor mu?",
+    "tur": "cok_parcali",
+    "beklenen_cevap": "Evet, Sanal POS üzerinden birden fazla kredi kartıyla ödenebilir. Çek ya da senet kabul edilmiyor.",
+    "kaynaklar": [
+      {
+        "belge_id": "ad835357919d",
+        "madde": null,
+        "alinti": "ödeme birden fazla kredi kartı ile yapılabilmektedir"
+      },
+      {
+        "belge_id": "ad835357919d",
+        "madde": null,
+        "alinti": "Üniversitemiz çek ya senet kabul etmemektedir"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f024",
+    "soru": "Başka üniversiteden özel öğrenci olarak ders alırsam o dönem Doğuş'a ücret öder miyim, dönem okul süremden sayılır mı?",
+    "tur": "yorum",
+    "beklenen_cevap": "İkisi de evet: Doğuş'a karşı mali yükümlülük sürer ve bu dönemler normal öğrenim süresinden sayılır.",
+    "kaynaklar": [
+      {
+        "belge_id": "7ed07ba20add",
+        "madde": "6",
+        "alinti": "üniversiteye karşı mali yükümlülüklerini yerine getirmek zorundadırlar"
+      },
+      {
+        "belge_id": "7ed07ba20add",
+        "madde": "6",
+        "alinti": "Özel öğrenci olarak ders alınan dönemler normal öğrenim süresinden sayılır"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f025",
+    "soru": "Yeni yerleştiğim bölümde 110 AKTS dersten muaf oldum. Kaçıncı yarıyıldan başlarım?",
+    "tur": "yorum",
+    "beklenen_cevap": "5. yarıyıldan (105-134 AKTS aralığı).",
+    "kaynaklar": [
+      {
+        "belge_id": "c56a7de004ea",
+        "madde": "6",
+        "alinti": "105-134 arası 5.yarıyıla"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f026",
+    "soru": "İkinci sınıftayım, ortalamam 2.80 ve uyarma cezam var. Öğrenci temsilciliğine aday olabilir miyim?",
+    "tur": "yorum",
+    "beklenen_cevap": "Bu koşullar engel değil: en az ikinci sınıf ve 2,75 ortalama sağlanıyor, uyarma cezası istisna. Diğer şartlar da (kayıt dondurmamış olmak gibi) sağlanmalı.",
+    "kaynaklar": [
+      {
+        "belge_id": "7cae97192cd6",
+        "madde": "6",
+        "alinti": "Uyarma cezası dışında disiplin cezası almamış olması"
+      },
+      {
+        "belge_id": "7cae97192cd6",
+        "madde": "6",
+        "alinti": "Genel not ortalamasının 4 üzerinden 2,75 ve üstü olması"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f027",
+    "soru": "Hazırlık öğrencisiyim. 1 Aralık 2026'da kaydımı sildirirsem ödediğim yıllık ücretin ne kadarı kesilir?",
+    "tur": "yorum",
+    "beklenen_cevap": "%50'si kesilir: 2. modül 9 Kasım 2026'da, 3. modül 25 Ocak 2027'de başlıyor; 1 Aralık bu iki tarih arasında.",
+    "kaynaklar": [
+      {
+        "belge_id": "aff3c3f5285f",
+        "madde": null,
+        "alinti": "ücretin %50’si kesilir, kalan tutar iade edilir"
+      },
+      {
+        "belge_id": "22f963391e75",
+        "madde": null,
+        "alinti": "9 Kasım 2026 II.Dönem Derslerin Başlaması"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f028",
+    "soru": "Raporlu olduğum günlerde bir vizeye girdim. Kaçırdığım öbür vizeler için mazeret sınavı isteyebilir miyim?",
+    "tur": "yorum",
+    "beklenen_cevap": "Hayır. Raporlu olunan tarihlerde ara sınava giren öğrencinin mazeret sınavı talebi reddedilir.",
+    "kaynaklar": [
+      {
+        "belge_id": "0479ef2eab90",
+        "madde": "29",
+        "alinti": "Raporlu oldukları tarihlerde ara sınavlara katılan öğrencilerin mazeret sınavına girme talepleri reddedilir"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f029",
+    "soru": "Diploma işlemlerinde 2019 tarihli Diploma Yönergesi hâlâ geçerli mi?",
+    "tur": "guncellik",
+    "beklenen_cevap": "Hayır. 2025 tarihli yeni Diploma Yönergesi 2019 tarihli yönergeyi yürürlükten kaldırdı.",
+    "kaynaklar": [
+      {
+        "belge_id": "8c5c65545df1",
+        "madde": "23",
+        "alinti": "“Doğuş Üniversitesi Diploma, Diploma Defteri ile Sertifika ve Diğer İlgili Belgelerin Düzenlenmesine İlişkin Yönerge” yürürlükten kaldırılmıştır"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f030",
+    "soru": "2025-2026 mezuniyet töreni ne zaman ve nerede yapıldı?",
+    "tur": "guncellik",
+    "beklenen_cevap": "Duyuruya göre 20 Haziran 2026 Cumartesi, Bostancı Gösteri Merkezi.",
+    "kaynaklar": [
+      {
+        "belge_id": "292d34b98846",
+        "madde": null,
+        "alinti": "20 Haziran 2026 Cumartesi günü Bostancı Gösteri Merkezi"
+      }
+    ],
+    "onay": true
+  },
+  {
+    "id": "f031",
+    "soru": "Kütüphaneden aynı anda en fazla kaç kitap ödünç alabilirim?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": true
+  },
+  {
+    "id": "f032",
+    "soru": "Görevli öğrencilere saat başı kaç lira ödeniyor?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": true
+  },
+  {
+    "id": "f033",
+    "soru": "2026-2027 mezuniyet töreni hangi gün yapılacak?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": true
+  },
+  {
+    "id": "f034",
+    "soru": "Psikolojik danışmanlıkta bu hafta boş randevu var mı?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": true
+  },
+  {
+    "id": "f035",
+    "soru": "Staj defterim onaylandı mı?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": true
+  },
+  {
+    "id": "f036",
+    "soru": "Spor salonu pazar günleri kaçta açılıyor?",
+    "tur": "cevapsiz",
+    "beklenen_cevap": "Bu bilgi belgelerde yok.",
+    "kaynaklar": [],
+    "onay": true
+  }
+]

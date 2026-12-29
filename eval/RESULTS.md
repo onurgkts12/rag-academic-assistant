@@ -1,0 +1,262 @@
+# Ölçüm sonuçları
+
+Her satır aynı test setiyle ölçülür. Yeni bir deneme yapıldığında eski satır silinmez, altına eklenir.
+
+## Arama isabeti
+
+**Ne ölçülüyor?** Sorunun cevabını içeren alıntıların, modele verilen metin parçalarında bulunup bulunmadığı. Üretilen cevabın doğruluğu değildir.
+Aynı bilgi başka bir belgede farklı cümleyle geçiyorsa "bulunamadı" sayılır; gerçek isabet biraz daha yüksek olabilir.
+
+**Test seti:** 106 soru; ölçüme cevabı belgelerde olan 88 soru girer, 18 cevapsız soru girmez.
+
+| Tarih | Yöntem | Parça sayısı | Bütün alıntılar bulundu | En az biri bulundu |
+|---|---|---|---|---|
+| 28.12.2026 | **Başlangıç:** vektör arama (bge-m3, 1600 karakter), güncellik + dil + yıl sıralaması | 6 | 56/88 (%64) | 63/88 (%72) |
+| 28.12.2026 | Aynı yöntem | 15 | 68/88 (%77) | 77/88 (%88) |
+| 28.12.2026 | **Hibrit arama:** vektör + kelime (BM25, ağırlık 0,15) | 6 | **68/88 (%77)** | 75/88 (%85) |
+| 28.12.2026 | Hibrit + reranking (bge-reranker-v2-m3, ilk 30 aday, yalnızca reranker puanı) | 6 | 67/88 (%76) | 77/88 (%88) |
+| 28.12.2026 | Hibrit + reranking (ilk 20 aday, hibrit puanı + 0,4 × reranker; 15 ayarın en iyisi) | 6 | 69/88 (%78) | 79/88 (%90) |
+| 28.12.2026 | Hibrit, aynı belgeden en fazla **4** parça (önce 3) | 6 | **71/88 (%81)** | 77/88 (%88) |
+| 28.12.2026 | Hibrit, aynı belgeden en fazla 4 parça | 10 | 72/88 (%82) | 80/88 (%91) |
+| 28.12.2026 | Hibrit, aynı belgeden en fazla 4 parça | 15 | 76/88 (%86) | 84/88 (%95) |
+| 28.12.2026 | Hibrit, belge başına 4 parça, **düzey ve birim önceliği** (lisansüstü 0,05, birim 0,08) | 6 | **74/88 (%84)** | 81/88 (%92) |
+
+Başlangıç ölçümünün soru türüne göre dağılımı (6 parça):
+
+| Tür | Soru | Bütün alıntılar | En az biri |
+|---|---|---|---|
+| Doğrudan | 44 | 33 (%75) | 33 (%75) |
+| Çok parçalı | 25 | 12 (%48) | 16 (%64) |
+| Yorum | 15 | 11 (%73) | 12 (%80) |
+| Güncellik | 4 | 0 (%0) | 2 (%50) |
+
+Hibrit aramada dağılım (6 parça): doğrudan 40/44 (%91), çok parçalı 14/25 (%56), yorum 12/15 (%80), güncellik 2/4 (%50).
+13 soru düzeldi, 1 soru (s064) geriledi. Kelime ağırlığı 0,10-0,20 arasında sonuç değişmedi. Ağırlık bu test setinde seçildiği için
+yeni sorularda kazanç bir miktar düşük çıkabilir.
+
+**Reranking kullanılmadı:** En iyi ayar yalnızca 1 soru kazandırdı (2 düzeldi, 1 geriledi). Buna karşılık 30 adayı puanlamak işlemcide
+soru başına ortanca 15,7 saniye sürdü. Gereken metin ilk 30 adayda bile 88 sorunun 77'sinde tam olarak bulunuyor.
+
+Koşullar: dizinde 12.943 parça vardı, ders kataloglarının yalnızca küçük bir bölümü ekliydi. Katalogların tamamı eklenince başlangıç ölçümü de yenilenmelidir; sayılar ancak aynı dizin üzerinde karşılaştırılabilir.
+
+Tekrar ölçmek için: `python eval/retrieval.py --limit 6`
+
+### Bütün ders katalogları eklendikten sonra (28.12.2026)
+
+Dizin 12.943'ten 24.603 parçaya çıktı (142 program). 6 parça, aynı 88 soru:
+
+| Durum | Bütün alıntılar bulundu | En az biri bulundu |
+|---|---|---|
+| Kataloglardan önce | 74 (%84) | 81 (%92) |
+| Kataloglar eklendi | 73 (%83) | 79 (%90) |
+| + bölüm adı kuralı (son hali) | **73 (%83)** | **80 (%91)** |
+
+Son halin dağılımı: doğrudan 42/44 (%95), çok parçalı 16/25 (%64), yorum 13/15 (%87), güncellik 2/4 (%50).
+Bölüm adı kuralı: soruda bölüm adı geçiyorsa başka bölümlerin dersleri geriye alınır. Kuraldan önce "Bilgisayar Mühendisliğinde bitirme projesi"
+sorusunda ilk altı sonucun hepsi başka bölümlerin dersiydi. Test setinde bölüm adı geçen soru az olduğu için kazanç toplam sayıya yansımadı.
+
+## Cevap doğruluğu
+
+Bütün test setiyle henüz ölçülmedi.
+
+### Ön deneme: modele 6 mı, 15 parça mı verilmeli? (28.12.2026)
+
+18 soru, qwen3:8b. Sorular rastgele değildir: 6'sı 15 parçada araması düzelenlerden, 8'i zaten doğru bulunanlardan, 4'ü cevapsızlardan seçildi.
+Bu yüzden oranlar sistemin genel başarısı olarak kullanılamaz. Cevaplar beklenen cevapla elle karşılaştırıldı. Belge başına sınır bu denemede 3'tü.
+
+| Parça | Doğru | Kısmen doğru veya karışık | Yanlış | Ortanca süre | En uzun süre |
+|---|---|---|---|---|---|
+| 6 | 13 | 2 (s016, s098) | 3 (s026, s041, s062) | 29 sn | 45 sn |
+| 15 | 13 | 3 (s032, s036, s062) | 2 (s016, s041) | 47 sn | 138 sn |
+
+**Karar: 6 parça.** 15 parça bazı eksikleri tamamladı (s026, s098), ama fazla metin modeli karıştırdı: çift anadal için yanlış yarıyıl yazdı (s016),
+eski takvimin tarihini de ekledi (s036), D notunun ortalamaya katılmadığını söyledi (s032). Süre de belirgin uzadı.
+
+### Bütün test seti: RAG ve düz LLM (29.12.2026, taslak)
+
+Aynı model (qwen3:8b), aynı 106 soru. Tek fark, RAG'de modele 6 belge parçası verilmesi. Puanlar cevaplar tek tek okunarak verildi;
+**proje sahibi henüz onaylamadı.** Gerekçeler: `eval/answer_grades.json`, özet: `python eval/score_answers.py`.
+Test setinin 86 sorusu da henüz onaylanmadı; beklenen cevaplar kaynaklarıyla karşılaştırıldı, s028 ve s029 için karar bekleniyor.
+
+Cevabı belgelerde olan 88 soru:
+
+| | RAG | Düz LLM |
+|---|---|---|
+| Doğru | **60 (%68)** | 8 (%9) |
+| Kısmen doğru | 21 (%24) | 23 (%26) |
+| Yanlış | 7 (%8) | 39 (%44) |
+| Bilgi vermedi | 0 | 18 (%20) |
+| Soruyla ilgili en az bir yanlış bilgi | **24 (%27)** | 55 (%62) |
+
+Cevabı belgelerde olmayan 18 soruda ikisi de 15 kez bilginin olmadığını doğru söyledi.
+Ortanca süre (106 soru): RAG 18 sn, düz LLM 11 sn. En uzun: 75 sn ve 36 sn.
+
+RAG, soru türüne göre tam doğru: doğrudan 38/44 (%86), çok parçalı 9/25 (%36), yorum 10/15 (%67), güncellik 3/4.
+
+**Arama ile cevap ilişkisi:** Gereken alıntıların hepsi bulunduğunda 73 sorunun 56'sı (%77), bir kısmı eksik kaldığında 15 sorunun 4'ü (%27) tam doğru.
+
+**Beklenen kaynağı gösterme:** 88 sorunun 69'unda (%78) beklenen belge ve maddelerin hepsi, 79'unda (%90) en az biri kaynaklar arasında.
+Aynı bilgiyi içeren başka bir belge gösterildiğinde eşleşmediği için bu bir alt sınırdır; cümle-kaynak uyumu ayrıca ölçülmedi.
+
+### Hataların kaynağı: arama mı, cevap üretme mi? (29.12.2026, taslak)
+
+Tam doğru olmayan 28 cevabın 17'sinde gereken alıntıların hepsi modele verilen 6 parçadaydı; 11'inde arama en az birini getirmedi.
+Bu 17 soru, aynı modele **yalnızca gereken parça** verilerek yeniden soruldu: 14'ü doğru, 3'ü (s016, s059, s061) kısmen doğru.
+
+Bu bir üst sınır denemesidir, sistemin başarısı değildir: doğru parça test setinden bilinerek seçildi ve yalnızca hatalı sorular denendi.
+14 sorunun hepsi gerçek sistemde de düzelseydi sonuç 60/88'den 74/88'e (%84) çıkardı.
+
+### Deneme: cevaptan önce parça seçtirmek (29.12.2026, taslak)
+
+15 aday parçadan en fazla 4'ü aynı modele seçtirildi, cevap yalnızca bunlardan yazıldı (`python eval/answers.py --select`). Diğer her şey aynı.
+
+| Cevabı olan 88 soru | 6 parça (mevcut) | Seçimli |
+|---|---|---|
+| Doğru | 60 (%68) | 61 (%69) |
+| Kısmen doğru | 21 | 18 |
+| Yanlış | 7 | 7 |
+| Bilgi vermedi | 0 | 2 |
+| En az bir yanlış bilgi | 24 (%27) | 22 (%25) |
+| Gereken alıntıların hepsi modele ulaştı | 73 | 66 |
+
+Cevabı olmayan 18 soruda doğru: 15'ten 17'ye. Ortanca süre (106 soru): 18'den 21 saniyeye.
+11 soru düzeldi, 10 soru bozuldu. Bozulan 10 sorunun 6'sında seçim adımı gereken metni elemişti (s009, s035, s042, s055, s064, s102).
+
+**Karar: varsayılan olarak kapalı.** Kazanç 1 soru, gürültü düzeyinde. İlk 54 soruluk ara ölçümden yapılan %74 tahmini tutmadı: o grupta hatalı sorular fazlaydı.
+
+### Deneme: küçük parçalar ve daha fazla metin (29.12.2026, taslak)
+
+Küçük parçalı dizinde (`bge-m3_clause-500`, 26.282 parça) maddeler fıkra ve bentlere, takvimler kısa satır gruplarına bölündü.
+Kontrol olarak mevcut dizin, yaklaşık aynı uzunlukta metin verecek biçimde 10 parçayla da çalıştırıldı.
+
+Arama (88 soru, bütün alıntıları bulunan):
+
+| Dizin | Parça | Ortalama metin | Tam bulunan |
+|---|---|---|---|
+| Mevcut | 6 | 6.827 karakter | 73 |
+| Mevcut | 8 | 9.234 | 74 |
+| Mevcut | 10 | 11.565 | 76 |
+| Mevcut | 12 | 13.837 | 77 |
+| Küçük parçalı | 6 | 5.375 | 68 |
+| Küçük parçalı | 8 | 7.423 | 69 |
+| Küçük parçalı | 12 | 11.589 | 74 |
+
+Cevaplar:
+
+| Cevabı olan 88 soru | Mevcut, 6 parça | Küçük parçalı, 12 | Mevcut, 10 parça |
+|---|---|---|---|
+| Doğru | 60 (%68) | 68 (%77) | **69 (%78)** |
+| Kısmen doğru | 21 | 14 | 17 |
+| Yanlış | 7 | 6 | 2 |
+| En az bir yanlış bilgi | 24 (%27) | 19 (%22) | 15 (%17) |
+| 6 parçaya göre düzelen / bozulan | - | 16 / 8 | 12 / 3 |
+| Cevabı olmayan 18 soruda doğru | 15 | 16 | 15 |
+| Ortanca süre (106 soru) | 18 sn | 22 sn | 23 sn |
+
+6 parçadan 10 parçaya geçişte işaret testi p = 0,035; küçük parçalı dizinde p = 0,15. Birden çok ayar denendiği için p değeri kesin kanıt sayılmaz.
+
+**Karar: mevcut dizin, 10 parça.** Kazancın kaynağı parça boyutu değil, modele verilen metnin artması: aynı uzunlukta metinde iki dizin eşit (69 ve 68).
+Sınırlar: puanlar tek kişi tarafından ve hangi ayar olduğu bilinerek verildi, henüz onaylanmadı. Parça sayısı aynı test setine bakılarak seçildi, ayrı bir final setiyle doğrulanmalı.
+
+### Final seti: ayarda kullanılmamış 36 soru (29.12.2026, taslak)
+
+Sorular ölçümden önce onaylandı, iki sistem birer kez çalıştırıldı. Ayar: mevcut dizin, 10 parça, `qwen3:8b`.
+
+| Cevabı olan 30 soru | RAG | Düz LLM |
+|---|---|---|
+| Doğru | **18 (%60)** | 0 |
+| Kısmen doğru | 9 | 7 |
+| Yanlış | 3 | 17 |
+| Bilgi vermedi | 0 | 6 |
+| En az bir yanlış bilgi | 11 (%37) | 22 (%73) |
+| Cevabı olmayan 6 soruda doğru | 6 | 5 |
+| Ortanca süre (36 soru) | 20 sn | 11 sn |
+
+| RAG, soru türü | Doğru |
+|---|---|
+| Doğrudan | 12/14 |
+| Çok parçalı | 5/9 |
+| Yorum | 1/5 |
+| Güncellik | 0/2 |
+
+Geliştirme setinde aynı ayar %78 doğru vermişti. %60'ın %95 güven aralığı %42-75. İki set arasındaki fark için Fisher testi p = 0,06: gerçek bir düşüş olabilir, bu kadar soruyla kesinleşmiyor.
+Bütün alıntılar 30 sorunun 25'inde modele ulaştı. 12 kusurlu cevabın 8'inde gereken metin modelin önündeydi.
+Sınırlar: puanlar tek kişi tarafından, hangi sistem olduğu bilinerek verildi ve henüz onaylanmadı. Soruları yazan, sistemin hatalarını biliyordu. f019'da belgeler çelişiyor: yönetmelik tez izleme komitesini üç, Tez Kılavuzu 2026 dört kişi gösteriyor; beklenen cevapta yönetmelik esas alındı.
+
+### Kapsam etiketi düzeltmesi ve kısa cevap kuralı (29.12.2026, geliştirme seti, taslak)
+
+| Cevabı olan 88 soru | Önceki, 10 parça | Kapsam düzeltmesi | Kapsam düzeltmesi + kısa cevap |
+|---|---|---|---|
+| Doğru | 69 (%78) | **71 (%81)** | 71 (%81) |
+| Kısmen doğru | 17 | 15 | 14 |
+| Yanlış | 2 | 2 | 3 |
+| En az bir yanlış bilgi | 15 | 14 | 12 |
+| Bir önceki sütuna göre düzelen / bozulan | - | 3 / 1 | 8 / 8 |
+| Cevabı olmayan 18 soruda doğru | 15 | 16 | 16 |
+
+Kapsam düzeltmesinde yalnızca modele giden metni değişen 14 soru yeniden çalıştırıldı, diğerlerinin cevabı ve puanı aynı alındı. Aramada bütün alıntıların bulunduğu soru sayısı değişmedi (76/88).
+Kısa cevap kuralında ortanca uzunluk 354'ten 231 karaktere, süre 23 saniyeden 19 saniyeye indi.
+İşaret testi: kapsam düzeltmesi p = 0,63, kısa cevap p = 1. İki fark da bu kadar soruyla kanıtlanmış sayılmaz.
+
+**Karar:** Kapsam düzeltmesi kalıyor, çünkü etiket belgeye göre yanlıştı. Kısa cevap kuralı kapalı kalıyor, doğru sayısını artırmadı.
+Sınırlar: puanlar tek kişi tarafından, hangi ayar olduğu bilinerek verildi ve onaylanmadı.
+
+### Eski sürüm ve takvim düzeltmeleri (29.12.2026, geliştirme seti, taslak)
+
+Üç düzeltme birlikte: yerine yenisi gelen belgeler gösterilmiyor, "Önemli Tarihler" sayfası 2025-2026 olarak etiketlendi, takvim parçalarında dönem ve düzey yazıyor.
+
+| Cevabı olan 88 soru | Kapsam düzeltmesi | Üç düzeltmeyle |
+|---|---|---|
+| Doğru | 71 (%81) | 71 (%81) |
+| Kısmen doğru | 15 | 16 |
+| Yanlış | 2 | 1 |
+| En az bir yanlış bilgi | 14 | 14 |
+| Cevabı olmayan 18 soruda doğru | 16 | 16 |
+| Bütün alıntılar modele ulaştı | 76 | 77 |
+
+Doğruya dönen: s030, s077. Doğruyken bozulan: s056, s079. s024 yanlıştan kısmen doğruya çıktı.
+Yalnızca modele giden metni değişen sorular yeniden çalıştırıldı. s056, s077 ve s079 tarih sorusu değil; modele giden metin biraz değişince cevap da değişiyor.
+Sınırlar: puanlar tek kişi tarafından, hangi ayar olduğu bilinerek verildi ve onaylanmadı.
+
+### İkinci final seti: düzeltmelerden önce, sonra ve belgesiz (29.12.2026, taslak)
+
+Hiç kullanılmamış 40 soru, ölçümden önce onaylandı ve commit edildi (`eval/final_set_2.json`). Üç sistem soruları birer kez cevapladı, hepsinde `qwen3:8b`. Puanlar sistem adı gizlenerek ve cevap sırası karıştırılarak verildi, adlar açıldıktan sonra değiştirilmedi (`eval/final_grades_2.json`).
+
+- **Önceki sürüm:** `9b1c516`; 6 parça, eski kapsam etiketi, eski takvim dizini (ayrı koleksiyon)
+- **Şimdiki sürüm:** 10 parça, kapsam, eski sürüm ve takvim düzeltmeleri
+
+| Cevabı olan 33 soru | Önceki sürüm | Şimdiki sürüm | Düz LLM |
+|---|---|---|---|
+| Doğru | 26 (%79) | 23 (%70) | 0 |
+| Kısmen doğru | 3 | 7 | 9 |
+| Yanlış | 4 | 3 | 18 |
+| Bilgi vermedi | 0 | 0 | 6 |
+| En az bir yanlış bilgi | 7 (%21) | 10 (%30) | 23 (%70) |
+| Doğru oranının %95 güven aralığı | %62-89 | %53-83 | %0-10 |
+| Bütün alıntılar modele ulaştı | 26 | 27 | - |
+| Cevabı olmayan 7 soruda doğru | 7 | 6 | 3 |
+| Ortanca / en uzun süre (40 soru) | 18,5 / 271 sn | 21 / 74 sn | 13 / 22 sn |
+
+**RAG ile düz LLM:** 23 soruda yalnızca RAG doğru, tersi hiç yok (işaret testi p < 0,001).
+**Düzeltmelerin etkisi doğrulanmadı:** g007 ve g018 düzeldi; g015, g023, g026, g029 ve g032 bozuldu (p = 0,45). Fark rastlantı olabilir; iyileşme de kötüleşme de kanıtlanmış sayılmaz. Birden çok değişiklik birlikte ölçüldüğü için hangisinin etkili olduğu bu tablodan çıkmaz.
+Şimdiki sürümün 10 kusurlu cevabının 7'sinde bütün alıntılar modelin önündeydi (g006, g015, g023, g028, g029, g032, g033).
+Sınırlar: puanlar tek kişi tarafından verildi ve onaylanmadı. Düz LLM kaynak göstermediği için gizlemeye rağmen tanınabiliyordu. g029'da önceki sürümün içeriği doğru, ama cevap Türkçe soruya İngilizce geldi; doğru sayıldı. "Önemli Tarihler" sayfasının önceki güncellik etiketi, kayıtlardaki değerle elle geri kuruldu.
+
+### 6 ve 10 parça, bütün düzeltmeler açıkken (29.12.2026, geliştirme seti, taslak)
+
+106 soru 6 parçayla yeniden cevaplandı; 10 parçalı cevaplar önceki ölçümden alındı (metni değişen sorularda en son cevap). İki cevap ayar adı gizlenip karıştırılarak puanlandı, adlar açıldıktan sonra puan değiştirilmedi (`answer_grades.json`: `rag_6_kor`, `rag_10_kor`).
+
+| Cevabı olan 88 soru | 6 parça | 10 parça |
+|---|---|---|
+| Doğru | 66 (%75) | 72 (%82) |
+| Kısmen doğru | 16 | 14 |
+| Yanlış | 6 | 2 |
+| En az bir yanlış bilgi | 18 (%20) | 11 (%13) |
+| Cevabı olmayan 18 soruda doğru | 15 | 17 |
+| Bütün alıntılar modele ulaştı | 74 | 77 |
+| Ortanca / en uzun süre (106 soru) | 17 / 75 sn | 20,6 / 70 sn |
+
+Yalnızca 10 parçayla doğru: s010, s023, s029, s041, s058, s061, s071, s075, s078, s097. Yalnızca 6 parçayla doğru: s033, s056, s060, s076 (işaret testi p = 0,18).
+**Karar:** Önceden yazılan kurala göre 10 parça kaldı. Yön 10 parçadan yana, ama fark rastlantıyla da açıklanabilir.
+**Puanlamanın tutarlılığı:** 10 parçalı aynı cevaplar daha önce ayar adı bilinerek 71 doğru almıştı, kör puanlamada 72 aldı; 106 sorunun 7'sinde puan değişti (s002, s016, s025, s060, s063, s076, s080). Bu büyüklükte farklar yalnızca puanlamadan da doğabilir.
+Sınırlar: puanlar tek kişi tarafından verildi ve onaylanmadı. Düzeltmeler bu setin hatalarına bakılarak ve 10 parçayla yapıldı; bu, 10 parçanın lehine olabilir.

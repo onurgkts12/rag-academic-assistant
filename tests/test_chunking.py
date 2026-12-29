@@ -1,5 +1,5 @@
 """Parçalama testleri."""
-from backend.ingest.chunking import MAX_CHARS, chunk_document, split_text
+from backend.ingest.chunking import MAX_CHARS, chunk_document, split_clauses, split_text
 
 DOC = {"id": "abc", "baslik": "Örnek Yönerge", "url": "https://x", "kategori": "yonetmelik_yonerge", "guncellik": "eski",
        "durum": "tamam", "kopya_asil": None}
@@ -33,3 +33,29 @@ def test_calendar_rows_are_grouped_and_keep_their_dates():
 def test_ids_are_stable():
     doc = {**DOC, "bolumler": [article("1", "Amaç metni burada.")]}
     assert chunk_document(doc)[0]["id"] == chunk_document(doc)[0]["id"]
+
+
+def test_clauses_separate_similar_rules_and_repeat_the_intro():
+    text = ("(1) Başvuru koşulları;\na) " + "Genel açıklama. " * 25 + "f) Öğrenci çift anadala en geç 5. yarıyılda başvurur. "
+            "g) " + "Ortalama koşulu aranır. " * 18 + "i) Öğrenci yandala en geç 6. yarıyılda başvurur.\n(2) Karar kurula aittir.")
+    chunks = split_clauses(text)
+    assert not any("5. yarıyılda" in c and "6. yarıyılda" in c for c in chunks)
+    assert next(c for c in chunks if "5. yarıyılda" in c).startswith("(1) Başvuru koşulları;")
+    assert set(text.split()) == set(" ".join(chunks).split())
+
+
+def test_clause_option_only_changes_articles_and_calendars():
+    page = {"tip": "sayfa", "baslik": "Bilgi", "metin": "Uzun metin. " * 100}
+    doc = {**DOC, "tur": "html", "bolumler": [page]}
+    assert chunk_document(doc, clauses=True) == chunk_document(doc)
+
+
+def test_calendar_rows_keep_their_term_and_level():
+    row = lambda day, text: {"tip": "takvim", "tarih": day, "metin": text, "sayfalar": [1, 1]}  # noqa: E731
+    head = lambda text: {"tip": "baslik", "metin": text, "sayfalar": [1, 1]}  # noqa: E731
+    sections = [row("6 Ocak 2027", "Tek Ders Sınavı Başvuruları İçin Son Tarih"), head("BAHAR DÖNEMİ"), head("DOKTORA"),
+                row("25 Mayıs 2027", "Tek Ders Sınavı Başvuruları İçin Son Tarih"), head("1 Haziran 2027 Tek Ders Sınavı Tarihi"),
+                head("Resmi Tatiller"), row("28 Ekim 2026", "Cumhuriyet Bayramı nedeniyle resmî tatil")]
+    chunks = chunk_document({"id": "t", "baslik": "Takvim 2026-2027", "url": "https://www.dogus.edu.tr/a", "bolumler": sections})
+    assert [c["yer"] for c in chunks] == ["Takvim - Güz Dönemi", "Takvim - Bahar Dönemi, Doktora", "Takvim"]
+    assert chunks[1]["metin"].endswith("1 Haziran 2027: Tek Ders Sınavı Tarihi")

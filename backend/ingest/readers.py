@@ -1,6 +1,7 @@
 """PDF, Word ve HTML dosyalarından yapısı korunmuş metin okur."""
 import html
 import re
+import unicodedata
 from pathlib import Path
 
 import pymupdf
@@ -19,6 +20,17 @@ FORM_FIELDS = {"ad soyad", "e-posta", "cep telefonu", "onaylıyorum", "konu baş
 # Kurs sayfalarındaki ön başvuru formu ve ona bağlı rıza metinleri
 FORM_HEADING = re.compile(r"^(?:eğitim ön başvuru formu|açık rıza beyanı|kvk mevzuatı uyarınca ön başvuru.*)$", re.I)
 LITERAL_TAG = re.compile(r"</?[a-z][a-z0-9]*(?:\s[^<>]*)?/?>", re.I)
+
+
+def compose(value):
+    """Bazı dosyalar "ö" harfini "o" + ayrı nokta olarak saklar; aramada eşleşmesi için tek karaktere çevirir."""
+    if isinstance(value, str):
+        return unicodedata.normalize("NFC", value)
+    if isinstance(value, list):
+        return [compose(v) for v in value]
+    if isinstance(value, dict):
+        return {k: compose(v) for k, v in value.items()}
+    return value
 
 
 def _is_form(lines: list[str]) -> bool:

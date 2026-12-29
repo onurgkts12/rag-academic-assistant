@@ -1,7 +1,9 @@
 """Kaynak numarası, güncellik ve sıralama kurallarının testleri (model ve veritabanı gerekmez)."""
 from datetime import date
 
-from backend.generation.answer import cited_numbers, currency_warning
+import pytest
+
+from backend.generation.answer import cited_numbers, currency_warning, drop_old_versions, related_documents
 from backend.ingest.chunking import chunk_courses, page_context
 from backend.retrieval.vector import asks_about_past, rank
 
@@ -20,7 +22,25 @@ def test_current_document_goes_before_a_slightly_closer_outdated_one():
 
 def test_one_document_cannot_fill_all_results():
     hits = [hit("a", 0.9 - i / 100) for i in range(6)] + [hit("b", 0.5)]
-    assert [h["belge_id"] for h in rank(hits, 6)] == ["a", "a", "a", "b"]
+    assert [h["belge_id"] for h in rank(hits, 6, per_document=3)] == ["a", "a", "a", "b"]
+
+
+def test_related_documents_are_close_current_and_not_repeated():
+    def doc(name: str, score: float, label: str = "guncel") -> dict:
+        return {"belge": name, "url": f"https://x.edu.tr/{name}", "puan": score, "guncellik": label}
+    hits = [doc("Kaynak PDF | (106 KB)", 0.70), doc("Yakın", 0.68), doc("Yakın", 0.67), doc("Eski", 0.67, "eski"), doc("Uzak", 0.60)]
+    assert [d["belge"] for d in related_documents(hits, [hits[0]])] == ["Yakın"]
+    assert [d["belge"] for d in related_documents(hits, [])] == ["Kaynak", "Yakın"]
+    assert related_documents([doc("İlgisiz", 0.50)], []) == [] and related_documents([], []) == []
+
+
+def test_old_version_is_dropped_when_the_current_one_is_cited():
+    def source(no: int, title: str, label: str) -> dict:
+        return {"no": no, "belge": title, "guncellik": label}
+    calendar = [source(1, "Takvim PDF | (106 KB)", "guncel"), source(3, "Takvim PDF | (99 KB)", "eski"), source(4, "Başka", "eski")]
+    text, left = drop_old_versions("Finaller 7 Aralık [1][3]. Kayıt ocakta [3]. Diğer [3, 4].", calendar)
+    assert text == "Finaller 7 Aralık [1]. Kayıt ocakta [1]. Diğer [1][4]." and [s["no"] for s in left] == [1, 4]
+    assert drop_old_versions("Tek [4].", calendar[2:]) == ("Tek [4].", calendar[2:])
 
 
 def test_warning_depends_on_source_currency():
@@ -55,11 +75,37 @@ def test_questions_about_a_past_year_are_recognised():
 
 def test_runaway_thinking_and_foreign_script_are_handled(monkeypatch):
     from backend.generation import answer as module
-    source = {**hit("a", 0.9), "arama_metni": "x", "gecerlilik_donemi": None, "belge_tarihi": None}
+    source = {**hit("a", 0.9), "arama_metni": "Ortalama 3,00", "gecerlilik_donemi": None, "belge_tarihi": None}
     replies = iter([{"content": "", "bitis": "length"}, {"content": "Ortalama 3,00,既存 [1].", "bitis": "stop"},
                     {"content": "Ortalama 3,00 [1].", "bitis": "stop"}])
     used_thinking = []
-    monkeypatch.setattr(module, "search", lambda q, n: [source])
+    source |= {"puan": 0.9, "belge": "A", "url": "https://x.edu.tr/a"}
+    monkeypatch.setattr(module, "search", lambda q, n, collection: [source])
     monkeypatch.setattr(module, "chat", lambda messages, think: used_thinking.append(think) or next(replies))
+    monkeypatch.setattr(module, "add_quotes", lambda *a: None)
     result = module.answer("Ortalama?")
     assert result["cevap"] == "Ortalama 3,00 [1]." and used_thinking == [True, False, False]
+
+
+@pytest.mark.parametrize(("reply", "warned"), [("Taban puan 304,24.", True), ("Taban puan 304,24 [7].", True),
+                                               ("Taban puan 304,24 [1].", False), ("Bu bilgi elimdeki belgelerde yok.", False)])
+def test_answer_without_a_valid_source_carries_a_warning(monkeypatch, reply, warned):
+    from backend.generation import answer as module
+    source = {**hit("a", 0.9), "arama_metni": "Taban puan 304,24", "puan": 0.9, "belge": "A", "url": "https://x.edu.tr/a"}
+    monkeypatch.setattr(module, "search", lambda q, n, collection: [source])
+    monkeypatch.setattr(module, "chat", lambda messages, think: {"content": reply, "bitis": "stop"})
+    monkeypatch.setattr(module, "add_quotes", lambda *a: None)
+    result = module.answer("Taban puan kaç?")
+    assert result["kaynaksiz"] is warned and result["uyari"] == (module.NO_SOURCE if warned else None)
+
+
+def test_identical_course_in_several_programs_is_written_once():
+    def catalog(program_id: int, name: str, ects: str) -> dict:
+        course = {"ders_id": str(program_id), "kod": "TÜR 101", "ad": "Türk Dili", "tul": "2+0+0", "akts": ects, "tur": "Zorunlu", "yariyillar": [1]}
+        return {"program_id": program_id, "program": f"X FAKÜLTESİ / {name}", "mufredat": f"2026 (2026 {name})", "dersler": [course]}
+    chunks = chunk_courses(catalog(7, "HUKUK", "2"), catalog(3, "GRAFİK", "2"), catalog(9, "MİMARLIK", "3"))
+    courses = [c for c in chunks if c["belge_id"].startswith("ders-")]
+    assert [c["belge_id"] for c in courses] == ["ders-3-3", "ders-9-9"]
+    assert "2 programda ortak: GRAFİK; HUKUK" in courses[0]["metin"] and courses[0]["gecerlilik_donemi"] == "2026"
+    assert "Program: X FAKÜLTESİ / MİMARLIK" in courses[1]["metin"]
+    assert sum(c["belge_id"].startswith("plan-") for c in chunks) == 3

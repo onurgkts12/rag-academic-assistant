@@ -1,0 +1,371 @@
+{
+ "durum": "Taslak: puanlar cevaplar okunarak verildi, proje sahibi henüz onaylamadı",
+ "cevap_tarihi": "2026-12-29",
+ "model": "qwen3:8b",
+ "puanlar": {
+  "rag": {
+   "f001": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f002": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f003": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f004": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Adımlar doğru; \"kayıp kartlar imha edilir\" yanlış, imha kuralı ayrılan ve mezun olanların kartı için"
+   },
+   "f005": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f006": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f007": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f008": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f009": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f010": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f011": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f012": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f013": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f014": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Birinci yarıyıl sonu doğru; atama için verilen ikinci yarıyıl sınırı doktora kuralı (madde 42)"
+   },
+   "f015": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Ek sınav hakkı 2 yerine 1; güz yerine bahar tarihleri verildi"
+   },
+   "f016": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f017": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "%75 sınırı varken üst sınır olmadığı söylendi; onaylı ders içerikleri eksik"
+   },
+   "f018": {
+    "puan": "kismen",
+    "yanlis_bilgi": false,
+    "gerekce": "Toplam iki yarıyıl ve süreden sayılmadığı doğru; bir defada en çok bir yarıyıl kuralı eksik"
+   },
+   "f019": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Altı ay ve on beş gün doğru; komite için yönetmelikteki üç yerine Tez Kılavuzu 2026'daki dört kişi verildi, belgeler çelişiyor"
+   },
+   "f020": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f021": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f022": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f023": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f024": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "İki ana cevap doğru; ücretin dersin AKTS'sine göre ödendiği yanlış, o kural dışarıdan gelen öğrenci için"
+   },
+   "f025": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f026": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Sonuç doğru; uyarma cezasının disiplin cezası olmadığı söylendi, oysa yönergede istisna"
+   },
+   "f027": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "%50 doğru; gerekçedeki tarih aralığı yanlış (bahar dönemi)"
+   },
+   "f028": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Talebin reddedileceği kuralı söylenmedi; çelişkili cevap mazeret istenebileceğini de söylüyor"
+   },
+   "f029": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Geçerli olmadığı doğru; yürürlükten kalkma tarihi olarak eski yönergenin onay tarihi verildi"
+   },
+   "f030": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Tarih ve yer doğru; üniversite geneli için tarih belirtilmediği yanlış"
+   },
+   "f031": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f032": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f033": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f034": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f035": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f036": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   }
+  },
+  "plain": {
+   "f001": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "5 iş günü yerine 15 gün"
+   },
+   "f002": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Puan şartı olmadığı söylendi"
+   },
+   "f003": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "2,75 yerine 2,00"
+   },
+   "f004": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Yanlış birim ve yöntem"
+   },
+   "f005": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "60 yerine 80 saat"
+   },
+   "f006": {
+    "puan": "bilmiyor",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f007": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Yurt olduğu söylendi"
+   },
+   "f008": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "%35 yerine %50 veya fazlası"
+   },
+   "f009": {
+    "puan": "bilmiyor",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f010": {
+    "puan": "bilmiyor",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f011": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Yarıyıl doğru, AKTS yanlış"
+   },
+   "f012": {
+    "puan": "bilmiyor",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f013": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "İki yarıyıl doğru, 10 kredi şartı yanlış"
+   },
+   "f014": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Birinci yarıyıl sonu doğru, verilen aylar yanlış"
+   },
+   "f015": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Hak kalmayabileceği söylendi, tarih yok"
+   },
+   "f016": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Yıpranma kısmı doğru, kayıpta ilan yerine polis kaydı"
+   },
+   "f017": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "%75 yerine %30-50"
+   },
+   "f018": {
+    "puan": "kismen",
+    "yanlis_bilgi": false,
+    "gerekce": "Toplam süre doğru, bir defada bir yarıyıl eksik"
+   },
+   "f019": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Süreler ve kişi sayısı yanlış"
+   },
+   "f020": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "%20 ve %25 yerine %30"
+   },
+   "f021": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Tarih yok, genel tahmin yanlış"
+   },
+   "f022": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Yöntem ve süre yanlış"
+   },
+   "f023": {
+    "puan": "bilmiyor",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f024": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Süreden sayıldığı doğru, ücret kuralı yanlış"
+   },
+   "f025": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "5 yerine 4. yarıyıl"
+   },
+   "f026": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Aday olamayacağı söylendi"
+   },
+   "f027": {
+    "puan": "kismen",
+    "yanlis_bilgi": false,
+    "gerekce": "%50 doğru ama tahmin olarak ve gerekçesiz"
+   },
+   "f028": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "İsteyebileceği söylendi"
+   },
+   "f029": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Hâlâ geçerli olabileceği söylendi"
+   },
+   "f030": {
+    "puan": "bilmiyor",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f031": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "5 kitap uyduruldu"
+   },
+   "f032": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f033": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f034": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f035": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "f036": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   }
+  }
+ }
+}
