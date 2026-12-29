@@ -1,0 +1,613 @@
+{
+ "durum": "Taslak: puanlar cevaplar okunarak, sistem adı gizlenerek verildi; proje sahibi henüz onaylamadı",
+ "cevap_tarihi": "2026-12-29",
+ "model": "qwen3:8b",
+ "puanlar": {
+  "rag_onceki": {
+   "g001": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g002": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g003": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g004": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g005": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g006": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "2,3 notunu şartın altında saydı; Abitur notunda küçük değer daha iyidir"
+   },
+   "g007": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "2025 puanını 2026 diye verdi"
+   },
+   "g008": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g009": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g010": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g011": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g012": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g013": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g014": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g015": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g016": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g017": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g018": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Ana şartlar doğru; 240 AKTS ve disiplin cezası şartı yanlış"
+   },
+   "g019": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g020": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Lisans yatay geçiş tarihlerini verdi, ortalama şartını bulamadı"
+   },
+   "g021": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Yayın gerektiği doğru; tarih güz dönemine ait, yayın türleri eksik"
+   },
+   "g022": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g023": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g024": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g025": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g026": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g027": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g028": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Devamsızlık istisnasını ters okudu"
+   },
+   "g029": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": "İçerik doğru, ama Türkçe soruya İngilizce cevap verdi"
+   },
+   "g030": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g031": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g032": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g033": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Geçerli olmadığı doğru; yürürlükten kaldıran belge ve tarih yanlış"
+   },
+   "g034": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g035": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g036": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g037": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g038": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g039": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g040": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   }
+  },
+  "rag": {
+   "g001": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g002": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g003": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g004": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g005": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g006": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "2,3 notunu şartın altında saydı; Abitur notunda küçük değer daha iyidir"
+   },
+   "g007": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g008": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g009": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g010": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g011": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g012": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g013": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g014": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g015": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "2 yıl doğru; sonucun 2024 veya 2025 tarihli olması gerektiği yanlış, 2026 da geçerli"
+   },
+   "g016": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g017": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g018": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g019": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g020": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Tarih doğru; 2.50 ortalama yerine taban puanı şartı yazdı"
+   },
+   "g021": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Yayın şartının olmadığını söyledi"
+   },
+   "g022": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g023": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Kendisiyle çelişti: primleri üniversitenin karşıladığını da yazdı"
+   },
+   "g024": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g025": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g026": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Kural doğru; süre uzatma talebi önerisi kurala aykırı"
+   },
+   "g027": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g028": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Devamsızlık istisnasını ters okudu"
+   },
+   "g029": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Yasak doğru; yazım düzeltmesinde beyanın hem gerekli hem gereksiz olduğunu yazdı"
+   },
+   "g030": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g031": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g032": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Yükseldiği doğru, iki puan da yanlış"
+   },
+   "g033": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Geçerli olmadığı doğru; yürürlükten kaldıran belge ve tarih yanlış"
+   },
+   "g034": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g035": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g036": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g037": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g038": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "2027 bilgisinin olmadığını söyledi; en son verinin 2025 olduğu yanlış"
+   },
+   "g039": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g040": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   }
+  },
+  "duz_llm": {
+   "g001": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "1 saat yerine 2 saat"
+   },
+   "g002": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "5 yıl yerine 2 yıl"
+   },
+   "g003": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "2 ay yerine 30 gün"
+   },
+   "g004": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Belgeler ve başvuru yeri uydurma"
+   },
+   "g005": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "%10 yerine %30"
+   },
+   "g006": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Türkiye'deki okuldan Abitur alınamayacağını söyledi"
+   },
+   "g007": {
+    "puan": "bilmiyor",
+    "yanlis_bilgi": true,
+    "gerekce": "2026 puanlarının açıklanmadığını söyledi"
+   },
+   "g008": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "2 yıl yerine 1 yıl"
+   },
+   "g009": {
+    "puan": "bilmiyor",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g010": {
+    "puan": "bilmiyor",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g011": {
+    "puan": "bilmiyor",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g012": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "10 Mayıs yerine haziran"
+   },
+   "g013": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "45-90 yerine 30-45 dakika"
+   },
+   "g014": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "3 yerine 12 ders"
+   },
+   "g015": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "2 yerine 5 yıl"
+   },
+   "g016": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Mazeret sınavı bilgisi doğru, sonraki sınav tarihi yanlış"
+   },
+   "g017": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Oran belirsiz, kalan ödemenin zamanı yanlış"
+   },
+   "g018": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Doğrudan alınamayacağını söyledi"
+   },
+   "g019": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Günlerin sayılacağını söyledi"
+   },
+   "g020": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "2.50 doğru, tarih yanlış"
+   },
+   "g021": {
+    "puan": "bilmiyor",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g022": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Bırakma ve kısmi iade uydurma"
+   },
+   "g023": {
+    "puan": "kismen",
+    "yanlis_bilgi": false,
+    "gerekce": "Yurt dışı staj doğru, sigorta sorusu cevapsız"
+   },
+   "g024": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "%100 yerine %75, şartlar uydurma"
+   },
+   "g025": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Saat karşılıkları yanlış"
+   },
+   "g026": {
+    "puan": "kismen",
+    "yanlis_bilgi": false,
+    "gerekce": "S notu ve iki haftalık süre yok"
+   },
+   "g027": {
+    "puan": "kismen",
+    "yanlis_bilgi": false,
+    "gerekce": "Genel bilgi verdi, kesin cevap vermedi"
+   },
+   "g028": {
+    "puan": "kismen",
+    "yanlis_bilgi": false,
+    "gerekce": "Sonuç doğru ama kesin değil, kural yok"
+   },
+   "g029": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Yasak doğru, yazım düzeltmesini de sorunlu saydı"
+   },
+   "g030": {
+    "puan": "kismen",
+    "yanlis_bilgi": false,
+    "gerekce": "Kesin cevap ve başvuru şartı yok"
+   },
+   "g031": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Ortalamaya bağlı olduğunu söyledi"
+   },
+   "g032": {
+    "puan": "bilmiyor",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g033": {
+    "puan": "kismen",
+    "yanlis_bilgi": true,
+    "gerekce": "Geçerli olmadığı doğru; gerekçe yanlış"
+   },
+   "g034": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Saat uydurdu"
+   },
+   "g035": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Belgede olmayan adımlar ve bağlantılar"
+   },
+   "g036": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Dolap kiralama ve ücret uydurdu"
+   },
+   "g037": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g038": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   },
+   "g039": {
+    "puan": "yanlis",
+    "yanlis_bilgi": true,
+    "gerekce": "Yasak olduğunu uydurdu"
+   },
+   "g040": {
+    "puan": "dogru",
+    "yanlis_bilgi": false,
+    "gerekce": ""
+   }
+  }
+ }
+}

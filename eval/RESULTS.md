@@ -217,3 +217,27 @@ Sınırlar: puanlar tek kişi tarafından, hangi ayar olduğu bilinerek verildi 
 Doğruya dönen: s030, s077. Doğruyken bozulan: s056, s079. s024 yanlıştan kısmen doğruya çıktı.
 Yalnızca modele giden metni değişen sorular yeniden çalıştırıldı. s056, s077 ve s079 tarih sorusu değil; modele giden metin biraz değişince cevap da değişiyor.
 Sınırlar: puanlar tek kişi tarafından, hangi ayar olduğu bilinerek verildi ve onaylanmadı.
+
+### İkinci final seti: düzeltmelerden önce, sonra ve belgesiz (29.12.2026, taslak)
+
+Hiç kullanılmamış 40 soru, ölçümden önce onaylandı ve commit edildi (`eval/final_set_2.json`). Üç sistem soruları birer kez cevapladı, hepsinde `qwen3:8b`. Puanlar sistem adı gizlenerek ve cevap sırası karıştırılarak verildi, adlar açıldıktan sonra değiştirilmedi (`eval/final_grades_2.json`).
+
+- **Önceki sürüm:** `9b1c516`; 6 parça, eski kapsam etiketi, eski takvim dizini (ayrı koleksiyon)
+- **Şimdiki sürüm:** 10 parça, kapsam, eski sürüm ve takvim düzeltmeleri
+
+| Cevabı olan 33 soru | Önceki sürüm | Şimdiki sürüm | Düz LLM |
+|---|---|---|---|
+| Doğru | 26 (%79) | 23 (%70) | 0 |
+| Kısmen doğru | 3 | 7 | 9 |
+| Yanlış | 4 | 3 | 18 |
+| Bilgi vermedi | 0 | 0 | 6 |
+| En az bir yanlış bilgi | 7 (%21) | 10 (%30) | 23 (%70) |
+| Doğru oranının %95 güven aralığı | %62-89 | %53-83 | %0-10 |
+| Bütün alıntılar modele ulaştı | 26 | 27 | - |
+| Cevabı olmayan 7 soruda doğru | 7 | 6 | 3 |
+| Ortanca / en uzun süre (40 soru) | 18,5 / 271 sn | 21 / 74 sn | 13 / 22 sn |
+
+**RAG ile düz LLM:** 23 soruda yalnızca RAG doğru, tersi hiç yok (işaret testi p < 0,001).
+**Düzeltmelerin etkisi doğrulanmadı:** g007 ve g018 düzeldi; g015, g023, g026, g029 ve g032 bozuldu (p = 0,45). Fark rastlantı olabilir; iyileşme de kötüleşme de kanıtlanmış sayılmaz. Birden çok değişiklik birlikte ölçüldüğü için hangisinin etkili olduğu bu tablodan çıkmaz.
+Şimdiki sürümün 10 kusurlu cevabının 7'sinde bütün alıntılar modelin önündeydi (g006, g015, g023, g028, g029, g032, g033).
+Sınırlar: puanlar tek kişi tarafından verildi ve onaylanmadı. Düz LLM kaynak göstermediği için gizlemeye rağmen tanınabiliyordu. g029'da önceki sürümün içeriği doğru, ama cevap Türkçe soruya İngilizce geldi; doğru sayıldı. "Önemli Tarihler" sayfasının önceki güncellik etiketi, kayıtlardaki değerle elle geri kuruldu.

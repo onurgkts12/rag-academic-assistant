@@ -2,7 +2,7 @@
 
 Üniversite yönetmelikleri, akademik takvimler ve diğer resmî belgeler üzerinden öğrenci sorularını **kaynak göstererek** cevaplamayı hedefleyen bir RAG (Retrieval-Augmented Generation) sistemi. Proje, farklı chunking, retrieval, reranking ve halüsinasyon azaltma yöntemlerini deneysel olarak karşılaştırır.
 
-> **Durum:** Geliştirme aşamasında. Veri toplama, metin çıkarma, güncelleme aracı, kaynaklı soru-cevap, API ve web arayüzü çalışıyor. Arama isabeti ölçüldü; cevap doğruluğu bütün test setiyle henüz ölçülmedi.
+> **Durum:** Geliştirme aşamasında. Veri toplama, metin çıkarma, güncelleme aracı, kaynaklı soru-cevap, API ve web arayüzü çalışıyor. Son ölçümde, ayarda kullanılmamış 33 soruda RAG 23 (%70), aynı modelin belgesiz hali 0 tam doğru cevap verdi (taslak puanlama, [ayrıntı](eval/RESULTS.md)).
 >
 > Bağımsız bir öğrenci projesidir, Doğuş Üniversitesinin resmî hizmeti değildir.
 
@@ -194,6 +194,6 @@ Karşılaşılan sorunlar, çözümler ve denemeler: [docs/PROJECT_LOG.md](docs/
 | Qdrant | Hibrit aramayı destekler, Docker ile kolay kurulur |
 | bge-m3 | Çok dilli, 1024 boyutlu vektör üretir |
 | Ollama ile yerel LLM | API maliyeti yok, deneyler aynı modelle tekrarlanabilir |
-| Modele 6 yerine 10 parça vermek | 88 soruda tam doğru cevap 60'tan 69'a (%78) çıktı; ayarda kullanılmamış 30 soruda 18 (%60) (taslak puanlama, `eval/RESULTS.md`) |
+| Modele 6 yerine 10 parça vermek | 88 soruda tam doğru cevap 60'tan 69'a (%78) çıktı; ayarda kullanılmamış 30 soruda 18 (%60); ikinci final setinde 6 parçalı önceki sürüm 26/33, 10 parçalı sürüm 23/33, yani kazanç doğrulanmadı (taslak puanlama, `eval/RESULTS.md`) |
 | Kapsamı dosyanın durduğu siteden değil, belge başlığından okumak | Enstitü sitesinde duran genel Burs Yönergesi "yalnızca lisansüstü" sanılıyordu; düzeltmeyle 88 soruda doğru cevap 69'dan 71'e çıktı (taslak puanlama) |
 | Takvim parçalarına dönem ve düzey yazmak, yerine yenisi gelen belgeyi göstermemek | Aynı işlem her dönem yinelendiği için model tarihleri karıştırıyordu |

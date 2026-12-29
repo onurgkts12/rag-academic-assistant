@@ -186,3 +186,11 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 **Elenen sorular:** Türkçe düzeyi (yönerge B2, enstitü sayfası C1 istiyor), hazırlık sınıfının kampüsü ve ikamet izni süresi. Belgeler bu konularda birbirinden farklı bilgi veriyor.
 **Durum:** 40 soru onaylandı ve ölçümden önce donduruldu.
 **Ölçüm planı (ölçümden önce yazıldı):** Üç sistem 40 soruyu birer kez cevaplar: önceki sürüm (`9b1c516`: 6 parça, eski kapsam etiketi ve eski takvim dizini), şimdiki sürüm (10 parça ve düzeltmeler), belgesiz düz LLM. Üçünde de `qwen3:8b`. Cevaplar sistem adı gizlenip karıştırılarak puanlanır. Sonuca göre soru veya ayar değiştirilmez.
+
+## 29.12.2026: Son ölçüm
+
+**Sonuç:** Cevabı olan 33 soruda önceki sürüm 26, şimdiki sürüm 23, belgesiz düz LLM 0 tam doğru cevap verdi. RAG'in düz LLM'e üstünlüğü açık; son düzeltmelerin doğruluğu artırdığı doğrulanmadı (p = 0,45).
+**Anlamı:** Geliştirme setinde 10 parçayla görülen kazanç (60'tan 69'a) yeni sorularda tekrarlanmadı. Ayar o sete fazla uymuş olabilir; ayrı ayrı ölçülmediği için kesin değil.
+**Tekrarlanan model hataları:** Devamsızlık istisnasını ters okuma (g028), Abitur notunda küçüğün daha iyi olduğunu gözden kaçırma (g006), yürürlükten kaldırma maddesini yanlış yorumlama (g033). Üçü de iki sürümde var ve gereken metin modelin önündeydi.
+**Yeni bulgu:** g032'de şimdiki sürüm 2024 YKS puanını 2026, 2025 DGS puanını 2025 YKS puanı diye, kaynak numarası vermeden yazdı. Sayılar belgelerde geçtiği için sayı kontrolü uyarı vermedi. Kaynaksız cevap durumu ayrıca ele alınmalı.
+**Karar:** Bu sete bakılarak ayar değiştirilmedi. Etiket ve takvim düzeltmeleri veri hatası giderdiği için kalıyor. 6 mı 10 parça mı sorusu açık.
