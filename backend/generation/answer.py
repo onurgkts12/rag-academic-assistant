@@ -14,6 +14,7 @@ from backend.retrieval.vector import COLLECTION, language, search
 
 QUOTES_ONLY = "Belgelerde bu konuda şu ifadeler geçiyor:"
 NOT_FOUND = "Bu bilgi elimdeki belgelerde yok."
+NO_SOURCE = "Cevapta kaynak gösterilmedi, yanlış olabilir; ilgili birimden doğrulayın."
 RELATED_LIMIT = 3
 CONTEXT_CHUNKS = 10  # ölçüm: eval/RESULTS.md (6 parça %68, 10 parça %78)
 FOLLOW_UP = """Öğrenci peş peşe iki soru soruyor. İkinci soruyu, birinciyi görmeyen birinin anlayacağı tam bir soru olarak yaz.
@@ -214,11 +215,12 @@ def answer(question: str, limit: int = CONTEXT_CHUNKS, think: bool = True, previ
     text, sources = drop_old_versions(text, sources)
     used = cited_numbers(text, len(chunks))[0]
     sources = [s for s in sources if s["no"] in used]
+    unsourced = not used and NOT_FOUND not in text
     return {"soru": asked, "anlasilan_soru": question, "cevap": text, "kaynaklar": sources, "gecersiz_kaynak_no": invalid,
             "dogrulanamayan": missing, "duzeltildi": text != result["content"],
             "ilgili_belgeler": related_documents(hits[:limit * 2], sources),
-            "bulunamadi": NOT_FOUND in text, "uyari": currency_warning(sources) if sources else None,
-            "kaynaksiz": not used and NOT_FOUND not in text, "parcalar": chunks, "model": result}
+            "bulunamadi": NOT_FOUND in text, "uyari": NO_SOURCE if unsourced else currency_warning(sources),
+            "kaynaksiz": unsourced, "parcalar": chunks, "model": result}
 
 
 def plain_answer(question: str, think: bool = True, previous: str | None = None) -> dict:

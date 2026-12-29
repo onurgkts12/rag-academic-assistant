@@ -194,3 +194,15 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 **Tekrarlanan model hataları:** Devamsızlık istisnasını ters okuma (g028), Abitur notunda küçüğün daha iyi olduğunu gözden kaçırma (g006), yürürlükten kaldırma maddesini yanlış yorumlama (g033). Üçü de iki sürümde var ve gereken metin modelin önündeydi.
 **Yeni bulgu:** g032'de şimdiki sürüm 2024 YKS puanını 2026, 2025 DGS puanını 2025 YKS puanı diye, kaynak numarası vermeden yazdı. Sayılar belgelerde geçtiği için sayı kontrolü uyarı vermedi. Kaynaksız cevap durumu ayrıca ele alınmalı.
 **Karar:** Bu sete bakılarak ayar değiştirilmedi. Etiket ve takvim düzeltmeleri veri hatası giderdiği için kalıyor. 6 mı 10 parça mı sorusu açık.
+
+## 29.12.2026: Kaynaksız cevap uyarısı
+
+**Sorun:** Model bazen cevap verip hiç kaynak numarası yazmıyor; arayüzde uyarı çıkmıyordu. Kayıtlı 10 parçalı cevaplarda geliştirme setinde hiç yok, ikinci final setinde 40 cevabın 3'ünde var (g007, g032, g038; üçü de taban puan sorusu).
+**Çözüm:** Geçerli kaynak numarası olmayan ve "belgelerde yok" demeyen cevapta "Cevapta kaynak gösterilmedi, yanlış olabilir" uyarısı gösteriliyor. Cevabın metni değişmiyor, bu yüzden doğruluk puanı da değişmez.
+**Sınır:** Uyarı cevabın yanlış olduğunu göstermez: g007'nin cevabı doğruydu. Birkaç cümleden yalnızca birinde kaynak eksikse uyarı çıkmaz.
+
+## 29.12.2026: 6 ve 10 parça karşılaştırması
+
+**Neden:** Son ölçümde parça sayısı ile düzeltmeler birlikte değişmişti; hangisinin etkili olduğu bilinmiyor.
+**Ölçüm planı (sonuç görülmeden yazıldı):** Geliştirme setinin 106 sorusu, bütün düzeltmeler açıkken 6 parçayla yeniden cevaplanır; 10 parçalı cevaplar önceki ölçümden alınır. İki cevap ayar adı gizlenerek puanlanır.
+**Karar kuralı:** 6 parçanın tam doğru sayısı en az 10 parçanınki kadarsa ve yanlış bilgi içeren cevabı daha fazla değilse 6'ya dönülür (daha hızlı ve sade); yoksa 10 kalır.

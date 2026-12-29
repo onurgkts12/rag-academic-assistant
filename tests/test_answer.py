@@ -1,6 +1,8 @@
 """Kaynak numarası, güncellik ve sıralama kurallarının testleri (model ve veritabanı gerekmez)."""
 from datetime import date
 
+import pytest
+
 from backend.generation.answer import cited_numbers, currency_warning, drop_old_versions, related_documents
 from backend.ingest.chunking import chunk_courses, page_context
 from backend.retrieval.vector import asks_about_past, rank
@@ -83,6 +85,18 @@ def test_runaway_thinking_and_foreign_script_are_handled(monkeypatch):
     monkeypatch.setattr(module, "add_quotes", lambda *a: None)
     result = module.answer("Ortalama?")
     assert result["cevap"] == "Ortalama 3,00 [1]." and used_thinking == [True, False, False]
+
+
+@pytest.mark.parametrize(("reply", "warned"), [("Taban puan 304,24.", True), ("Taban puan 304,24 [7].", True),
+                                               ("Taban puan 304,24 [1].", False), ("Bu bilgi elimdeki belgelerde yok.", False)])
+def test_answer_without_a_valid_source_carries_a_warning(monkeypatch, reply, warned):
+    from backend.generation import answer as module
+    source = {**hit("a", 0.9), "arama_metni": "Taban puan 304,24", "puan": 0.9, "belge": "A", "url": "https://x.edu.tr/a"}
+    monkeypatch.setattr(module, "search", lambda q, n, collection: [source])
+    monkeypatch.setattr(module, "chat", lambda messages, think: {"content": reply, "bitis": "stop"})
+    monkeypatch.setattr(module, "add_quotes", lambda *a: None)
+    result = module.answer("Taban puan kaç?")
+    assert result["kaynaksiz"] is warned and result["uyari"] == (module.NO_SOURCE if warned else None)
 
 
 def test_identical_course_in_several_programs_is_written_once():
