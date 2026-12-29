@@ -57,3 +57,11 @@ def test_unit_is_read_from_a_regulation_title():
     assert scope.unit_name({"belge": title, "tur": "pdf"}) == "Sanat ve Tasarım Fakültesi"
     assert scope.unit_name({"belge": "DOĞUŞ ÜNİVERSİTESİ YAZ ÖĞRETİMİ YÖNETMELİĞİ", "tur": "pdf"}) is None
     assert scope.unit_name({"belge": "Mühendislik Fakültesi öğrencileri ödül aldı", "tur": "html"}) is None
+
+
+def test_university_rule_on_a_unit_site_covers_everyone():
+    assert scope.scope_label(hit("DOĞUŞ ÜNİVERSİTESİ ÖĞRENCİ BURS, İNDİRİM VE DESTEK YÖNERGESİ", "lisansustu")) == "üniversite geneli"
+    assert scope.scope_label(hit("DOĞUŞ ÜNİVERSİTESİ ÖNLİSANS-LİSANS BİTİRME PROJESİ YÖNERGESİ", "sbyo")) == "üniversite geneli"
+    assert scope.scope_label(hit("DOĞUŞ ÜNİVERSİTESİ LİSANSÜSTÜ EĞİTİM YÖNETMELİĞİ", "lisansustu")) == "yalnızca lisansüstü"
+    assert scope.scope_label(hit("DOĞUŞ ÜNİVERSİTESİ SAĞLIK BİLİMLERİ YÜKSEKOKULU STAJ YÖNERGESİ", "sbyo")) == "yalnızca Sağlık Bilimleri Yüksekokulu"
+    assert scope.scope_label(hit("Staj Yönergesi", "muhendislik")) == "yalnızca Mühendislik Fakültesi"

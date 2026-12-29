@@ -14,6 +14,7 @@ UNIT_HOSTS = {"muhendislik": "Mühendislik Fakültesi", "myo": "Meslek Yüksekok
 UNIT = re.compile(r"fakülte|yüksekokul|\bmyo\b|bölüm|program|faculty|department|\b[a-zçğıöşü]{2,4} ?\d{3,4}\b")
 GRADUATE_PROGRAM = re.compile(r"\b(?:yl|dr)\b|doktora|yüksek lisans")
 UNIT_TITLE = re.compile(r"((?:[^\W\d_]+,? ){1,4}?(?:fakültesi|yüksekokulu))\b")
+UNIVERSITY_RULE = re.compile(r"^(?:t\.? ?c\.? )?doğuş üniversitesi\b.*(?:yönerge|yönetmeli)")
 GENERIC = {"ve", "ile", "ingilizce", "türkçe", "tezli", "tezsiz", "yüksek", "lisans", "doktora", "uzaktan", "ikinci", "öğretim",
            "program", "programı", "bilgi", "eğitim", "yönetimi", "hizmetleri", "uygulamaları"}
 
@@ -59,15 +60,23 @@ def is_other_program(hit: dict, asked: set[str]) -> bool:
     return bool(asked and programs) and not any(plain_name(p) in asked for p in programs)
 
 
+def is_university_rule(hit: dict) -> bool:
+    """Başlığında birim adı geçmeyen üniversite yönergesi; dosyası bir birimin sitesinde dursa da herkesi kapsar."""
+    title = lower(hit.get("belge") or "")
+    return hit.get("tur") != "html" and bool(UNIVERSITY_RULE.search(title)) and not re.search(r"fakülte|yüksekokul|enstitü|bölümü", title)
+
+
 def is_graduate(hit: dict) -> bool:
     if programs := hit.get("programlar"):
         return all(GRADUATE_PROGRAM.search(lower(p)) for p in programs)
     title = lower(hit.get("belge") or "")
     host = urlparse(hit.get("url") or "").netloc
-    return host.startswith("lisansustu.") or bool(GRADUATE.search(title)) and not UNDERGRADUATE.search(title)
+    return host.startswith("lisansustu.") and not is_university_rule(hit) or bool(GRADUATE.search(title)) and not UNDERGRADUATE.search(title)
 
 
 def unit_name(hit: dict) -> str | None:
+    if is_university_rule(hit):
+        return None
     if unit := UNIT_HOSTS.get(urlparse(hit.get("url") or "").netloc.split(".")[0]):
         return unit
     if hit.get("tur") in ("html", "ders"):  # haber ve ders başlığında geçen fakülte adı belgenin kapsamını göstermez
