@@ -91,7 +91,7 @@ def extract(row: dict, today: date) -> dict:
     period = None
     if row["onerilen_kategori"] in PERIODIC:
         period = academic_year(link_title) or academic_year(row["url"]) or academic_year(text[:1500])
-    if not period and re.search(r"takvi", link_title, re.I):
+    if not period and re.search(r"takvi|önemli tarihler", link_title, re.I):
         period = year_from_dates(text)
     if contains_person_list(text):
         content = {"durum": "kapsam_disi", "kapsam_disi_nedeni": "kişi listesi (kişisel veri)"}

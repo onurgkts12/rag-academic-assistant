@@ -48,3 +48,14 @@ def test_clause_option_only_changes_articles_and_calendars():
     page = {"tip": "sayfa", "baslik": "Bilgi", "metin": "Uzun metin. " * 100}
     doc = {**DOC, "tur": "html", "bolumler": [page]}
     assert chunk_document(doc, clauses=True) == chunk_document(doc)
+
+
+def test_calendar_rows_keep_their_term_and_level():
+    row = lambda day, text: {"tip": "takvim", "tarih": day, "metin": text, "sayfalar": [1, 1]}  # noqa: E731
+    head = lambda text: {"tip": "baslik", "metin": text, "sayfalar": [1, 1]}  # noqa: E731
+    sections = [row("6 Ocak 2027", "Tek Ders Sınavı Başvuruları İçin Son Tarih"), head("BAHAR DÖNEMİ"), head("DOKTORA"),
+                row("25 Mayıs 2027", "Tek Ders Sınavı Başvuruları İçin Son Tarih"), head("1 Haziran 2027 Tek Ders Sınavı Tarihi"),
+                head("Resmi Tatiller"), row("28 Ekim 2026", "Cumhuriyet Bayramı nedeniyle resmî tatil")]
+    chunks = chunk_document({"id": "t", "baslik": "Takvim 2026-2027", "url": "https://www.dogus.edu.tr/a", "bolumler": sections})
+    assert [c["yer"] for c in chunks] == ["Takvim - Güz Dönemi", "Takvim - Bahar Dönemi, Doktora", "Takvim"]
+    assert chunks[1]["metin"].endswith("1 Haziran 2027: Tek Ders Sınavı Tarihi")

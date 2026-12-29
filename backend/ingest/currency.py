@@ -97,7 +97,8 @@ def academic_year(text: str) -> str | None:
 
 
 MONTH_NAMES = ("ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık")
-DATED = re.compile(rf"\d\s+({'|'.join(MONTH_NAMES)})\s+(20\d{{2}})")
+# Takvim sayfaları ayı kısaltabiliyor: "28 Oca 2026", "25 May (Mayıs) 2026"
+DATED = re.compile(rf"\d\s+({'|'.join([*MONTH_NAMES, *(m[:3] for m in MONTH_NAMES)])})(?:\s*\(\w+\))?\s+(20\d{{2}})")
 
 
 def year_from_dates(text: str, minimum: int = 5) -> str | None:
@@ -108,7 +109,7 @@ def year_from_dates(text: str, minimum: int = 5) -> str | None:
     found = DATED.findall(text.replace("İ", "i").replace("I", "ı").lower())
     if len(found) < minimum:
         return None
-    years = [current_academic_year(date(int(y), MONTH_NAMES.index(m) + 1, 1)) for m, y in found]
+    years = [current_academic_year(date(int(y), [n[:3] for n in MONTH_NAMES].index(m[:3]) + 1, 1)) for m, y in found]
     common = max(set(years), key=years.count)
     return common if years.count(common) >= 0.6 * len(years) else None
 

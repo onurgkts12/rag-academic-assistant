@@ -24,6 +24,7 @@ GRADUATE_PENALTY = 0.05  # soru lisansüstünden söz etmiyorsa
 PROGRAM_PENALTY = 0.10  # soruda bölüm adı varsa başka bölümün dersi
 UNIT_PENALTY = 0.08  # soru bölüm veya fakülte söylemiyorsa
 LANGUAGE_PENALTY = 0.05  # aynı belgenin Türkçesi ve İngilizcesi varsa sorunun dilindeki öne geçsin
+OLD_VERSION = re.compile(r"\b(?:eski|önceki|yürürlükten|old|previous)\b", re.I)
 ENGLISH = re.compile(r"\b(?:the|of|and|for|to|in|is|are|what|when|how|which|semester|exam)\b", re.I)
 TURKISH = re.compile(r"[çğışöüÇĞİŞÖÜ]|\b(?:ve|ile|bir|bu|ne|kaç|için|mi|var)\b")  # re.I kullanılmaz: "İ" İngilizce "i" ile eşleşir
 
@@ -46,6 +47,11 @@ def asks_about_past(question: str, today: date) -> bool:
     return bool(years) and max(years) < today.year
 
 
+def is_replaced(hit: dict, question: str | None) -> bool:
+    """Yerine yenisi gelen belge, soru eski sürümü sormuyorsa hiç gösterilmez: model iki sürümün tarihlerini karıştırıyor."""
+    return bool(hit.get("yeni_surum")) and not OLD_VERSION.search(question or "")
+
+
 @lru_cache(maxsize=1)
 def client() -> QdrantClient:
     return QdrantClient(url=os.getenv("QDRANT_URL", "http://127.0.0.1:6333"), timeout=60)
@@ -57,6 +63,8 @@ def rank(hits: list[dict], limit: int, per_document: int = 4, today: date | None
     general_level = question is not None and not asks_graduate(question)
     general_unit = question is not None and not names_unit(question)
     programs = asked_programs(question) if question else set()
+    if penalize:
+        hits = [h for h in hits if not is_replaced(h, question)]
     for h in hits:
         h["puan"] = h["benzerlik"] + h.get("kelime", 0) - (outdated_penalty(h, today or date.today()) if penalize else 0)
         if question_language and language(h["metin"]) != question_language:

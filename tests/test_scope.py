@@ -65,3 +65,10 @@ def test_university_rule_on_a_unit_site_covers_everyone():
     assert scope.scope_label(hit("DOĞUŞ ÜNİVERSİTESİ LİSANSÜSTÜ EĞİTİM YÖNETMELİĞİ", "lisansustu")) == "yalnızca lisansüstü"
     assert scope.scope_label(hit("DOĞUŞ ÜNİVERSİTESİ SAĞLIK BİLİMLERİ YÜKSEKOKULU STAJ YÖNERGESİ", "sbyo")) == "yalnızca Sağlık Bilimleri Yüksekokulu"
     assert scope.scope_label(hit("Staj Yönergesi", "muhendislik")) == "yalnızca Mühendislik Fakültesi"
+
+
+def test_replaced_version_is_hidden_unless_the_question_asks_for_it():
+    hits = [{**hit("Takvim (ilk hali)", score=0.9), "guncellik": "eski", "yeni_surum": "Takvim"}, hit("Takvim")]
+    order = lambda q, **k: [h["belge_id"] for h in rank(hits, 3, question=q, **k)]  # noqa: E731
+    assert order("Yatay geçiş başvurusu ne zaman?") == ["Takvim"]
+    assert len(order("Eski takvimde başvuru ne zamandı?")) == 2 and len(order("2024 takvimi", penalize=False)) == 2

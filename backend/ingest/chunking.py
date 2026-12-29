@@ -10,6 +10,10 @@ CLAUSE_CHARS = 500  # "clause" yönteminde bir parçadaki kuralların toplam uzu
 CLAUSE_CALENDAR_CHARS = 350
 # "(2) Öğrenci", "f) Öğrenci" gibi fıkra ve bent başları; PDF'lerde satır ortasında da kalabiliyor
 CLAUSE_START = re.compile(r"\n+|(?<=[.;:])\s+(?=(?:\(\d{1,2}\)|\d{1,2}\)|[a-zçğıöşü]\))\s*[A-ZÇĞİÖŞÜ])")
+TERMS = {"güz": "Güz Dönemi", "bahar": "Bahar Dönemi", "yaz": "Yaz Öğretimi", "fall": "Fall Semester", "spring": "Spring Semester", "summer": "Summer Term"}
+LEVELS = {"yüksek": "Yüksek Lisans", "doktora": "Doktora", "master": "Master's Degree", "doctorate": "Doctorate"}
+# Tek hücrede kalmış takvim satırı: "11 Ocak 2027 Tek Ders Sınavı Değerlendirme Sonucu"
+SINGLE_CELL_ROW = re.compile(r"(\d{1,2}(?:\s*[-–]\s*\d{1,2})? \w+ 20\d{2}) (\S+ .+)", re.S)
 CATALOG_URL = "https://obs.dogus.edu.tr/oibs/bologna/"
 MAX_PROGRAMS = 8  # ortak derste adı yazılan program sayısı
 CARRIED = ("url", "kategori", "tur", "dil", "guncellik", "gecerlilik_donemi", "belge_tarihi", "yeni_surum")
@@ -96,6 +100,29 @@ def _chunk(doc: dict, order: int, place: str | None, text: str, pages=None, arti
     }
 
 
+def calendar_rows(sections: list[dict]) -> list[tuple[str | None, dict]]:
+    """Takvimin her satırına üstündeki "BAHAR DÖNEMİ", "DOKTORA" gibi başlıkları ekler. -> (başlık, satır)
+
+    İlk dönem başlığı baharsa öncesindeki satırlar güz dönemidir; bazı takvimlerde ilk başlık tabloda yok.
+    """
+    rows, term, level, first = [], None, None, None
+    for s in sections:
+        if s["tip"] == "baslik" and (row := SINGLE_CELL_ROW.fullmatch(s["metin"].strip())):
+            s = {**s, "tip": "takvim", "tarih": row[1], "metin": row[2]}
+        elif s["tip"] == "baslik":
+            words = re.findall(r"[^\W\d_]+", s["metin"].replace("İ", "i").lower().replace("i̇", "i"))
+            words += re.findall(r"[^\W\d_]+", s["metin"].replace("İ", "i").replace("I", "ı").lower())
+            if len(words) <= 8:
+                if found := next((TERMS[w] for w in words if w in TERMS), None):
+                    first, term, level = first or (found, len(rows)), found, None
+                level = next((LEVELS[w] for w in words if w in LEVELS), level)
+                if {"tatiller", "holidays"} & set(words):
+                    term = level = None
+        rows.append((", ".join(filter(None, (term, level))) or None, s))
+    before = {"Bahar Dönemi": "Güz Dönemi", "Spring Semester": "Fall Semester"}.get(first[0]) if first else None
+    return [(before if before and i < first[1] else t, s) for i, (t, s) in enumerate(rows)]
+
+
 def _place(section: dict) -> str | None:
     if section["tip"] == "madde":
         label = section["madde"] if not section["madde"][0].isdigit() else f"Madde {section['madde']}"
@@ -107,13 +134,15 @@ def chunk_document(doc: dict, clauses: bool = False) -> list[dict]:
     """clauses=True: maddeler fıkra ve bentlere, takvimler birkaç satırlık parçalara bölünür."""
     pieces: list[tuple] = []  # (yer, metin, sayfalar, madde)
     calendar: list[dict] = []
+    term: str | None = None
     loose: list[dict] = []    # aynı başlık altında birleştirilecek kısa bölümler
 
     def flush() -> None:
         if calendar:
             text = "\n".join(f"{s['tarih']}: {s['metin']}" for s in calendar)
             pages = [calendar[0]["sayfalar"][0], calendar[-1]["sayfalar"][1]] if calendar[0].get("sayfalar") else None
-            pieces.extend(("Takvim", part, pages, None) for part in split_text(text, CLAUSE_CALENDAR_CHARS if clauses else 1000, 0))
+            place = f"Takvim - {term}" if term else "Takvim"
+            pieces.extend((place, part, pages, None) for part in split_text(text, CLAUSE_CALENDAR_CHARS if clauses else 1000, 0))
             calendar.clear()
         if loose:
             place = _place(loose[0])
@@ -122,7 +151,12 @@ def chunk_document(doc: dict, clauses: bool = False) -> list[dict]:
             pieces.extend((place, part, pages, None) for part in split_text(text))
             loose.clear()
 
-    for s in doc["bolumler"]:
+    sections = doc["bolumler"]
+    rows = calendar_rows(sections) if any(s["tip"] == "takvim" for s in sections) else [(None, s) for s in sections]
+    for row_term, s in rows:
+        if calendar and row_term != term:  # dönemler aynı parçada karışmasın
+            flush()
+        term = row_term
         if s["tip"] == "baslik" or not s.get("metin", "").strip():
             continue
         if s["tip"] == "takvim":

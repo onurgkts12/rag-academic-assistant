@@ -55,6 +55,7 @@ def test_year_of_an_undated_calendar_is_found_from_its_dates():
     assert year_from_dates("13 Temmuz 2026, 14 Temmuz 2026, 20 AĞUSTOS 2026", 3) == "2025-2026"
     assert year_from_dates("13 Temmuz 2026, 25 Ocak 2027", 2) is None and year_from_dates("13 Temmuz 2026") is None
     assert year_from_dates(summer, 4) == "2025-2026"  # final sınavı eylüle taşsa da
+    assert year_from_dates("28 Oca 2026\n16 Şub 2026\n25 May (Mayıs) 2026", 3) == "2025-2026"  # kısaltılmış aylar
 
 
 def test_academic_year_in_the_question():
