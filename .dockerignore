@@ -1,0 +1,4 @@
+# Yalnızca backend/ gerekir; gizli bilgi ve veri image içine girmez
+*
+!backend
+**/__pycache__
