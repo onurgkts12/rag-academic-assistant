@@ -55,6 +55,29 @@ Son halin dağılımı: doğrudan 42/44 (%95), çok parçalı 16/25 (%64), yorum
 Bölüm adı kuralı: soruda bölüm adı geçiyorsa başka bölümlerin dersleri geriye alınır. Kuraldan önce "Bilgisayar Mühendisliğinde bitirme projesi"
 sorusunda ilk altı sonucun hepsi başka bölümlerin dersiydi. Test setinde bölüm adı geçen soru az olduğu için kazanç toplam sayıya yansımadı.
 
+### Chunking: yapısal ve sabit boyutlu bölme (30.12.2026, geliştirme seti)
+
+Yalnızca belgelerin bölünme yöntemi değişti; ders katalogları, bge-m3, kelime ağırlığı ve sıralama kuralları aynı. Parça sayıları, modele yaklaşık eşit uzunlukta metin (11.000-11.700 karakter) gidecek biçimde seçildi.
+
+| Yöntem | Dizindeki parça | Modele verilen | Ort. karakter | Bütün alıntılar (88) | En az biri | Alıntı recall | MRR |
+|---|---|---|---|---|---|---|---|
+| **Yapısal (madde ve bölüm), en çok 1.600 karakter: mevcut** | 24.633 | 10 | 11.362 | **77 (%88)** | 83 | 0,911 | 0,737 |
+| Sabit 1.070 (~256 token), örtüşme 135 | 27.005 | 12 | 11.563 | 74 (%84) | 81 | 0,883 | 0,665 |
+| Aynısı, belge başına en çok 8 parça | 27.005 | 12 | 11.587 | 76 (%86) | 82 | 0,900 | 0,666 |
+| Sabit 2.140 (~512 token), örtüşme 270 | 22.067 | 7 | 11.579 | 64 (%73) | 74 | 0,786 | 0,654 |
+| Sabit 2.140, örtüşmesiz | 21.892 | 7 | 11.685 | 66 (%75) | 78 | 0,820 | 0,681 |
+| Sabit 4.280 (~1024 token), örtüşme 540 | 19.916 | 4 | 11.293 | 58 (%66) | 67 | 0,710 | 0,623 |
+
+Diğer yöntemlerde belge başına en çok 4 parça alınıyor. MRR: gereken alıntılardan herhangi birini içeren ilk parçanın sırası.
+
+- Eşit metinde parça büyüdükçe isabet düşüyor: 1.070, 2.140 ve 4.280 karakterde 74, 64 ve 58.
+- Örtüşme 2.140 karakterde kazandırmadı (64'e karşı örtüşmesiz 66).
+- Küçük sabit parçalar toplamda yapısal bölmeye yakın; 2-3 soruluk fark kanıt sayılmaz. MRR'de yapısal bölme önde.
+
+**Karar:** Hiçbir yöntem mevcut dizini 3 soru geçmedi, önceden yazılan kurala göre yapısal bölme kaldı ve cevaplar ayrıca ölçülmedi.
+Sınırlar: Bu, arama isabetidir; cevap doğruluğu değildir. Sıralama kuralları mevcut dizinle ayarlandığı için sonuç onun lehine olabilir. Alıntı iki parçaya bölünürse bulunamadı sayılır.
+Tekrar: `python scripts/build_index.py --fixed 2140 --overlap 270`, `python eval/retrieval.py --collection bge-m3_fixed-2140-270 --limit 7`
+
 ## Cevap doğruluğu
 
 Bütün test setiyle henüz ölçülmedi.

@@ -174,6 +174,20 @@ def chunk_document(doc: dict, clauses: bool = False) -> list[dict]:
     return [_chunk(doc, i, *p) for i, p in enumerate(pieces) if len(p[1]) >= MIN_CHARS or p[3]]
 
 
+def chunk_fixed(doc: dict, limit: int, overlap: int) -> list[dict]:
+    """Deney: madde ve bölüm yapısına bakmadan metni sabit uzunlukta böler. Başlıklar metnin içinde kalır."""
+    lines = []
+    for s in doc["bolumler"]:
+        text = (s.get("metin") or "").strip()
+        if s["tip"] == "takvim":
+            text = f"{s['tarih']}: {text}"
+        elif s["tip"] != "baslik" and (place := _place(s)):
+            text = f"{place}\n{text}"
+        lines.append(text)
+    parts = split_text("\n".join(filter(None, lines)), limit, overlap)
+    return [_chunk(doc, i, None, part) for i, part in enumerate(parts) if len(part) >= MIN_CHARS]
+
+
 def is_searchable(doc: dict) -> bool:
     return not doc["kopya_asil"] and doc["durum"] in ("tamam", "kisa", "baglanti_listesi")
 

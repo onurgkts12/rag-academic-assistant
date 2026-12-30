@@ -3,6 +3,7 @@
     python scripts/build_index.py            # koleksiyon yoksa kurar, eksik parçaları ekler
     python scripts/build_index.py --dry-run  # yalnızca parça sayısını gösterir
     python scripts/build_index.py --clauses  # küçük parçalı deney koleksiyonu; ana koleksiyona dokunmaz
+    python scripts/build_index.py --fixed 2140 --overlap 270  # yapıya bakmayan sabit boyutlu deney koleksiyonu
 """
 import argparse
 import json
@@ -14,17 +15,17 @@ from qdrant_client.models import Distance, OverwritePayloadOperation, PointStruc
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from backend.ingest.chunking import chunk_courses, chunk_document, is_searchable  # noqa: E402
+from backend.ingest.chunking import chunk_courses, chunk_document, chunk_fixed, is_searchable  # noqa: E402
 from backend.ollama import embed  # noqa: E402
-from backend.retrieval.vector import CLAUSE_COLLECTION, COLLECTION, client  # noqa: E402
+from backend.retrieval.vector import CLAUSE_COLLECTION, COLLECTION, EMBEDDINGS, client  # noqa: E402
 
 BATCH = 64
 
 
-def load_chunks(clauses: bool = False) -> list[dict]:
+def load_chunks(clauses: bool = False, fixed: int | None = None, overlap: int = 0) -> list[dict]:
     processed = ROOT / "data" / "processed"
     docs = (json.loads(p.read_text(encoding="utf-8")) for p in sorted((processed / "documents").glob("*.json")))
-    chunks = [c for d in docs if is_searchable(d) for c in chunk_document(d, clauses)]
+    chunks = [c for d in docs if is_searchable(d) for c in (chunk_fixed(d, fixed, overlap) if fixed else chunk_document(d, clauses))]
     return chunks + chunk_courses(*(json.loads(p.read_text(encoding="utf-8")) for p in (processed / "courses").glob("program_*.json")))
 
 
@@ -42,9 +43,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--clauses", action="store_true")
+    ap.add_argument("--fixed", type=int, help="sabit parça uzunluğu (karakter)")
+    ap.add_argument("--overlap", type=int, default=0)
+    ap.add_argument("--embedding", choices=EMBEDDINGS, default="bge-m3")
     args = ap.parse_args()
-    collection = CLAUSE_COLLECTION if args.clauses else COLLECTION
-    chunks = load_chunks(args.clauses)
+    collection = f"bge-m3_fixed-{args.fixed}-{args.overlap}" if args.fixed else CLAUSE_COLLECTION if args.clauses else COLLECTION
+    collection = f"{args.embedding}_{collection.split('_', 1)[1]}"
+    chunks = load_chunks(args.clauses, args.fixed, args.overlap)
     print(f"{len(chunks)} parça, {dict(Counter(c['guncellik'] for c in chunks))}")
     if args.dry_run:
         return 0
@@ -60,7 +65,7 @@ def main() -> int:
         if offset is None:
             break
     todo = sorted((c for c in chunks if stored.get(c["id"], {}).get("arama_metni") != c["arama_metni"]), key=lambda c: len(c["arama_metni"]))
-    if args.clauses and todo and db.collection_exists(COLLECTION):
+    if collection != COLLECTION and args.embedding == "bge-m3" and todo and db.collection_exists(COLLECTION):
         known = known_vectors(db, COLLECTION)
         ready = [c for c in todo if c["arama_metni"] in known]
         for i in range(0, len(ready), 256):
@@ -70,7 +75,7 @@ def main() -> int:
         todo = [c for c in todo if c["arama_metni"] not in known]
     for i in range(0, len(todo), BATCH):
         batch = todo[i:i + BATCH]
-        vectors = embed([c["arama_metni"] for c in batch])
+        vectors = embed([c["arama_metni"] for c in batch], EMBEDDINGS[args.embedding][0])
         db.upsert(collection, [PointStruct(id=c["id"], vector=v, payload=c) for c, v in zip(batch, vectors, strict=True)])
         if i // BATCH % 10 == 0:
             print(f"{i + len(batch)}/{len(todo)}", flush=True)
