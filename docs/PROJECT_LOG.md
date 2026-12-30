@@ -241,3 +241,11 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 **Sorun:** İlk deney dizini 30 dakikada bitmedi; Ollama bge-m3'ü %100 işlemcide çalıştırıyordu. Tek sorular bilerek işlemcide vektörleniyor. Hemen ardından gelen toplu iş kartı açıkça istemediği için bellekteki işlemci kopyası kullanılmaya devam ediyordu.
 **Çözüm:** `embed` toplu işte artık ekran kartını açıkça istiyor (`num_gpu`). İşlemcide bir soru çalıştırıldıktan sonra denendi: model %100 kartta, aynı metnin iki vektörü arasındaki benzerlik 0,99999.
 **Etkisi:** Arama sonuçları değişmez, yalnızca dizin kurma süresi etkileniyordu.
+
+**Embedding deneyinin sonucu:** Mevcut hibrit ayarda 10 parçada bge-m3 77, arctic2 74, qwen3-embedding:0.6b 70 soru. bge-m3 kaldı. Yalnızca vektör aramasında ise arctic2 71, bge-m3 54: kelime araması ve sıralama kuralları olmasaydı seçim farklı olurdu.
+
+## 30.12.2026: Source verification, bütün geliştirme seti
+
+**Neden:** Ön deneme seçilmiş birkaç cevapla yapılmıştı; 3. araştırma sorusu için bütün set gerekiyor.
+**Ölçüm planı (sonuç görülmeden yazıldı):** 10 parçalı kayıtlı cevaplar `qwen3:8b` ile düşünme açıkken, yalnızca atıf yapılan kaynaklara karşı kontrol edilir. "Belgelerde yok" diyen cevaplar atlanır. Doğru yanıt olarak ayar adı gizlenerek verilmiş puanlar (`rag_10_kor`, `yanlis_bilgi`) alınır: kaç hatalı cevap yakalandı, kaç hatasız cevap boşuna işaretlendi?
+**Karar kuralı:** Hatalı cevapların en az yarısını yakalar ve hatasızların en çok %10'unu işaretlerse arayüzde uyarı olarak kullanılır. Yoksa akışa bağlanmaz.

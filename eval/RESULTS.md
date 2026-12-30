@@ -78,6 +78,23 @@ Diğer yöntemlerde belge başına en çok 4 parça alınıyor. MRR: gereken al�
 Sınırlar: Bu, arama isabetidir; cevap doğruluğu değildir. Sıralama kuralları mevcut dizinle ayarlandığı için sonuç onun lehine olabilir. Alıntı iki parçaya bölünürse bulunamadı sayılır.
 Tekrar: `python scripts/build_index.py --fixed 2140 --overlap 270`, `python eval/retrieval.py --collection bge-m3_fixed-2140-270 --limit 7`
 
+### Embedding modelleri (30.12.2026, geliştirme seti)
+
+Aynı 24.633 parça, yalnızca embedding modeli farklı. 10 parça, 88 soru; hücrelerde bütün alıntıların bulunduğu soru sayısı ve MRR.
+
+| Model | Yalnızca vektör, cezasız | Hibrit, cezasız | Hibrit + sıralama kuralları (mevcut ayar) |
+|---|---|---|---|
+| **bge-m3 (mevcut)** | 54 (0,512) | 72 (0,666) | **77** (0,737) |
+| snowflake-arctic-embed2 | **71** (0,692) | 74 (0,708) | 74 (**0,762**) |
+| qwen3-embedding:0.6b | 60 (0,587) | 69 (0,680) | 70 (0,729) |
+
+- Tek başına arctic2 belirgin biçimde daha iyi. Kelime araması ve sıralama kuralları bge-m3'ün açığını kapatıyor.
+- Kelime ağırlığı 0,05-0,30 arasında yeniden denendi: bge-m3 72-77, arctic2 72-74. Sonuç ağırlık seçiminden kaynaklanmıyor.
+
+**Karar:** Mevcut ayarda bge-m3'ü 3 soru geçen model olmadı; önceden yazılan kurala göre bge-m3 kaldı ve cevaplar ayrıca ölçülmedi.
+Sınırlar: Sıralama cezaları bge-m3 ile bu sette ayarlandı, arctic2 için ayarlanmadı. 77 ile 74 arasındaki fark kanıt sayılmaz. qwen3-embedding'in yalnızca en küçük boyu denendi.
+Tekrar: `python scripts/build_index.py --embedding arctic2`, `python eval/retrieval.py --collection arctic2_structure-1600 --limit 10`
+
 ## Cevap doğruluğu
 
 Bütün test setiyle henüz ölçülmedi.
