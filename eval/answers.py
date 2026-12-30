@@ -36,6 +36,7 @@ def main() -> int:
     parser.add_argument("--clauses", action="store_true", help="küçük parçalı deney koleksiyonunu kullan")
     parser.add_argument("--concise", action="store_true", help="yalnızca sorulanı cevaplat")
     parser.add_argument("--limit", type=int, default=CONTEXT_CHUNKS, help="modele verilen parça sayısı")
+    parser.add_argument("--seed", type=int, help="önerilen örnekleme ayarlarını bu tohumla kullan (verilmezse sıcaklık 0)")
     parser.add_argument("--out")
     args = parser.parse_args()
     path = ROOT / "data" / "eval" / f"{args.out or args.mode}.jsonl"
@@ -44,7 +45,7 @@ def main() -> int:
     questions = [q for q in json.loads(args.set.read_text(encoding="utf-8")) if q["id"] not in done and (not args.ids or q["id"] in args.ids)]
     for i, q in enumerate(questions, 1):
         start = time.time()
-        result = answer(q["soru"], args.limit, select=args.select, concise=args.concise,
+        result = answer(q["soru"], args.limit, select=args.select, concise=args.concise, seed=args.seed,
                         collection=CLAUSE_COLLECTION if args.clauses else COLLECTION) if args.mode == "rag" else plain_answer(q["soru"])
         quotes = [k["alinti"] for k in q["kaynaklar"]]
         row = {"id": q["id"], "tur": q["tur"], "soru": q["soru"], "beklenen": q.get("beklenen_cevap"), "sure": round(time.time() - start, 1),

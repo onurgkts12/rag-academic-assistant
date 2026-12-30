@@ -99,6 +99,18 @@ def test_answer_without_a_valid_source_carries_a_warning(monkeypatch, reply, war
     assert result["kaynaksiz"] is warned and result["uyari"] == (module.NO_SOURCE if warned else None)
 
 
+def test_recommended_sampling_is_used_only_when_a_seed_is_given(monkeypatch):
+    from backend.generation import answer as module
+    source = {**hit("a", 0.9), "arama_metni": "Ortalama 3,00", "puan": 0.9, "belge": "A", "url": "https://x.edu.tr/a"}
+    calls = []
+    monkeypatch.setattr(module, "search", lambda q, n, collection: [source])
+    monkeypatch.setattr(module, "chat", lambda messages, think, **options: calls.append(options) or {"content": "Ortalama 3,00 [1].", "bitis": "stop"})
+    monkeypatch.setattr(module, "add_quotes", lambda *a: None)
+    module.answer("Ortalama?")
+    module.answer("Ortalama?", seed=7)
+    assert calls == [{}, {"seed": 7, "sampling": module.SAMPLING}]
+
+
 def test_identical_course_in_several_programs_is_written_once():
     def catalog(program_id: int, name: str, ects: str) -> dict:
         course = {"ders_id": str(program_id), "kod": "TÜR 101", "ad": "Türk Dili", "tul": "2+0+0", "akts": ects, "tur": "Zorunlu", "yariyillar": [1]}

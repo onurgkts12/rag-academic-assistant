@@ -1,5 +1,5 @@
 """Parçalama testleri."""
-from backend.ingest.chunking import MAX_CHARS, chunk_document, split_clauses, split_text
+from backend.ingest.chunking import MAX_CHARS, chunk_document, chunk_fixed, split_clauses, split_text
 
 DOC = {"id": "abc", "baslik": "Örnek Yönerge", "url": "https://x", "kategori": "yonetmelik_yonerge", "guncellik": "eski",
        "durum": "tamam", "kopya_asil": None}
@@ -59,3 +59,12 @@ def test_calendar_rows_keep_their_term_and_level():
     chunks = chunk_document({"id": "t", "baslik": "Takvim 2026-2027", "url": "https://www.dogus.edu.tr/a", "bolumler": sections})
     assert [c["yer"] for c in chunks] == ["Takvim - Güz Dönemi", "Takvim - Bahar Dönemi, Doktora", "Takvim"]
     assert chunks[1]["metin"].endswith("1 Haziran 2027: Tek Ders Sınavı Tarihi")
+
+
+def test_fixed_chunks_ignore_articles_but_keep_all_text():
+    doc = {**DOC, "bolumler": [article("5", "Başvuru yapılır. " * 10), article("6", "Karar verilir. " * 10),
+                               {"tip": "takvim", "tarih": "3 Eylül", "metin": "Kayıt haftası"}]}
+    whole = chunk_fixed(doc, 2000, 0)
+    assert len(whole) == 1 and whole[0]["yer"] is None and whole[0]["madde"] is None
+    assert "Madde 6 - Başvuru" in whole[0]["metin"] and "3 Eylül: Kayıt haftası" in whole[0]["metin"]
+    assert all(len(c["metin"]) <= 200 for c in chunk_fixed(doc, 200, 50))

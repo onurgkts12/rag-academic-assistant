@@ -209,3 +209,55 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 
 **Sonuç:** Cevabı olan 88 soruda 6 parça 66, 10 parça 72 tam doğru; yanlış bilgi içeren cevap 18'e karşı 11. Kural gereği 10 parça kaldı (p = 0,18; fark kesin kanıtlanmış değil).
 **Öğrenilen:** Aynı 10 parçalı cevaplar ikinci kez, kör puanlandığında 106 sorunun 7'sinde puan değişti. Birkaç soruluk farklar yorumlanırken bu pay hesaba katılmalı.
+
+## 29.12.2026: Önerilen örnekleme ayarları denemesi
+
+**Neden:** Tekrarlanabilirlik için sıcaklık 0 kullanılıyordu. Qwen3 belgesi düşünme açıkken bunu önermiyor (performans kaybı, tekrar döngüsü); önerilen: sıcaklık 0,6, top_p 0,95, top_k 20. Bu ayar hiç ölçülmemişti.
+**Ölçüm planı (sonuç görülmeden yazıldı):** Geliştirme setinin 106 sorusu `--seed 1` ile bir kez cevaplanır, 10 parçalı sıcaklık 0 cevaplarıyla ayar adı gizlenerek birlikte puanlanır. Düzeltme adımları sıcaklık 0'da kalır.
+**Karar kuralı:** Tam doğru sayısı daha yüksekse ve yanlış bilgi artmamışsa iki tohumla daha tekrarlanır; ortalaması da yüksekse ayar değişir. Yoksa sıcaklık 0 kalır.
+**Plan değişikliği (sonuç görülmeden):** 106 soruluk ölçüm 6 soruda durduruldu. Önce sıcaklık 0 ile kusurlu olan 17 soru denenir. Yalnızca kusurlu sorular seçildiği için bu deneme iyileşmeyi olduğundan büyük gösterir; ayar kararı bununla verilmez.
+**Küçük test 1 (17 kusurlu soru, tohum 1, puanlar açık verildi):** 6'sı düzeldi (s031, s033, s056, s060, s076, s099), 11'i kusurlu kaldı. s026 yeni bir yanlış tarih yazdı.
+**Küçük test 2 (sonuç görülmeden yazıldı):** Sıcaklık 0 ile doğru olan 72 cevaplanabilir sorudan rastgele 20'si (`random.Random(20)`) aynı ayarla denenir. Net kazanç, 72 soruya oranlanan bozulma düzelen 6'dan azsa vardır.
+**Sonuç:** 20 doğru cevabın 3'ü bozuldu (s010, s023, s078). Oranlanınca bozulma düzelmeden fazla olduğu için sıcaklık 0 kaldı; 106 soruluk ölçüm yapılmadı. Seçenek kodda kapalı duruyor (`--seed`).
+**Öğrenilen:** Yalnızca kusurlu sorularda denemek yanıltıcı: 17'de 6 düzelme tek başına başarı gibi görünüyordu.
+
+## 30.12.2026: Chunking deneyi
+
+**Neden:** 1. araştırma sorusu (chunking soru cevaplamayı nasıl etkiler?) yalnızca iki yapısal yöntemle ölçülmüştü; yapıya bakmayan sabit boyutlu bölme hiç denenmemişti.
+**Ölçüm planı (sonuç görülmeden yazıldı):** Belgeler 1.070, 2.140 ve 4.280 karakterlik parçalara bölünür (yaklaşık 256, 512, 1024 token; bge-m3 ile 256 parçalık örnekte 1 token 4,18 karakter), örtüşme yaklaşık %12,5. 2.140 bir kez de örtüşmesiz ölçülür. Ders katalogları, embedding, kelime ağırlığı ve sıralama kuralları aynı kalır.
+**Karşılaştırma:** Aynı 88 soruda, hem parça sayısı hem modele giden metin uzunluğu dikkate alınır; asıl karşılaştırma yaklaşık eşit metin uzunluğundadır (mevcut ayar: 10 parça, ortalama 11.400 karakter).
+**Karar kuralı:** Bir yöntem eşit metinde mevcut dizinden en az 3 soru fazla bulursa cevapları da ölçülür. Yoksa mevcut dizin kalır.
+
+**Sonuç:** Yaklaşık eşit metinde bütün alıntıların bulunduğu soru: yapısal bölme 77, sabit 1.070 karakter 74, sabit 2.140 karakter 64, sabit 4.280 karakter 58. Karar kuralı gereği yapısal bölme kaldı. Örtüşme kazandırmadı.
+
+## 30.12.2026: Embedding deneyi
+
+**Neden:** bge-m3 hiç başka bir modelle karşılaştırılmadı. Planlanan multilingual-e5 Ollama'nın resmî kütüphanesinde yok ve kurulu PyTorch yalnızca işlemcide çalışıyor; yerine `snowflake-arctic-embed2` ve `qwen3-embedding:0.6b` seçildi.
+**Ölçüm planı (sonuç görülmeden yazıldı):** Aynı 24.633 parça her modelle ayrı koleksiyona yazılır. Soruya modelin kendi belgesindeki ön ek konur. Kelime ağırlığı ve sıralama cezaları bge-m3'e göre ayarlandığı için iki ölçüm yapılır: yalnızca vektör (cezasız) ve mevcut hibrit ayar.
+**Karar kuralı:** Hibrit ayarda 10 parçada en az 3 soru fazla bulan model olursa cevapları da ölçülür. Yoksa bge-m3 kalır.
+
+## 30.12.2026: Toplu embedding işlemcide kalıyordu
+
+**Sorun:** İlk deney dizini 30 dakikada bitmedi; Ollama bge-m3'ü %100 işlemcide çalıştırıyordu. Tek sorular bilerek işlemcide vektörleniyor. Hemen ardından gelen toplu iş kartı açıkça istemediği için bellekteki işlemci kopyası kullanılmaya devam ediyordu.
+**Çözüm:** `embed` toplu işte artık ekran kartını açıkça istiyor (`num_gpu`). İşlemcide bir soru çalıştırıldıktan sonra denendi: model %100 kartta, aynı metnin iki vektörü arasındaki benzerlik 0,99999.
+**Etkisi:** Arama sonuçları değişmez, yalnızca dizin kurma süresi etkileniyordu.
+
+**Embedding deneyinin sonucu:** Mevcut hibrit ayarda 10 parçada bge-m3 77, arctic2 74, qwen3-embedding:0.6b 70 soru. bge-m3 kaldı. Yalnızca vektör aramasında ise arctic2 71, bge-m3 54: kelime araması ve sıralama kuralları olmasaydı seçim farklı olurdu.
+
+## 30.12.2026: Source verification, bütün geliştirme seti
+
+**Neden:** Ön deneme seçilmiş birkaç cevapla yapılmıştı; 3. araştırma sorusu için bütün set gerekiyor.
+**Ölçüm planı (sonuç görülmeden yazıldı):** 10 parçalı kayıtlı cevaplar `qwen3:8b` ile düşünme açıkken, yalnızca atıf yapılan kaynaklara karşı kontrol edilir. "Belgelerde yok" diyen cevaplar atlanır. Doğru yanıt olarak ayar adı gizlenerek verilmiş puanlar (`rag_10_kor`, `yanlis_bilgi`) alınır: kaç hatalı cevap yakalandı, kaç hatasız cevap boşuna işaretlendi?
+**Karar kuralı:** Hatalı cevapların en az yarısını yakalar ve hatasızların en çok %10'unu işaretlerse arayüzde uyarı olarak kullanılır. Yoksa akışa bağlanmaz.
+
+**Sonuç:** 12 hatalı cevabın 7'si yakalandı, 79 hatasız cevabın 27'si boşuna işaretlendi. Karar kuralı sağlanmadı, adım akışa bağlanmadı. Bu yöntemle 3. araştırma sorusunun cevabı: aynı 8B modelin kendi cevabını denetlemesi halüsinasyonu güvenilir biçimde azaltmıyor.
+**Ölçüm sırasında:** Ollama istek bağlamlarını bellekte biriktirdiği için bilgisayarın belleği doldu ve ölçüm bir kez durdu. `--count` seçeneği eklendi; model her 8 cevapta bir boşaltılarak kaldığı yerden tamamlandı.
+
+## 30.12.2026: Docker paketi
+
+**Yapılan:** API ve arayüz için Dockerfile yazıldı; `docker compose --profile app up -d --build` bütün sistemi başlatıyor. Qdrant 1.19.2 sürümüne sabitlendi. Portlar yalnızca bu bilgisayardan erişilebilir. Ollama, ekran kartı için kutunun dışında kalıyor.
+**Denemede çıkan sorunlar:**
+- API image'ında `pymupdf` eksikti; alıntının PDF sayfasını bulmak için gerekiyor.
+- API, Qdrant dizinleri yüklemeden başlayınca ilk soru 503 aldı. Healthcheck eklendi, API artık iki veritabanını da bekliyor.
+**Doğrulama:** Soru arayüzün adresinden soruldu, kaynaklı cevap 44 saniyede geldi. Kutular durdurulup yeniden açıldığında API hatasız başladı.
+**Açık konu:** Repoda örnek veri yok; projeyi klonlayan kişinin belgeleri kendisinin toplaması gerekiyor.

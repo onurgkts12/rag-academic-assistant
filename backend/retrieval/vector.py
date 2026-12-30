@@ -15,6 +15,12 @@ from backend.retrieval.scope import asked_programs, asks_graduate, is_graduate, 
 # Ad kuralı: <embedding>_<chunking>
 COLLECTION = "bge-m3_structure-1600"
 CLAUSE_COLLECTION = "bge-m3_clause-500"  # deney: maddeler fıkra ve bentlere bölünür
+# Koleksiyon adındaki embedding -> (Ollama modeli, sorunun başına eklenen metin)
+EMBEDDINGS = {
+    "bge-m3": ("bge-m3", ""),
+    "arctic2": ("snowflake-arctic-embed2", "query: "),
+    "qwen3-0.6b": ("qwen3-embedding:0.6b", "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"),
+}
 KEYWORD_WEIGHT = 0.15  # ölçüm: eval/RESULTS.md
 OUTDATED_PENALTY = 0.05  # aynı konuda güncel belge varsa eskisinin önüne geçsin
 YEARLY_PENALTY = 0.02    # eskidikçe daha geriye düşer
@@ -89,7 +95,8 @@ def rank(hits: list[dict], limit: int, per_document: int = 4, today: date | None
 def search(question: str, limit: int = 6, collection: str = COLLECTION, keyword_weight: float = KEYWORD_WEIGHT,
            per_document: int = 4) -> list[dict]:
     """Anlam ve kelime aramasını birleştirir. keyword_weight=0 yalnızca vektör araması yapar."""
-    qdrant, vector = client(), embed([question])[0]
+    model, prefix = EMBEDDINGS[collection.split("_")[0]]
+    qdrant, vector = client(), embed([prefix + question], model)[0]
     points = qdrant.query_points(collection, query=vector, limit=limit * 10, with_payload=True).points
     words = keyword_scores(question, qdrant, collection) if keyword_weight else {}
     # Yalnızca kelimeyle bulunan parçaların da anlam puanı gerekir

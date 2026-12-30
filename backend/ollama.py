@@ -6,8 +6,11 @@ import httpx
 
 EMBEDDING_MODEL = "bge-m3"
 MODEL_DEFAULT = "qwen3:8b"
+ALL_LAYERS = 99  # modelin tamamı ekran kartına
 KEEP_ALIVE = "15m"  # sorular arasında modeller bellekte kalsın
 MAX_OUTPUT = 2048  # normal cevaplar düşünmeyle birlikte 200-1000 token; üstü çoğunlukla düşünme döngüsü
+# Qwen3 belgesinin düşünme açıkken önerdiği örnekleme ayarları
+SAMPLING = {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0}
 _client = httpx.Client()  # bağlantı açık tutulur
 
 
@@ -34,24 +37,24 @@ def _post(path: str, body: dict, timeout: float) -> dict:
     raise AssertionError("ulaşılmaz")
 
 
-def embed(texts: list[str]) -> list[list[float]]:
+def embed(texts: list[str], model: str = EMBEDDING_MODEL) -> list[list[float]]:
     """Toplu iş ekran kartında, tek soru işlemcide çalışır.
 
     İki model 8 GB ekran kartına birlikte sığmıyor; soru da kartta işlenirse dil modeli bellekten atılıp
     yeniden yükleniyor ve her cevap yaklaşık 8 saniye uzuyor. Vektörler iki durumda da aynıdır.
     """
-    body = {"model": EMBEDDING_MODEL, "input": texts, "keep_alive": KEEP_ALIVE if len(texts) == 1 else "1m"}
-    if len(texts) == 1:
-        body["options"] = {"num_gpu": 0}
+    body = {"model": model, "input": texts, "keep_alive": KEEP_ALIVE if len(texts) == 1 else "1m"}
+    # Toplu işte kart açıkça istenir; yoksa Ollama, önceki sorudan işlemcide kalan modeli kullanmayı sürdürüyor
+    body["options"] = {"num_gpu": 0 if len(texts) == 1 else ALL_LAYERS}
     return _post("/api/embed", body, 300)["embeddings"]
 
 
 def chat(messages: list[dict], think: bool = True, context: int = 10240, seed: int = 42,
-         schema: dict | None = None) -> dict:
-    """-> {"content", "thinking"}; aynı soruya aynı cevap gelsin diye sıcaklık 0'dır."""
+         schema: dict | None = None, sampling: dict | None = None) -> dict:
+    """-> {"content", "thinking"}; sampling verilmezse aynı soruya aynı cevap gelsin diye sıcaklık 0'dır."""
     model = os.getenv("LLM_MODEL", MODEL_DEFAULT)
     body = {"model": model, "messages": messages, "stream": False, "think": think, "keep_alive": KEEP_ALIVE,
-            "options": {"temperature": 0, "seed": seed, "num_ctx": context, "num_predict": MAX_OUTPUT}}
+            "options": {"temperature": 0, **(sampling or {}), "seed": seed, "num_ctx": context, "num_predict": MAX_OUTPUT}}
     if schema:
         body["format"] = schema
     data = _post("/api/chat", body, 600)

@@ -8,7 +8,7 @@ from backend.generation.quotes import add_quotes, source_link
 from backend.generation.select import CANDIDATES, select_chunks
 from backend.generation.tense import PAST_NOTE, wrong_tense
 from backend.ingest.currency import current_academic_year
-from backend.ollama import chat
+from backend.ollama import SAMPLING, chat
 from backend.retrieval.scope import scope_label
 from backend.retrieval.vector import COLLECTION, language, search
 
@@ -189,8 +189,9 @@ def standalone_question(question: str, previous: str | None) -> str:
 
 
 def answer(question: str, limit: int = CONTEXT_CHUNKS, think: bool = True, previous: str | None = None, select: bool = False,
-           collection: str = COLLECTION, concise: bool = False) -> dict:
-    """select=True: cevap, modelin daha geniş aday listesinden seçtiği parçalarla yazılır. concise=True: sorulmayan ek bilgi yazdırılmaz."""
+           collection: str = COLLECTION, concise: bool = False, seed: int | None = None) -> dict:
+    """select=True: cevap, modelin daha geniş aday listesinden seçtiği parçalarla yazılır. concise=True: sorulmayan ek bilgi yazdırılmaz.
+    seed: verilirse cevap, modelin önerilen örnekleme ayarlarıyla üretilir; düzeltme adımları yine sıcaklık 0 ile çalışır."""
     asked, question = question, standalone_question(question, previous)
     hits = search(question, max(limit * 2, CANDIDATES) if select else limit * 2, collection)  # kullanılmayanlar yalnızca öneri içindir
     chunks = hits[:limit]
@@ -198,7 +199,7 @@ def answer(question: str, limit: int = CONTEXT_CHUNKS, think: bool = True, previ
         chunks = select_chunks(question, hits, format_sources(hits[:CANDIDATES], language(question) == "tr"), limit)
     messages = [{"role": "system", "content": SYSTEM + CONCISE if concise else SYSTEM},
                 {"role": "user", "content": f"{today_line()}\n\nKAYNAKLAR\n\n{format_sources(chunks, language(question) == "tr")}\n\nSORU: {question}"}]
-    result = chat(messages, think)
+    result = chat(messages, think) if seed is None else chat(messages, think, seed=seed, sampling=SAMPLING)
     if result["bitis"] == "length":  # düşünme döngüye girdi veya cevap yarım kaldı
         result = {**chat(messages, False), "dusunme_kesildi": True}
     if FOREIGN_SCRIPT.search(result["content"]):  # model ara sıra Çince sözcük karıştırıyor

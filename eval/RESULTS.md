@@ -55,6 +55,46 @@ Son halin dağılımı: doğrudan 42/44 (%95), çok parçalı 16/25 (%64), yorum
 Bölüm adı kuralı: soruda bölüm adı geçiyorsa başka bölümlerin dersleri geriye alınır. Kuraldan önce "Bilgisayar Mühendisliğinde bitirme projesi"
 sorusunda ilk altı sonucun hepsi başka bölümlerin dersiydi. Test setinde bölüm adı geçen soru az olduğu için kazanç toplam sayıya yansımadı.
 
+### Chunking: yapısal ve sabit boyutlu bölme (30.12.2026, geliştirme seti)
+
+Yalnızca belgelerin bölünme yöntemi değişti; ders katalogları, bge-m3, kelime ağırlığı ve sıralama kuralları aynı. Parça sayıları, modele yaklaşık eşit uzunlukta metin (11.000-11.700 karakter) gidecek biçimde seçildi.
+
+| Yöntem | Dizindeki parça | Modele verilen | Ort. karakter | Bütün alıntılar (88) | En az biri | Alıntı recall | MRR |
+|---|---|---|---|---|---|---|---|
+| **Yapısal (madde ve bölüm), en çok 1.600 karakter: mevcut** | 24.633 | 10 | 11.362 | **77 (%88)** | 83 | 0,911 | 0,737 |
+| Sabit 1.070 (~256 token), örtüşme 135 | 27.005 | 12 | 11.563 | 74 (%84) | 81 | 0,883 | 0,665 |
+| Aynısı, belge başına en çok 8 parça | 27.005 | 12 | 11.587 | 76 (%86) | 82 | 0,900 | 0,666 |
+| Sabit 2.140 (~512 token), örtüşme 270 | 22.067 | 7 | 11.579 | 64 (%73) | 74 | 0,786 | 0,654 |
+| Sabit 2.140, örtüşmesiz | 21.892 | 7 | 11.685 | 66 (%75) | 78 | 0,820 | 0,681 |
+| Sabit 4.280 (~1024 token), örtüşme 540 | 19.916 | 4 | 11.293 | 58 (%66) | 67 | 0,710 | 0,623 |
+
+Diğer yöntemlerde belge başına en çok 4 parça alınıyor. MRR: gereken alıntılardan herhangi birini içeren ilk parçanın sırası.
+
+- Eşit metinde parça büyüdükçe isabet düşüyor: 1.070, 2.140 ve 4.280 karakterde 74, 64 ve 58.
+- Örtüşme 2.140 karakterde kazandırmadı (64'e karşı örtüşmesiz 66).
+- Küçük sabit parçalar toplamda yapısal bölmeye yakın; 2-3 soruluk fark kanıt sayılmaz. MRR'de yapısal bölme önde.
+
+**Karar:** Hiçbir yöntem mevcut dizini 3 soru geçmedi, önceden yazılan kurala göre yapısal bölme kaldı ve cevaplar ayrıca ölçülmedi.
+Sınırlar: Bu, arama isabetidir; cevap doğruluğu değildir. Sıralama kuralları mevcut dizinle ayarlandığı için sonuç onun lehine olabilir. Alıntı iki parçaya bölünürse bulunamadı sayılır.
+Tekrar: `python scripts/build_index.py --fixed 2140 --overlap 270`, `python eval/retrieval.py --collection bge-m3_fixed-2140-270 --limit 7`
+
+### Embedding modelleri (30.12.2026, geliştirme seti)
+
+Aynı 24.633 parça, yalnızca embedding modeli farklı. 10 parça, 88 soru; hücrelerde bütün alıntıların bulunduğu soru sayısı ve MRR.
+
+| Model | Yalnızca vektör, cezasız | Hibrit, cezasız | Hibrit + sıralama kuralları (mevcut ayar) |
+|---|---|---|---|
+| **bge-m3 (mevcut)** | 54 (0,512) | 72 (0,666) | **77** (0,737) |
+| snowflake-arctic-embed2 | **71** (0,692) | 74 (0,708) | 74 (**0,762**) |
+| qwen3-embedding:0.6b | 60 (0,587) | 69 (0,680) | 70 (0,729) |
+
+- Tek başına arctic2 belirgin biçimde daha iyi. Kelime araması ve sıralama kuralları bge-m3'ün açığını kapatıyor.
+- Kelime ağırlığı 0,05-0,30 arasında yeniden denendi: bge-m3 72-77, arctic2 72-74. Sonuç ağırlık seçiminden kaynaklanmıyor.
+
+**Karar:** Mevcut ayarda bge-m3'ü 3 soru geçen model olmadı; önceden yazılan kurala göre bge-m3 kaldı ve cevaplar ayrıca ölçülmedi.
+Sınırlar: Sıralama cezaları bge-m3 ile bu sette ayarlandı, arctic2 için ayarlanmadı. 77 ile 74 arasındaki fark kanıt sayılmaz. qwen3-embedding'in yalnızca en küçük boyu denendi.
+Tekrar: `python scripts/build_index.py --embedding arctic2`, `python eval/retrieval.py --collection arctic2_structure-1600 --limit 10`
+
 ## Cevap doğruluğu
 
 Bütün test setiyle henüz ölçülmedi.
@@ -260,3 +300,33 @@ Yalnızca 10 parçayla doğru: s010, s023, s029, s041, s058, s061, s071, s075, s
 **Karar:** Önceden yazılan kurala göre 10 parça kaldı. Yön 10 parçadan yana, ama fark rastlantıyla da açıklanabilir.
 **Puanlamanın tutarlılığı:** 10 parçalı aynı cevaplar daha önce ayar adı bilinerek 71 doğru almıştı, kör puanlamada 72 aldı; 106 sorunun 7'sinde puan değişti (s002, s016, s025, s060, s063, s076, s080). Bu büyüklükte farklar yalnızca puanlamadan da doğabilir.
 Sınırlar: puanlar tek kişi tarafından verildi ve onaylanmadı. Düzeltmeler bu setin hatalarına bakılarak ve 10 parçayla yapıldı; bu, 10 parçanın lehine olabilir.
+
+### Deneme: Qwen3'ün önerdiği örnekleme ayarları (29.12.2026, geliştirme seti, küçük test, taslak)
+
+Sıcaklık 0 yerine 0,6 (top_p 0,95, top_k 20; `python eval/answers.py --seed 1`). Diğer her şey aynı. Puanlar ayar bilinerek verildi.
+
+| Grup | Soru | Sonuç |
+|---|---|---|
+| Sıcaklık 0 ile kusurlu olanlar | 17 | 6'sı düzeldi (s031, s033, s056, s060, s076, s099) |
+| Sıcaklık 0 ile doğru olanlardan rastgele 20 | 20 | 3'ü bozuldu (s010, s023, s078) |
+
+Bozulma oranı 72 doğru cevaba oranlanırsa yaklaşık 11 soru eder; düzelen 6'dan fazla. **Karar: sıcaklık 0 kaldı**, 106 soruluk ölçüm yapılmadı.
+Sınır: 20 soruluk örnek küçük. Bozulanlardan yalnızca s078'de ana cevap kendisiyle çelişiyor; s010 ve s023'te ana cevap doğru, yanına yanlış bilgi eklenmiş. Ayarın kesin olarak zararlı olduğu değil, yararının görülmediği söylenebilir.
+
+### Source verification: bütün geliştirme seti (30.12.2026, taslak)
+
+Kayıtlı 10 parçalı cevaplar `qwen3:8b` ile düşünme açıkken, atıf yaptıkları kaynaklara karşı kontrol edildi. "Belgelerde yok" diyen 15 cevap atlandı. Hangi cevabın yanlış bilgi içerdiği, daha önce ayar adı gizlenerek verilmiş puanlardan alındı (`rag_10_kor`).
+
+| 91 cevap | Sayı | İşaretlenen |
+|---|---|---|
+| Yanlış bilgi içeren | 12 | 7 (%58) |
+| Yanlış bilgi içermeyen | 79 | **27 (%34)** |
+
+- Kontrolün işaretlediği 34 cevabın 7'si gerçekten hatalı (%21). İşaretlenme oranları arasındaki fark kanıt sayılmaz (Fisher testi p = 0,12).
+- Önerilen silmeler uygulansaydı hatasız 27 cevaptan 29 cümle çıkacaktı. s020'de işaretlenen cümle final sınavı tarihini veriyordu.
+- 15 kontrol 2.048 token sınırında yarıda kaldı ve bulgu vermedi; 3'ü hatalı cevaptı (s031, s056, s057). Bunlar "hata bulunmadı" sayıldı, yani yakalama oranı daha uzun sınırla artabilir.
+- Ortanca süre 31 sn; cevap süresini iki katından fazlasına çıkarır.
+
+**Karar:** Önceden yazılan kural (hatalıların en az yarısı, hatasızların en çok %10'u) sağlanmadı; adım cevap akışına bağlanmadı.
+Sınırlar: Yalnızca 12 hatalı cevap var. Puanlar tek kişi tarafından verildi ve onaylanmadı; puanlayanın gözden kaçırdığı desteksiz ekler "boşuna" sayılmış olabilir. Kontrol eden model, cevabı yazan modelle aynı.
+Tekrar: `python eval/verify_answers.py`

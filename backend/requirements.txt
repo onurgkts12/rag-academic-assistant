@@ -1,0 +1,12 @@
+# Yalnızca API'nin çalışması için gerekenler (Docker). Geliştirme ve veri toplama: ../requirements.txt
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+httpx
+numpy
+rank-bm25
+qdrant-client
+pymupdf
+sqlalchemy
+psycopg[binary]
