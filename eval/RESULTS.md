@@ -312,3 +312,21 @@ Sıcaklık 0 yerine 0,6 (top_p 0,95, top_k 20; `python eval/answers.py --seed 1`
 
 Bozulma oranı 72 doğru cevaba oranlanırsa yaklaşık 11 soru eder; düzelen 6'dan fazla. **Karar: sıcaklık 0 kaldı**, 106 soruluk ölçüm yapılmadı.
 Sınır: 20 soruluk örnek küçük. Bozulanlardan yalnızca s078'de ana cevap kendisiyle çelişiyor; s010 ve s023'te ana cevap doğru, yanına yanlış bilgi eklenmiş. Ayarın kesin olarak zararlı olduğu değil, yararının görülmediği söylenebilir.
+
+### Source verification: bütün geliştirme seti (30.12.2026, taslak)
+
+Kayıtlı 10 parçalı cevaplar `qwen3:8b` ile düşünme açıkken, atıf yaptıkları kaynaklara karşı kontrol edildi. "Belgelerde yok" diyen 15 cevap atlandı. Hangi cevabın yanlış bilgi içerdiği, daha önce ayar adı gizlenerek verilmiş puanlardan alındı (`rag_10_kor`).
+
+| 91 cevap | Sayı | İşaretlenen |
+|---|---|---|
+| Yanlış bilgi içeren | 12 | 7 (%58) |
+| Yanlış bilgi içermeyen | 79 | **27 (%34)** |
+
+- Kontrolün işaretlediği 34 cevabın 7'si gerçekten hatalı (%21). İşaretlenme oranları arasındaki fark kanıt sayılmaz (Fisher testi p = 0,12).
+- Önerilen silmeler uygulansaydı hatasız 27 cevaptan 29 cümle çıkacaktı. s020'de işaretlenen cümle final sınavı tarihini veriyordu.
+- 15 kontrol 2.048 token sınırında yarıda kaldı ve bulgu vermedi; 3'ü hatalı cevaptı (s031, s056, s057). Bunlar "hata bulunmadı" sayıldı, yani yakalama oranı daha uzun sınırla artabilir.
+- Ortanca süre 31 sn; cevap süresini iki katından fazlasına çıkarır.
+
+**Karar:** Önceden yazılan kural (hatalıların en az yarısı, hatasızların en çok %10'u) sağlanmadı; adım cevap akışına bağlanmadı.
+Sınırlar: Yalnızca 12 hatalı cevap var. Puanlar tek kişi tarafından verildi ve onaylanmadı; puanlayanın gözden kaçırdığı desteksiz ekler "boşuna" sayılmış olabilir. Kontrol eden model, cevabı yazan modelle aynı.
+Tekrar: `python eval/verify_answers.py`

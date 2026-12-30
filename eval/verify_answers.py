@@ -39,6 +39,7 @@ def main() -> int:
     load_dotenv(ROOT / ".env")
     parser = argparse.ArgumentParser()
     parser.add_argument("--summary", action="store_true")
+    parser.add_argument("--count", type=int, help="bu çalıştırmada en çok kaç cevap; Ollama'nın önbelleği büyüdükçe modeli boşaltmak için")
     args = parser.parse_args()
     todo = [r for r in read(ANSWERS) if r["kaynaklar"] and not r["bulunamadi"]]
     done = {r["id"] for r in read(OUT)}
@@ -50,7 +51,7 @@ def main() -> int:
         ends.append(result["bitis"])
         return result
     check.chat = recorded
-    for r in [] if args.summary else [r for r in todo if r["id"] not in done]:
+    for r in [] if args.summary else [r for r in todo if r["id"] not in done][:args.count]:
         chunks = search(r["soru"], 20)[:10]  # cevap üretilirken kullanılan aramanın aynısı
         cited = [(s["no"], chunks[s["no"] - 1]) for s in r["kaynaklar"]]
         if any((c["belge"], c["yer"]) != (s["belge"], s["yer"]) for s, (_, c) in zip(r["kaynaklar"], cited, strict=True)):

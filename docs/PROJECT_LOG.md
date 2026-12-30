@@ -249,3 +249,15 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 **Neden:** Ön deneme seçilmiş birkaç cevapla yapılmıştı; 3. araştırma sorusu için bütün set gerekiyor.
 **Ölçüm planı (sonuç görülmeden yazıldı):** 10 parçalı kayıtlı cevaplar `qwen3:8b` ile düşünme açıkken, yalnızca atıf yapılan kaynaklara karşı kontrol edilir. "Belgelerde yok" diyen cevaplar atlanır. Doğru yanıt olarak ayar adı gizlenerek verilmiş puanlar (`rag_10_kor`, `yanlis_bilgi`) alınır: kaç hatalı cevap yakalandı, kaç hatasız cevap boşuna işaretlendi?
 **Karar kuralı:** Hatalı cevapların en az yarısını yakalar ve hatasızların en çok %10'unu işaretlerse arayüzde uyarı olarak kullanılır. Yoksa akışa bağlanmaz.
+
+**Sonuç:** 12 hatalı cevabın 7'si yakalandı, 79 hatasız cevabın 27'si boşuna işaretlendi. Karar kuralı sağlanmadı, adım akışa bağlanmadı. Bu yöntemle 3. araştırma sorusunun cevabı: aynı 8B modelin kendi cevabını denetlemesi halüsinasyonu güvenilir biçimde azaltmıyor.
+**Ölçüm sırasında:** Ollama istek bağlamlarını bellekte biriktirdiği için bilgisayarın belleği doldu ve ölçüm bir kez durdu. `--count` seçeneği eklendi; model her 8 cevapta bir boşaltılarak kaldığı yerden tamamlandı.
+
+## 30.12.2026: Docker paketi
+
+**Yapılan:** API ve arayüz için Dockerfile yazıldı; `docker compose --profile app up -d --build` bütün sistemi başlatıyor. Qdrant 1.19.2 sürümüne sabitlendi. Portlar yalnızca bu bilgisayardan erişilebilir. Ollama, ekran kartı için kutunun dışında kalıyor.
+**Denemede çıkan sorunlar:**
+- API image'ında `pymupdf` eksikti; alıntının PDF sayfasını bulmak için gerekiyor.
+- API, Qdrant dizinleri yüklemeden başlayınca ilk soru 503 aldı. Healthcheck eklendi, API artık iki veritabanını da bekliyor.
+**Doğrulama:** Soru arayüzün adresinden soruldu, kaynaklı cevap 44 saniyede geldi. Kutular durdurulup yeniden açıldığında API hatasız başladı.
+**Açık konu:** Repoda örnek veri yok; projeyi klonlayan kişinin belgeleri kendisinin toplaması gerekiyor.
