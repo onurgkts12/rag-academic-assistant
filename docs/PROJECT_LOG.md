@@ -286,3 +286,14 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 - Yabancı uyruklu öğrenci kabul yönergesinin Türkçe dosyası siteden kalkmış (404). Dizinde hâlâ `guncel`; İngilizce sürüm yayında ve aynı kuralı içeriyor.
 - Lisansüstü ücret iade esaslarının 2021 sürümü, 2026 kararına dayanan yeni esaslarla çelişiyor ama `guncel` etiketli. s064'teki hatanın nedeni bu.
 **Açık konu:** Bu iki belgenin etiketi düzeltilmedi; dizin ve cevaplar değişeceği için ayrı bir iş olarak ele alınmalı.
+
+## 31.12.2026: İki belgenin güncellik etiketi
+
+**Sorun:** Lisansüstü ücret iade esaslarının (2021) başlığı yeni belgeninkinden farklı, yeni belgede de onay tarihi yok. Başlık ve tarih karşılaştıran kural bu yüzden eskisini `guncel` saydı. Kabul yönergesinin Türkçe dosyası ise siteden kalktı.
+**Karar:** `backend/ingest/versions.py` içine gerekçeli `MANUAL_LABELS` listesi eklendi. Belge kimliği içerikten üretildiği için dosya değişirse etiket kendiliğinden düşer.
+- Ücret esasları `eski`, ama aramadan tamamen çıkarılmadı: personel yakını oranı gibi bazı ayrıntılar başka belgede bulunamadı.
+- Kabul yönergesi `eski` değil `belirsiz`: aynı tarih ve sayılı kararın İngilizcesi hâlâ yayında.
+
+**Düzeltilen varsayım:** Mezun indirimlerinin yalnızca eski belgede olduğu sanılmıştı. Deneme sorularında aynı indirimlerin güncel Burs Yönergesi'nde de olduğu ve artık onun öne çıktığı görüldü.
+**Sonuç:** Eski kesinti oranları s064 cevabından kalktı, ama model yerine başka bir hata ekledi (`eval/RESULTS.md`). Etiket düzeltmesi yanlış kaynağı çözüyor, modelin kuralları karıştırmasını çözmüyor.
+**Açık konu:** Ücret iade sayfası 2021 tarihli lisansüstü ve 2019 tarihli hazırlık esaslarına hâlâ bağlantı veriyor. Hazırlık belgesinin yeni esaslarla değişip değişmediği belgelerden anlaşılmıyor; etiketi değiştirilmedi.

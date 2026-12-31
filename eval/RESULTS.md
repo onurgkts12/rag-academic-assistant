@@ -353,3 +353,21 @@ Yanlış bilgi eklenen cevaplar: s025, s050, s063, s064, s072. Hepsinde ana ceva
 - **Source verification yeni puanlarla:** 17 hatalı cevabın 10'u (%59) yakalandı, 74 hatasız cevabın 24'ü (%32) işaretlendi (Fisher testi p = 0,05). Karar kuralının %10 sınırı yine aşıldı, karar değişmedi.
 
 Sınırlar: Kontrol, ayar adı bilinerek yapıldı; bağımsız bir insan puanlayıcı yok. Test setinin 86 sorusunda `onay` alanı `false` kaldı, çünkü proje sahibi bunları tek tek onaylamadı.
+
+### İki belgenin güncellik etiketi düzeltildi (31.12.2026)
+
+2021 tarihli lisansüstü ücret iade esasları `guncel` → `eski`, siteden kalkan yabancı uyruklu öğrenci kabul yönergesi `guncel` → `belirsiz` oldu. Dizinde yalnızca bu iki belgenin 38 parçasının etiketi değişti.
+
+- **Arama:** 182 soruda eski ücret belgesi önce 5 soruda ilk 10 parçadaydı (s053, s060, s064, f027, g005), şimdi yalnızca s060'ta.
+- **Cevaplar:** Bu iki belgenin geçtiği 9 soru yeniden cevaplatıldı.
+
+| Soru | Değişiklik |
+|---|---|
+| s064 | Eski %40 ve %80 kesinti oranları kalktı; ama model bu kez hazırlık sınıfının %50 kuralını genel örnek gibi verdi. Yanlış bilgi sürüyor |
+| s060 | Ana cevap düzeldi (%10 → %50, Psikoloji hariç) |
+| f027 | Gerekçedeki yanlış tarih aralığı düzeldi |
+| g015 | Yanlış yıl şartı kalktı, açıklaması hâlâ bulanık |
+| s053, g002, g004, g005 | Ana cevap aynı ve doğru |
+| g023 | Doğru sonuca varıyor, ama sigorta açıklaması hâlâ karışık |
+
+**Bu tablo bir doğruluk ölçümü değildir:** Sorular seçilerek alındı, değerlendirme kör değil ve modele verilen bugünün tarihi de eski cevaplardan farklı. Değişimin hepsi etikete bağlanamaz. Yayımlanan doğruluk sayıları etiket düzeltmesinden önceki dizine aittir ve değiştirilmedi.

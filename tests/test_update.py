@@ -1,7 +1,7 @@
 """Güncelleme aracının kuralları (ağ gerekmez)."""
 from datetime import date
 
-from backend.ingest.versions import active_rows, apply_versions
+from backend.ingest.versions import MANUAL_LABELS, active_rows, apply_versions
 from update_site import MISSING_RUNS, course_changes, link_priority, note_missing, select, text_fingerprint
 
 
@@ -84,3 +84,13 @@ def test_previous_catalogue_is_archived_not_deleted(tmp_path):
     archive(raw, out)
     saved = next((tmp_path / "catalog" / "archive").iterdir())
     assert not raw.exists() and out.exists() and {f.name for f in saved.iterdir()} == {"ders.html", "program_4.json"}
+
+
+def test_manual_labels_do_not_hide_the_document_or_override_updates():
+    docs = [{"id": i, "guncellik": "guncel", "yeni_surum": None} for i in (*MANUAL_LABELS, "9" * 12)]
+    apply_versions(docs, {})
+    assert [d["guncellik"] for d in docs] == [*MANUAL_LABELS.values(), "guncel"]
+    assert all(d["yeni_surum"] is None for d in docs)
+    first = next(iter(MANUAL_LABELS))
+    apply_versions(docs, {first: "8" * 12})
+    assert docs[0]["yeni_surum"] == "8" * 12

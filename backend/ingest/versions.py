@@ -6,6 +6,15 @@ UPDATES = Path(__file__).resolve().parent.parent.parent / "data" / "updates"
 PENDING_PATH = UPDATES / "pending.json"        # yeni belge kimliği -> onay bekleyen kayıt
 SUPERSEDED_PATH = UPDATES / "superseded.json"  # eski belge kimliği -> yeni kimlik; kaldırıldıysa null
 
+# Kuralların göremediği, belge okunarak verilen etiketler. Kimlik içerikten üretilir: dosya değişirse etiket kendiliğinden düşer
+MANUAL_LABELS = {
+    # Lisansüstü ücret iadesi (2021): iade kurallarını b018c22ad0ff (2026) değiştirdi. Bazı ayrıntılar (personel
+    # yakını oranı gibi) yalnızca burada yazdığı için yeni_surum verilmez; verilseydi belge aramada hiç çıkmazdı
+    "51f9ce354f4e": "eski",
+    # Yabancı uyruklu öğrenci kabul yönergesi: Türkçe dosya siteden kalktı, aynı kararın İngilizcesi yayında
+    "ffe5a973bbdf": "belirsiz",
+}
+
 
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -28,3 +37,5 @@ def apply_versions(docs: list[dict], superseded: dict) -> None:
     for d in docs:
         if d["id"] in superseded:
             d["guncellik"], d["yeni_surum"] = "eski", superseded[d["id"]]
+        elif d["id"] in MANUAL_LABELS:
+            d["guncellik"] = MANUAL_LABELS[d["id"]]

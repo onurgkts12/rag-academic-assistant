@@ -55,6 +55,7 @@ Cevaplar tek tek okunarak puanlandı ve resmî kaynaklarla yeniden kontrol edild
 
 ## Sınırlılıklar
 
+- Sonuçlar, 31.12.2026'da iki belgenin güncellik etiketi düzeltilmeden önceki dizinle ölçüldü ([ayrıntı](eval/RESULTS.md)).
 - Final setleri küçük (30 ve 33 soru). İkincisinde %70'in %95 güven aralığı %53-83.
 - Bağımsız bir insan puanlayıcı yok. Aynı cevaplar ikinci kez puanlandığında 106 sorunun 7'sinde puan değişti; kaynak kontrolünde 5 cevapta daha gözden kaçmış yanlış bilgi bulundu.
 - Yaklaşık üç cevaptan birinde en az bir yanlış bilgi var; önemli işlemlerden önce ilgili birime danışılmalı.
