@@ -1,7 +1,7 @@
 """Source verification: cevabı cümlelere böler, her cümleyi atıf yapılan kaynaklarla karşılaştırır.
 
 Kaynağın desteklemediği ek cümleler çıkarılır. İlk cümle ana cevaptır, silinmez; desteklenmiyorsa yalnızca bildirilir.
-Ön denemede güvenilir çıkmadı, cevap akışına bağlı değil (docs/PROJECT_LOG.md).
+Ön denemede güvenilir çıkmadı, cevap akışına bağlı değil (eval/RESULTS.md).
 """
 import json
 import re

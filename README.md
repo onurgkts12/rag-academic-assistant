@@ -235,11 +235,9 @@ powershell -ExecutionPolicy Bypass -File scripts\schedule_update.ps1 disable wee
 - [x] Chunking ve embedding deneyleri ([sonuçlar](eval/RESULTS.md))
 - [x] API ve arayüz için Docker paketi
 - [x] Kaynak doğrulamanın halüsinasyona etkisinin ölçülmesi ([sonuçlar](eval/RESULTS.md))
-- [ ] Demo videosu ([senaryo](docs/DEMO.md))
+- [ ] Demo videosu
 
 ## Teknik kararlar
-
-Karşılaşılan sorunlar, çözümler ve denemeler: [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md)
 
 | Karar | Gerekçe |
 |---|---|
