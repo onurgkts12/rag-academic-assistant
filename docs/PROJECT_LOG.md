@@ -276,3 +276,13 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 **Koruma:** Dizin kurma aracı listede olmayan parçaları siler. Koleksiyonda başka belge varsa örnek yükleme bu yüzden hiçbir şey yazmadan durur.
 **Doğrulama:** `data/` olmayan temiz bir kopyada, ayrı bir Qdrant ile denendi: dizin 12 saniyede kuruldu, iki soru doğru kaynaklarla cevaplandı.
 **Denemede çıkan sorun:** Sürümü sabit olmayan `qdrant-client` yeni kurulumda 1.21 geliyordu ve sunucu 1.19 ile uyumsuzluk uyarısı veriyordu; sürüm aralığı sınırlandı.
+
+## 31.12.2026: Puanların resmî kaynaklarla kontrolü
+
+**Karar:** Proje sahibi son kontrolü elle yapmak yerine resmî kaynaklarla karşılaştırılarak yapılmasını istedi. Bağımsız bir insan puanlayıcı olmadığı belgelerde açıkça yazıyor.
+**Sonuç:** Tam doğru sayıları değişmedi (72/88, 18/30, 23/33). Geliştirme setinde 5 cevapta gözden kaçmış yanlış bilgi bulundu (11 → 16). Ortak nokta: ana cevap doğru, model sorulmayan bir ek bilgi eklerken hata yapıyor.
+**Düzeltilen ifade:** README ve demo senaryosu puanların "elle" verildiğini söylüyordu; bağımsız bir insan puanlayıcı olmadığı eklendi.
+**Bulunan veri sorunları:**
+- Yabancı uyruklu öğrenci kabul yönergesinin Türkçe dosyası siteden kalkmış (404). Dizinde hâlâ `guncel`; İngilizce sürüm yayında ve aynı kuralı içeriyor.
+- Lisansüstü ücret iade esaslarının 2021 sürümü, 2026 kararına dayanan yeni esaslarla çelişiyor ama `guncel` etiketli. s064'teki hatanın nedeni bu.
+**Açık konu:** Bu iki belgenin etiketi düzeltilmedi; dizin ve cevaplar değişeceği için ayrı bir iş olarak ele alınmalı.

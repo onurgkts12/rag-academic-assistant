@@ -330,3 +330,26 @@ Kayıtlı 10 parçalı cevaplar `qwen3:8b` ile düşünme açıkken, atıf yapt�
 **Karar:** Önceden yazılan kural (hatalıların en az yarısı, hatasızların en çok %10'u) sağlanmadı; adım cevap akışına bağlanmadı.
 Sınırlar: Yalnızca 12 hatalı cevap var. Puanlar tek kişi tarafından verildi ve onaylanmadı; puanlayanın gözden kaçırdığı desteksiz ekler "boşuna" sayılmış olabilir. Kontrol eden model, cevabı yazan modelle aynı.
 Tekrar: `python eval/verify_answers.py`
+
+### Puanların resmî kaynaklarla kontrolü (31.12.2026)
+
+Üç setteki RAG cevapları (106 + 36 + 40, kullanılan ayar) yeniden okundu; şüpheli iddialar belge metniyle karşılaştırıldı. Beklenen cevapların dayandığı kaynaklar üniversitenin sitesinden yeniden indirildi. Belgesiz modelin puanları da gözden geçirildi, değişiklik gerekmedi.
+
+| Kaynak | Sonuç |
+|---|---|
+| 39 belge ve sayfa | 38'i açıldı, dayanak alınan alıntılar yerinde (4 dosya kayıtlı kopyayla birebir aynı) |
+| Yabancı uyruklu öğrenci kabul yönergesi (g015) | Türkçe dosya artık 404 veriyor; aynı kural sitedeki İngilizce sürümde doğrulandı |
+| 16 ders | 15'inin ayrıntısı canlı katalogla aynı; COME 007'nin ayrıntı sayfası yok, canlı kontrol edilemedi |
+
+| Set (cevabı olan sorular) | Tam doğru | En az bir yanlış bilgi |
+|---|---|---|
+| Geliştirme (88) | 72 (değişmedi) | 11 → **16 (%18)** |
+| Final 1 (30) | 18 (değişmedi) | 11 (değişmedi) |
+| Final 2 (33) | 23 (değişmedi) | 10 (değişmedi) |
+
+Yanlış bilgi eklenen cevaplar: s025, s050, s063, s064, s072. Hepsinde ana cevap doğru, yanındaki ek açıklama yanlış. Yeni puanlar `rag_10_kontrol` adıyla eklendi; kör puanlar (`rag_10_kor`) değiştirilmedi.
+
+- **6 ve 10 parça karşılaştırması eski kör puanlarla geçerlidir.** 6 parçalı cevaplar yeniden kontrol edilmedi; 18 ile 16 karşılaştırılamaz.
+- **Source verification yeni puanlarla:** 17 hatalı cevabın 10'u (%59) yakalandı, 74 hatasız cevabın 24'ü (%32) işaretlendi (Fisher testi p = 0,05). Karar kuralının %10 sınırı yine aşıldı, karar değişmedi.
+
+Sınırlar: Kontrol, ayar adı bilinerek yapıldı; bağımsız bir insan puanlayıcı yok. Test setinin 86 sorusunda `onay` alanı `false` kaldı, çünkü proje sahibi bunları tek tek onaylamadı.

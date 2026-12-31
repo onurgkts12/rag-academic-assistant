@@ -29,4 +29,4 @@ Karşılaştırma mobil genişlikte alt alta görünür; anlatımdaki "solda, sa
 - **Neden daha büyük bir model değil?** Hedef, 8 GB ekran kartında ücretsiz ve yerel çalışmasıydı.
 - **%70 yeterli mi?** Tek başına değil. Bu yüzden her cevap kaynağını gösterir ve gerektiğinde uyarı verir.
 - **Sonuç ne kadar kesin?** 33 soruda %70'in %95 güven aralığı %53-83. RAG ile belgesiz model arasındaki fark ise açık.
-- **Puanları kim verdi?** Puanlar elle verildi ve henüz taslak; videoyu çekmeden önce son kontrol tamamlanmalı, sayı değişirse anlatım güncellenmeli.
+- **Puanları kim verdi?** Cevaplar tek tek okunarak puanlandı ve resmî kaynaklarla kontrol edildi. Bağımsız bir insan puanlayıcı yok; bu bir sınırlılık.

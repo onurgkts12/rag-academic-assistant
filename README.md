@@ -2,7 +2,7 @@
 
 Üniversite yönetmelikleri, akademik takvimler ve diğer resmî belgeler üzerinden öğrenci sorularını **kaynak göstererek** cevaplamayı hedefleyen bir RAG (Retrieval-Augmented Generation) sistemi. Proje, farklı chunking, retrieval, reranking ve halüsinasyon azaltma yöntemlerini deneysel olarak karşılaştırır.
 
-> **Durum:** Sistem uçtan uca çalışıyor, planlanan deneyler tamamlandı. Son ölçümde, ayarda kullanılmamış 33 soruda RAG 23 (%70), aynı modelin belgesiz hali 0 tam doğru cevap verdi (taslak puanlama, [ayrıntı](eval/RESULTS.md)).
+> **Durum:** Sistem uçtan uca çalışıyor, planlanan deneyler tamamlandı. Son ölçümde, ayarda kullanılmamış 33 soruda RAG 23 (%70), aynı modelin belgesiz hali 0 tam doğru cevap verdi ([ayrıntı](eval/RESULTS.md)).
 >
 > Bağımsız bir öğrenci projesidir, Doğuş Üniversitesinin resmî hizmeti değildir.
 
@@ -33,7 +33,7 @@ Aynı modelin belgelerle ve belgeler olmadan verdiği cevap. Doğrusu, yönetmel
 
 ## Sonuçlar
 
-Puanlar elle verildi ve taslaktır; proje sahibinin son kontrolü sürüyor. Bütün ölçümler: [eval/RESULTS.md](eval/RESULTS.md)
+Cevaplar tek tek okunarak puanlandı ve resmî kaynaklarla yeniden kontrol edildi; bağımsız bir insan puanlayıcı yok. Bütün ölçümler: [eval/RESULTS.md](eval/RESULTS.md)
 
 **RAG ile aynı modelin belgesiz hali** (ayarda kullanılmamış iki soru seti, cevabı belgelerde olan sorular)
 
@@ -50,13 +50,13 @@ Puanlar elle verildi ve taslaktır; proje sahibinin son kontrolü sürüyor. Bü
 |---|---|
 | 1. Chunking | Aramayı belirgin etkiliyor: eşit metinde maddeye göre bölme 77, sabit 256, 512 ve 1024 token'lık parçalar 74, 64 ve 58 soruda bütün alıntıları buldu. Küçük parçalı ve mevcut dizin, benzer metin uzunluğunda cevap doğruluğunda eşit çıktı (68 ve 69) |
 | 2. Reranking | Anlamlı kazanç görülmedi: 1 soru fazla, soru başına yaklaşık 16 saniye ek süre |
-| 3. Kaynak doğrulama | Güvenilir değil: aynı model 12 hatalı cevabın 7'sini yakaladı, 79 hatasız cevabın 27'sini de işaretledi |
+| 3. Kaynak doğrulama | Güvenilir değil: aynı model 17 hatalı cevabın 10'unu yakaladı, 74 hatasız cevabın 24'ünü de işaretledi |
 | 4. Arama ve cevap | Gereken alıntıların hepsi bulunduğunda 77 sorunun 67'si (%87), bir kısmı eksik kaldığında 11 sorunun 5'i (%45) tam doğru |
 
 ## Sınırlılıklar
 
 - Final setleri küçük (30 ve 33 soru). İkincisinde %70'in %95 güven aralığı %53-83.
-- Cevapları tek kişi puanladı. Aynı cevaplar ikinci kez puanlandığında 106 sorunun 7'sinde puan değişti.
+- Bağımsız bir insan puanlayıcı yok. Aynı cevaplar ikinci kez puanlandığında 106 sorunun 7'sinde puan değişti; kaynak kontrolünde 5 cevapta daha gözden kaçmış yanlış bilgi bulundu.
 - Yaklaşık üç cevaptan birinde en az bir yanlış bilgi var; önemli işlemlerden önce ilgili birime danışılmalı.
 - Hatalı cevapların çoğunda gereken metin modele ulaşıyor. Kalan sorun büyük ölçüde 8B modelin metni yorumlamasında.
 - Sonuçlar tek üniversitenin belgelerine ve tek dil modeline dayanıyor.
@@ -230,7 +230,7 @@ powershell -ExecutionPolicy Bypass -File scripts\schedule_update.ps1 disable wee
 - [x] API ve web arayüzü
 - [x] RAG ve RAG'siz cevap doğruluğu ([sonuçlar](#sonuçlar))
 - [x] Denemek için örnek veri ([sample_data](sample_data/README.md))
-- [ ] Cevap puanlarının ve test setinin elle son kontrolü
+- [x] Cevap puanlarının resmî kaynaklarla kontrolü ([sonuçlar](eval/RESULTS.md))
 - [x] Chunking ve embedding deneyleri ([sonuçlar](eval/RESULTS.md))
 - [x] API ve arayüz için Docker paketi
 - [x] Kaynak doğrulamanın halüsinasyona etkisinin ölçülmesi ([sonuçlar](eval/RESULTS.md))

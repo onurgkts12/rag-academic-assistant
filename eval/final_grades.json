@@ -1,5 +1,5 @@
 {
- "durum": "Taslak: puanlar cevaplar okunarak verildi, proje sahibi henüz onaylamadı",
+ "durum": "Taslak: cevaplar okunarak puanlandı, 31.12.2026'da resmî kaynaklarla yeniden kontrol edildi; bağımsız bir insan puanlayıcı yok",
  "cevap_tarihi": "2026-12-29",
  "model": "qwen3:8b",
  "puanlar": {
