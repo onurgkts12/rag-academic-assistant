@@ -261,3 +261,9 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 - API, Qdrant dizinleri yüklemeden başlayınca ilk soru 503 aldı. Healthcheck eklendi, API artık iki veritabanını da bekliyor.
 **Doğrulama:** Soru arayüzün adresinden soruldu, kaynaklı cevap 44 saniyede geldi. Kutular durdurulup yeniden açıldığında API hatasız başladı.
 **Açık konu:** Repoda örnek veri yok; projeyi klonlayan kişinin belgeleri kendisinin toplaması gerekiyor.
+
+## 31.12.2026: Sonuç özeti ve demo senaryosu
+
+**Yapılan:** README'ye araştırma sorularının cevapları ve sınırlılıklar eklendi. Demo için 6 cevap Docker'daki sistemde denendi, senaryo `docs/DEMO.md` dosyasına yazıldı.
+**Kontrol edilen cevap:** "Peki doktorada?" sorusuna sistem savunma süresinin belgelerde olmadığını söyledi. Lisansüstü belgelerinde arandı; süre yalnızca yüksek lisans için (45-90 dakika) yazıyor, cevap doğru.
+**Hesap:** Kör puanlanan 10 parçalı cevaplarda gereken alıntıların hepsi bulunduğunda 77 sorunun 67'si, eksik kaldığında 11 sorunun 5'i tam doğru.
