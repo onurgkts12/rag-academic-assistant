@@ -6,7 +6,7 @@ python-dotenv
 httpx
 numpy
 rank-bm25
-qdrant-client
+qdrant-client>=1.19,<1.21  # docker-compose.yml içindeki Qdrant 1.19 ile uyumlu
 pymupdf
 sqlalchemy
 psycopg[binary]

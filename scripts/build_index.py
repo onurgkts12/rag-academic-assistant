@@ -2,6 +2,7 @@
 
     python scripts/build_index.py            # koleksiyon yoksa kurar, eksik parçaları ekler
     python scripts/build_index.py --dry-run  # yalnızca parça sayısını gösterir
+    python scripts/build_index.py --sample   # repodaki 10 örnek belgeyi yükler (sample_data/)
     python scripts/build_index.py --clauses  # küçük parçalı deney koleksiyonu; ana koleksiyona dokunmaz
     python scripts/build_index.py --fixed 2140 --overlap 270  # yapıya bakmayan sabit boyutlu deney koleksiyonu
 """
@@ -20,13 +21,19 @@ from backend.ollama import embed  # noqa: E402
 from backend.retrieval.vector import CLAUSE_COLLECTION, COLLECTION, EMBEDDINGS, client  # noqa: E402
 
 BATCH = 64
+PROCESSED = ROOT / "data" / "processed"
+SAMPLE = ROOT / "sample_data"
 
 
-def load_chunks(clauses: bool = False, fixed: int | None = None, overlap: int = 0) -> list[dict]:
-    processed = ROOT / "data" / "processed"
+def load_chunks(clauses: bool = False, fixed: int | None = None, overlap: int = 0, processed: Path = PROCESSED) -> list[dict]:
     docs = (json.loads(p.read_text(encoding="utf-8")) for p in sorted((processed / "documents").glob("*.json")))
     chunks = [c for d in docs if is_searchable(d) for c in (chunk_fixed(d, fixed, overlap) if fixed else chunk_document(d, clauses))]
     return chunks + chunk_courses(*(json.loads(p.read_text(encoding="utf-8")) for p in (processed / "courses").glob("program_*.json")))
+
+
+def is_full_index(stored: dict[str, dict], chunks: list[dict]) -> bool:
+    """Koleksiyonda örnek belgelerden başkası varsa örnek yükleme onları silerdi."""
+    return bool({p.get("belge_id") for p in stored.values()} - {c["belge_id"] for c in chunks})
 
 
 def known_vectors(db, collection: str) -> dict[str, list[float]]:
@@ -46,10 +53,11 @@ def main() -> int:
     ap.add_argument("--fixed", type=int, help="sabit parça uzunluğu (karakter)")
     ap.add_argument("--overlap", type=int, default=0)
     ap.add_argument("--embedding", choices=EMBEDDINGS, default="bge-m3")
+    ap.add_argument("--sample", action="store_true", help="yalnızca sample_data/ belgelerini yükle")
     args = ap.parse_args()
     collection = f"bge-m3_fixed-{args.fixed}-{args.overlap}" if args.fixed else CLAUSE_COLLECTION if args.clauses else COLLECTION
     collection = f"{args.embedding}_{collection.split('_', 1)[1]}"
-    chunks = load_chunks(args.clauses, args.fixed, args.overlap)
+    chunks = load_chunks(args.clauses, args.fixed, args.overlap, SAMPLE if args.sample else PROCESSED)
     print(f"{len(chunks)} parça, {dict(Counter(c['guncellik'] for c in chunks))}")
     if args.dry_run:
         return 0
@@ -64,6 +72,9 @@ def main() -> int:
         stored.update({str(p.id): p.payload for p in points})
         if offset is None:
             break
+    if args.sample and is_full_index(stored, chunks):
+        print(f"{collection} başka belgeler de içeriyor; örnek veri yüklenmedi, hiçbir şey silinmedi.")
+        return 1
     todo = sorted((c for c in chunks if stored.get(c["id"], {}).get("arama_metni") != c["arama_metni"]), key=lambda c: len(c["arama_metni"]))
     if collection != COLLECTION and args.embedding == "bge-m3" and todo and db.collection_exists(COLLECTION):
         known = known_vectors(db, COLLECTION)

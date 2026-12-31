@@ -267,3 +267,12 @@ Denenen dört ayarın hiçbirinde düzelmeyen sorular: s024, s026, s031, s057, s
 **Yapılan:** README'ye araştırma sorularının cevapları ve sınırlılıklar eklendi. Demo için 6 cevap Docker'daki sistemde denendi, senaryo `docs/DEMO.md` dosyasına yazıldı.
 **Kontrol edilen cevap:** "Peki doktorada?" sorusuna sistem savunma süresinin belgelerde olmadığını söyledi. Lisansüstü belgelerinde arandı; süre yalnızca yüksek lisans için (45-90 dakika) yazıyor, cevap doğru.
 **Hesap:** Kör puanlanan 10 parçalı cevaplarda gereken alıntıların hepsi bulunduğunda 77 sorunun 67'si, eksik kaldığında 11 sorunun 5'i tam doğru.
+
+## 31.12.2026: Örnek veri
+
+**Neden:** Repo klonlandığında belge ve dizin olmadığı için sistem denenemiyordu.
+**Yapılan:** Herkese açık 9 yönetmelik, yönerge ve esas ile 2026-2027 lisans takvimi, metne çevrilmiş hâliyle `sample_data/` klasörüne eklendi (341 parça). `python scripts/build_index.py --sample` bunları yükler.
+**Kişisel bilgi taraması:** Kimlik veya öğrenci numarası ve kişi listesi bulunmadı; tek e-posta kurumsal. Test her çalıştığında yeniden kontrol eder.
+**Koruma:** Dizin kurma aracı listede olmayan parçaları siler. Koleksiyonda başka belge varsa örnek yükleme bu yüzden hiçbir şey yazmadan durur.
+**Doğrulama:** `data/` olmayan temiz bir kopyada, ayrı bir Qdrant ile denendi: dizin 12 saniyede kuruldu, iki soru doğru kaynaklarla cevaplandı.
+**Denemede çıkan sorun:** Sürümü sabit olmayan `qdrant-client` yeni kurulumda 1.21 geliyordu ve sunucu 1.19 ile uyumsuzluk uyarısı veriyordu; sürüm aralığı sınırlandı.

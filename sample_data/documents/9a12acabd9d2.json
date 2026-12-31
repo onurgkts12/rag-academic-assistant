@@ -1,0 +1,390 @@
+{
+ "id": "9a12acabd9d2",
+ "baslik": "DOĞUŞ ÜNİVERSİTESİ YAZ ÖĞRETİMİ YÖNETMELİĞİ",
+ "baglanti_metni": "Doğuş Üniversitesi Yaz Öğretimi Yönetmeliği",
+ "url": "https://www.dogus.edu.tr/docs/default-source/douyonetmelikler/yaz-ogretimi-yonetmeligi.pdf",
+ "kategori": "yonetmelik_yonerge",
+ "tur": "pdf",
+ "dil": "tr",
+ "gecerlilik_donemi": null,
+ "belge_tarihi": "2022-08-22",
+ "tarih_kaynagi": "metin",
+ "indirme_tarihi": "2026-10-17T00:54:59+03:00",
+ "karakter": 8547,
+ "durum": "tamam",
+ "bolumler": [
+  {
+   "tip": "metin",
+   "madde": null,
+   "bolum": null,
+   "baslik": null,
+   "sayfalar": [
+    1,
+    1
+   ],
+   "metin": "DOĞUŞ ÜNİVERSİTESİ YAZ ÖĞRETİMİ YÖNETMELİĞİ",
+   "fikralar": []
+  },
+  {
+   "tip": "madde",
+   "madde": "1",
+   "bolum": "BİRİNCİ BÖLÜM - Amaç, Kapsam, Dayanak ve Tanımlar",
+   "baslik": "Amaç",
+   "sayfalar": [
+    1,
+    1
+   ],
+   "metin": "(1) Bu Yönetmeliğin amacı; Doğuş Üniversitesinin imkanlarını yaz aylarında kullanarak eğitim-öğretim verimliliğini artırmak için önlisans/lisans programlarında yer alan derslerin bir kısmının yaz aylarında açılabilmesi ve öğrencilerin bu derslere kayıt olmalarıyla ilgili yaz öğretimine ilişkin esas ve usulleri düzenlemektir.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "Bu Yönetmeliğin amacı; Doğuş Üniversitesinin imkanlarını yaz aylarında kullanarak eğitim-öğretim verimliliğini artırmak için önlisans/lisans programlarında yer alan derslerin bir kısmının yaz aylarında açılabilmesi ve öğrencilerin bu derslere kayıt olmalarıyla ilgili yaz öğretimine ilişkin esas ve usulleri düzenlemektir."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "2",
+   "bolum": "BİRİNCİ BÖLÜM - Amaç, Kapsam, Dayanak ve Tanımlar",
+   "baslik": "Kapsam",
+   "sayfalar": [
+    1,
+    1
+   ],
+   "metin": "(1) Bu Yönetmelik; Doğuş Üniversitesinin önlisans ve lisans programlarında yürütülen yaz öğretimine ilişkin hükümleri kapsar.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "Bu Yönetmelik; Doğuş Üniversitesinin önlisans ve lisans programlarında yürütülen yaz öğretimine ilişkin hükümleri kapsar."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "3",
+   "bolum": "BİRİNCİ BÖLÜM - Amaç, Kapsam, Dayanak ve Tanımlar",
+   "baslik": "Dayanak",
+   "sayfalar": [
+    1,
+    1
+   ],
+   "metin": "(1) Bu Yönetmelik; 4/11/1981 tarihli ve 2547 sayılı Yükseköğretim Kanununun 7 nci maddesinin birinci fıkrasının (c) bendine dayanılarak hazırlanmıştır.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "Bu Yönetmelik; 4/11/1981 tarihli ve 2547 sayılı Yükseköğretim Kanununun 7 nci maddesinin birinci fıkrasının (c) bendine dayanılarak hazırlanmıştır."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "4",
+   "bolum": "BİRİNCİ BÖLÜM - Amaç, Kapsam, Dayanak ve Tanımlar",
+   "baslik": "Tanımlar",
+   "sayfalar": [
+    1,
+    1
+   ],
+   "metin": "(1) Bu Yönetmelikte geçen;\na) Fakülte/Yüksekokul: Doğuş Üniversitesindeki ilgili fakülte veya yüksekokulları,\nb) Mütevelli Heyet: Doğuş Üniversitesi Mütevelli Heyetini,\nc) Rektörlük: Doğuş Üniversitesi Rektörlüğünü,\nç) Senato: Doğuş Üniversitesi Senatosunu,\nd) Üniversite: Doğuş Üniversitesini, ifade eder.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "Bu Yönetmelikte geçen;\na) Fakülte/Yüksekokul: Doğuş Üniversitesindeki ilgili fakülte veya yüksekokulları,\nb) Mütevelli Heyet: Doğuş Üniversitesi Mütevelli Heyetini,\nc) Rektörlük: Doğuş Üniversitesi Rektörlüğünü,\nç) Senato: Doğuş Üniversitesi Senatosunu,\nd) Üniversite: Doğuş Üniversitesini, ifade eder."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "5",
+   "bolum": "İKİNCİ BÖLÜM - Yaz Öğretimi ile İlgili Genel Esaslar",
+   "baslik": "Yaz öğretiminin açılması ve yönetim",
+   "sayfalar": [
+    1,
+    1
+   ],
+   "metin": "(1) Yaz öğretimi Yükseköğretim Kurulunun onayı ile açılır. İngilizce hazırlık sınıfında yaz öğretiminin şekli ve yürütülmesi ise, Senato tarafından belirlenen esaslara göre yapılır. (2) Yaz öğretimi; Rektör tarafından iki yıl için görevlendirilen yaz öğretimi koordinatörü ile her fakülte ve yüksekokul yönetim kurulu tarafından seçilen birer temsilci öğretim elemanından oluşan yaz öğretimi koordinasyon kurulu tarafından planlanır. (3) Yaz öğretimi koordinasyon kurulu, yaz öğretiminin amacına uygun ve sorunsuz şekilde planlanmasından ve yürütülmesinden Rektörlüğe karşı sorumludur. Yaz öğretimi koordinatörü bu kurulun başkanıdır.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "Yaz öğretimi Yükseköğretim Kurulunun onayı ile açılır. İngilizce hazırlık sınıfında yaz öğretiminin şekli ve yürütülmesi ise, Senato tarafından belirlenen esaslara göre yapılır."
+    },
+    {
+     "no": 2,
+     "metin": "Yaz öğretimi; Rektör tarafından iki yıl için görevlendirilen yaz öğretimi koordinatörü ile her fakülte ve yüksekokul yönetim kurulu tarafından seçilen birer temsilci öğretim elemanından oluşan yaz öğretimi koordinasyon kurulu tarafından planlanır."
+    },
+    {
+     "no": 3,
+     "metin": "Yaz öğretimi koordinasyon kurulu, yaz öğretiminin amacına uygun ve sorunsuz şekilde planlanmasından ve yürütülmesinden Rektörlüğe karşı sorumludur. Yaz öğretimi koordinatörü bu kurulun başkanıdır."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "6",
+   "bolum": "İKİNCİ BÖLÜM - Yaz Öğretimi ile İlgili Genel Esaslar",
+   "baslik": "Öğretim esasları",
+   "sayfalar": [
+    1,
+    1
+   ],
+   "metin": "(1) Üniversitenin eğitim programlarında yer alan zorunlu dersler, verilmeleri gereken yarıyıllarda açılır ve yaz öğretimine ertelenmez.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "Üniversitenin eğitim programlarında yer alan zorunlu dersler, verilmeleri gereken yarıyıllarda açılır ve yaz öğretimine ertelenmez."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "7",
+   "bolum": "İKİNCİ BÖLÜM - Yaz Öğretimi ile İlgili Genel Esaslar",
+   "baslik": "Yaz öğretimi süresi",
+   "sayfalar": [
+    1,
+    1
+   ],
+   "metin": "(1) (Değişik:RG-22/8/2022-31931)(2) Yaz öğretimi akademik takvimi Senato tarafından belirlenir ve ilan edilir. (2) Yaz öğretiminin süresi yedi haftadan az, sekiz haftadan fazla olamaz. Yaz öğretiminde derslerin (Değişik ibare:RG-22/8/2022-31931)(2) AKTS değerleri ders programlarında belirtildiği gibi, haftalık ders saati sayısı ise normal öğrenimdeki haftalık ders saati sayısının iki katıdır.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "(Değişik:RG-22/8/2022-31931)(2) Yaz öğretimi akademik takvimi Senato tarafından belirlenir ve ilan edilir."
+    },
+    {
+     "no": 2,
+     "metin": "Yaz öğretiminin süresi yedi haftadan az, sekiz haftadan fazla olamaz. Yaz öğretiminde derslerin (Değişik ibare:RG-22/8/2022-31931)(2) AKTS değerleri ders programlarında belirtildiği gibi, haftalık ders saati sayısı ise normal öğrenimdeki haftalık ders saati sayısının iki katıdır."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "8",
+   "bolum": "İKİNCİ BÖLÜM - Yaz Öğretimi ile İlgili Genel Esaslar",
+   "baslik": "Açılacak derslerin tespiti",
+   "sayfalar": [
+    1,
+    1
+   ],
+   "metin": "(1) (Değişik:RG-22/8/2022-31931)(2) Bir eğitim-öğretim biriminin programında yer alan derslerden hangilerinin yaz öğretiminde açılabileceğinin tespitinde; öğrencilerin ihtiyaç ve talepleri ile ilgili bölüm/program başkanlığının önerileri göz önünde bulundurulur. (2) Öğrenciler yaz öğretiminde açılmasını talep ettikleri dersler için ilan edilen tarihlerde, bu Yönetmeliğin 9 uncu maddesinde belirtilen esaslar çerçevesinde başvuruda bulunurlar. Bu başvurular dikkate alınarak açılacak derslerle ilgili karar, yaz öğretimi koordinasyon kurulunun görüşü alınarak Rektörlükçe verilir. Açılmayan derslere kayıt olan öğrencilerin ödedikleri ücretler iade edilir.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "(Değişik:RG-22/8/2022-31931)(2) Bir eğitim-öğretim biriminin programında yer alan derslerden hangilerinin yaz öğretiminde açılabileceğinin tespitinde; öğrencilerin ihtiyaç ve talepleri ile ilgili bölüm/program başkanlığının önerileri göz önünde bulundurulur."
+    },
+    {
+     "no": 2,
+     "metin": "Öğrenciler yaz öğretiminde açılmasını talep ettikleri dersler için ilan edilen tarihlerde, bu Yönetmeliğin 9 uncu maddesinde belirtilen esaslar çerçevesinde başvuruda bulunurlar. Bu başvurular dikkate alınarak açılacak derslerle ilgili karar, yaz öğretimi koordinasyon kurulunun görüşü alınarak Rektörlükçe verilir. Açılmayan derslere kayıt olan öğrencilerin ödedikleri ücretler iade edilir."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "9",
+   "bolum": "ÜÇÜNCÜ BÖLÜM - Yaz Öğretiminde Derse Yazılma, Ücret, Başarı ve Değerlendirme",
+   "baslik": "Derse yazılma",
+   "sayfalar": [
+    2,
+    2
+   ],
+   "metin": "(Değişik:RG-22/8/2022-31931)(2) (1) Yaz öğretiminde derslere kayıt isteğe bağlıdır. Öğrenciler akademik takvimde ilan edilen tarihlerde 13/9/2020 tarihli ve 31243 sayılı Resmî Gazete’de yayımlanan Doğuş Üniversitesi Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği hükümleri ve aşağıda belirtilen esaslar çerçevesinde yaz öğretiminde alacakları derslere yazılarak başvuru işlemlerini gerçekleştirirler. Derse yazılma işlemi; öğrencinin çevrimiçi olarak derse yazılması, ders kaydının danışman tarafından onaylanması ve öğrencinin öğrenim ücretini ödemesi ile tamamlanır. Derse yazılmaya ilişkin esaslar şunlardır:\na) Yaz öğretiminde öğrenci en çok 3 ders alabilir.\nb) Öğrenciler, yaz öğretimine kayıt olurken kendi dönemlerine kadar F, IA-DZ veya daha önce alıp başardıkları halde başarı notunu yükseltmek istedikleri derslere kayıtlanabilirler (A+ hariç).\nc) Öğrenciler kendi yarıyılına kadar hiç almadıkları ve üst yarıyıllara ait derslere kayıtlanamaz.\nç) Yaz öğretimi sonunda mezun olabilecek durumda olan öğrenciler yaz öğretiminde daha önce hiç almadıkları dersleri alabilirler.\nd) Dersler, önkoşul şartının sağlanması kaydıyla alınabilir.\ne) Öğrenciler kayıtlı oldukları ders, uygulama, laboratuvar, proje ve bunların gerektirdiği sınav ve diğer akademik çalışmalara katılmakla yükümlüdür. Öğrencilerin devam durumlarının ders başarı durumuna etkisi, ilgili dersin öğretim elemanı tarafından dönem başında açıklanır ve öğrencilerin devam durumları, ilgili dersin öğretim elemanları tarafından izlenir. Daha önce alınmış ve devamsızlık (IA-DZ) nedeniyle başarısız olunan dersler hariç, tekrar edilen derslerde devam zorunluluğu aranmaz.\nf) Öğrenciler, yaz öğretimine başvurdukları halde açılmayan dersleri; eşdeğerliği ve AKTS kredi ve içerik uygunluğu göz önünde bulundurularak, ilgili fakülte/yüksekokul yönetim kurulu kararı ile diğer üniversitelerden alabilirler.\ng) Derse yazılarak başvuru işlemini gerçekleştirmeyen ve ilgili fakülte/yüksekokul yönetim kurulu kararı olmadan başka bir yükseköğretim kurumundan ders alan öğrencilerin dersleri ve notları kabul edilmez.\nğ) Yaz öğretiminde geç kayıt ve ders ekleme akademik takvimde belirtilen tarihlerde yapılır. Bu süre içinde öğrenciler ders ekleme yapabilir, ancak ders bırakma yapamaz.\nh) Yaz öğretiminde, başka bir yükseköğretim kurumuna kayıtlı öğrenciler, özel öğrenci statüsünde açılan derslere kayıt olabilirler. Bu öğrencilere, yaz öğretimi sonunda aldıkları derslerdeki başarı durumlarını gösteren bir belge verilir. Bu öğrenciler, Üniversite öğrencilerine tanınan öğrencilik haklarından yararlanamaz. Özel öğrenciler, bu statüde ders aldıktan sonra, Üniversiteye kayıt olmaları halinde; Üniversitede alıp da başarılı oldukları derslerden sadece kayıt olmadan önce, daha önce kayıtlı bulundukları yükseköğretim kurumunca kabul edilen ve not belgelerinde yer alan derslerin AKTS kredisinden yararlanabilirler.\nı) 2547 sayılı Kanundaki azami öğretim süresini bahar yarıyılı sonunda doldurmuş ve ilişik kesme durumuna gelmiş öğrenciler de yaz öğretiminden ders alabilirler. İlişik kesme işlemi bir sonraki akademik yılın güz yarıyılı başında yapılır.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "Yaz öğretiminde derslere kayıt isteğe bağlıdır. Öğrenciler akademik takvimde ilan edilen tarihlerde 13/9/2020 tarihli ve 31243 sayılı Resmî Gazete’de yayımlanan Doğuş Üniversitesi Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği hükümleri ve aşağıda belirtilen esaslar çerçevesinde yaz öğretiminde alacakları derslere yazılarak başvuru işlemlerini gerçekleştirirler. Derse yazılma işlemi; öğrencinin çevrimiçi olarak derse yazılması, ders kaydının danışman tarafından onaylanması ve öğrencinin öğrenim ücretini ödemesi ile tamamlanır. Derse yazılmaya ilişkin esaslar şunlardır:\na) Yaz öğretiminde öğrenci en çok 3 ders alabilir.\nb) Öğrenciler, yaz öğretimine kayıt olurken kendi dönemlerine kadar F, IA-DZ veya daha önce alıp başardıkları halde başarı notunu yükseltmek istedikleri derslere kayıtlanabilirler (A+ hariç).\nc) Öğrenciler kendi yarıyılına kadar hiç almadıkları ve üst yarıyıllara ait derslere kayıtlanamaz.\nç) Yaz öğretimi sonunda mezun olabilecek durumda olan öğrenciler yaz öğretiminde daha önce hiç almadıkları dersleri alabilirler.\nd) Dersler, önkoşul şartının sağlanması kaydıyla alınabilir.\ne) Öğrenciler kayıtlı oldukları ders, uygulama, laboratuvar, proje ve bunların gerektirdiği sınav ve diğer akademik çalışmalara katılmakla yükümlüdür. Öğrencilerin devam durumlarının ders başarı durumuna etkisi, ilgili dersin öğretim elemanı tarafından dönem başında açıklanır ve öğrencilerin devam durumları, ilgili dersin öğretim elemanları tarafından izlenir. Daha önce alınmış ve devamsızlık (IA-DZ) nedeniyle başarısız olunan dersler hariç, tekrar edilen derslerde devam zorunluluğu aranmaz.\nf) Öğrenciler, yaz öğretimine başvurdukları halde açılmayan dersleri; eşdeğerliği ve AKTS kredi ve içerik uygunluğu göz önünde bulundurularak, ilgili fakülte/yüksekokul yönetim kurulu kararı ile diğer üniversitelerden alabilirler.\ng) Derse yazılarak başvuru işlemini gerçekleştirmeyen ve ilgili fakülte/yüksekokul yönetim kurulu kararı olmadan başka bir yükseköğretim kurumundan ders alan öğrencilerin dersleri ve notları kabul edilmez.\nğ) Yaz öğretiminde geç kayıt ve ders ekleme akademik takvimde belirtilen tarihlerde yapılır. Bu süre içinde öğrenciler ders ekleme yapabilir, ancak ders bırakma yapamaz.\nh) Yaz öğretiminde, başka bir yükseköğretim kurumuna kayıtlı öğrenciler, özel öğrenci statüsünde açılan derslere kayıt olabilirler. Bu öğrencilere, yaz öğretimi sonunda aldıkları derslerdeki başarı durumlarını gösteren bir belge verilir. Bu öğrenciler, Üniversite öğrencilerine tanınan öğrencilik haklarından yararlanamaz. Özel öğrenciler, bu statüde ders aldıktan sonra, Üniversiteye kayıt olmaları halinde; Üniversitede alıp da başarılı oldukları derslerden sadece kayıt olmadan önce, daha önce kayıtlı bulundukları yükseköğretim kurumunca kabul edilen ve not belgelerinde yer alan derslerin AKTS kredisinden yararlanabilirler.\nı) 2547 sayılı Kanundaki azami öğretim süresini bahar yarıyılı sonunda doldurmuş ve ilişik kesme durumuna gelmiş öğrenciler de yaz öğretiminden ders alabilirler. İlişik kesme işlemi bir sonraki akademik yılın güz yarıyılı başında yapılır."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "10",
+   "bolum": "ÜÇÜNCÜ BÖLÜM - Yaz Öğretiminde Derse Yazılma, Ücret, Başarı ve Değerlendirme",
+   "baslik": "Başarı ve değerlendirme",
+   "sayfalar": [
+    2,
+    2
+   ],
+   "metin": "(1) Yaz öğretiminde alınan derslerdeki başarı durumu, Doğuş Üniversitesi Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği hükümlerine göre değerlendirilir. (2) Yaz öğretiminde alınan notlar, ilgili öğrencinin en son kayıtlı olduğu yarıyıl bilgileri esas alınarak not belgelerine ayrı bir dönem olarak işlenir ve genel not ortalamasına dahil edilir. (3) Yaz öğretiminde diğer üniversitelerden ders alan öğrencilerin başarı notları, ilgili fakülte/yüksekokul yönetim kurulu tarafından Doğuş Üniversitesi Muafiyet ve İntibak İşlemleri Yönergesine göre değerlendirilir.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "Yaz öğretiminde alınan derslerdeki başarı durumu, Doğuş Üniversitesi Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği hükümlerine göre değerlendirilir."
+    },
+    {
+     "no": 2,
+     "metin": "Yaz öğretiminde alınan notlar, ilgili öğrencinin en son kayıtlı olduğu yarıyıl bilgileri esas alınarak not belgelerine ayrı bir dönem olarak işlenir ve genel not ortalamasına dahil edilir."
+    },
+    {
+     "no": 3,
+     "metin": "Yaz öğretiminde diğer üniversitelerden ders alan öğrencilerin başarı notları, ilgili fakülte/yüksekokul yönetim kurulu tarafından Doğuş Üniversitesi Muafiyet ve İntibak İşlemleri Yönergesine göre değerlendirilir."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "11",
+   "bolum": "ÜÇÜNCÜ BÖLÜM - Yaz Öğretiminde Derse Yazılma, Ücret, Başarı ve Değerlendirme",
+   "baslik": "Ücretler",
+   "sayfalar": [
+    2,
+    3
+   ],
+   "metin": "(1) Yaz öğretimi ücrete tabi olup, burs ve indirimlerle ilgili olarak Mütevelli Heyetin belirlediği esaslar uygulanır. (2) Yaz öğretiminde öğrencilerin (Değişik ibare:RG-22/8/2022-31931)(2) AKTS başına ödeyecekleri ücret Mütevelli Heyet tarafından belirlenir ve duyurulur. (3) Dersten çekilmelerde ücret iadesi yapılmaz. (4) Yaz öğretiminde ders veren öğretim elemanlarına, maaşlarına ilave olarak ek ders ücreti verilir.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "Yaz öğretimi ücrete tabi olup, burs ve indirimlerle ilgili olarak Mütevelli Heyetin belirlediği esaslar uygulanır."
+    },
+    {
+     "no": 2,
+     "metin": "Yaz öğretiminde öğrencilerin (Değişik ibare:RG-22/8/2022-31931)(2) AKTS başına ödeyecekleri ücret Mütevelli Heyet tarafından belirlenir ve duyurulur."
+    },
+    {
+     "no": 3,
+     "metin": "Dersten çekilmelerde ücret iadesi yapılmaz."
+    },
+    {
+     "no": 4,
+     "metin": "Yaz öğretiminde ders veren öğretim elemanlarına, maaşlarına ilave olarak ek ders ücreti verilir."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "12",
+   "bolum": "DÖRDÜNCÜ BÖLÜM - Çeşitli ve Son Hükümler",
+   "baslik": "Disiplin",
+   "sayfalar": [
+    3,
+    3
+   ],
+   "metin": "(Mülga:RG-22/8/2022-31931)(2)",
+   "fikralar": []
+  },
+  {
+   "tip": "madde",
+   "madde": "13",
+   "bolum": "DÖRDÜNCÜ BÖLÜM - Çeşitli ve Son Hükümler",
+   "baslik": "Hüküm bulunmayan haller",
+   "sayfalar": [
+    3,
+    3
+   ],
+   "metin": "(1) Bu Yönetmelikte hüküm bulunmayan hallerde, ilgili diğer mevzuat hükümleri ile Mütevelli Heyet ve Senato kararları uygulanır.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "Bu Yönetmelikte hüküm bulunmayan hallerde, ilgili diğer mevzuat hükümleri ile Mütevelli Heyet ve Senato kararları uygulanır."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "14",
+   "bolum": "DÖRDÜNCÜ BÖLÜM - Çeşitli ve Son Hükümler",
+   "baslik": "Yürürlükten kaldırılan yönetmelik",
+   "sayfalar": [
+    3,
+    3
+   ],
+   "metin": "(1) 24/5/2012 tarihli ve 28302 sayılı Resmî Gazete’de yayımlanan Doğuş Üniversitesi Yaz Öğretimi Yönetmeliği yürürlükten kaldırılmıştır.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "24/5/2012 tarihli ve 28302 sayılı Resmî Gazete’de yayımlanan Doğuş Üniversitesi Yaz Öğretimi Yönetmeliği yürürlükten kaldırılmıştır."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "15",
+   "bolum": "DÖRDÜNCÜ BÖLÜM - Çeşitli ve Son Hükümler",
+   "baslik": "Yürürlük",
+   "sayfalar": [
+    3,
+    3
+   ],
+   "metin": "(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer.",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "Bu Yönetmelik yayımı tarihinde yürürlüğe girer."
+    }
+   ]
+  },
+  {
+   "tip": "madde",
+   "madde": "16",
+   "bolum": "DÖRDÜNCÜ BÖLÜM - Çeşitli ve Son Hükümler",
+   "baslik": "Yürütme",
+   "sayfalar": [
+    3,
+    3
+   ],
+   "metin": "(1) Bu Yönetmelik hükümlerini Doğuş Üniversitesi Rektörü yürütür. _______________ (1) Bu değişiklik 2017-2018 eğitim-öğretim yılı başından geçerli olmak üzere yayımı tarihinde yürürlüğe girer. (2) Bu değişiklik 2022-2023 eğitim-öğretim yılından itibaren geçerli olmak üzere yayımı tarihinde yürürlüğe girer. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 28/8/2015 29459 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1 7/3/2018 30353 2 22/8/2022 31931",
+   "fikralar": [
+    {
+     "no": 1,
+     "metin": "Bu Yönetmelik hükümlerini Doğuş Üniversitesi Rektörü yürütür. _______________ (1) Bu değişiklik 2017-2018 eğitim-öğretim yılı başından geçerli olmak üzere yayımı tarihinde yürürlüğe girer."
+    },
+    {
+     "no": 2,
+     "metin": "Bu değişiklik 2022-2023 eğitim-öğretim yılından itibaren geçerli olmak üzere yayımı tarihinde yürürlüğe girer. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 28/8/2015 29459 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1 7/3/2018 30353 2 22/8/2022 31931"
+    }
+   ]
+  }
+ ],
+ "tablolar": [
+  {
+   "sayfa": 3,
+   "satirlar": [
+    [
+     "",
+     "Yönetmeliğin Yayımlandığı Resmî Gazete’nin",
+     ""
+    ],
+    [
+     "",
+     "Tarihi",
+     "Sayısı"
+    ],
+    [
+     "",
+     "28/8/2015",
+     "29459"
+    ],
+    [
+     "",
+     "Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin",
+     ""
+    ],
+    [
+     "",
+     "Tarihi",
+     "Sayısı"
+    ],
+    [
+     "1",
+     "7/3/2018",
+     "30353"
+    ],
+    [
+     "2",
+     "22/8/2022",
+     "31931"
+    ],
+    [
+     "3",
+     "",
+     ""
+    ]
+   ]
+  }
+ ],
+ "guncellik": "guncel",
+ "yeni_surum": null,
+ "ayni_belge": [],
+ "ana_belge": null,
+ "degisiklik_belgesi": false,
+ "kopya_asil": null,
+ "kopya_urller": []
+}

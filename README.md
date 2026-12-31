@@ -118,13 +118,23 @@ ollama pull bge-m3
 python backend\check_setup.py
 ```
 
+### Örnek veriyle denemek
+
+Repoda 10 belge hazırdır ([liste](sample_data/README.md)); belge toplamadan sistemi denemek için yeterlidir:
+
+```powershell
+python scripts\build_index.py --sample
+```
+
+Örneğin "Tek ders sınavına kimler girebilir?" sorulabilir. Ders içerikleri, duyurular ve diğer belgeler bu sette yoktur; ölçüm sonuçları bütün belgelerle alınmıştır. Tam dizin kuruluysa komut hiçbir şeyi değiştirmeden durur.
+
 ### API ve arayüzü Docker ile açmak
 
 ```powershell
 docker compose --profile app up -d --build   # http://localhost:3000
 ```
 
-Bu komut Qdrant, PostgreSQL, API ve arayüzü birlikte başlatır. Ollama ekran kartını kullanabilmesi için bilgisayarda çalışır. `--profile app` yazılmazsa yalnızca iki veritabanı açılır. Belgeler ve arama dizini repoda yoktur; soru sormadan önce aşağıdaki veri toplama, metin çıkarma ve dizin kurma adımları gerekir.
+Bu komut Qdrant, PostgreSQL, API ve arayüzü birlikte başlatır. Ollama ekran kartını kullanabilmesi için bilgisayarda çalışır. `--profile app` yazılmazsa yalnızca iki veritabanı açılır. Soru sormadan önce örnek veri yüklenmeli veya aşağıdaki veri toplama, metin çıkarma ve dizin kurma adımları tamamlanmalıdır.
 
 ## Veri toplama
 
@@ -219,6 +229,7 @@ powershell -ExecutionPolicy Bypass -File scripts\schedule_update.ps1 disable wee
 - [x] Hibrit arama ve reranking denemesi ([sonuçlar](eval/RESULTS.md))
 - [x] API ve web arayüzü
 - [x] RAG ve RAG'siz cevap doğruluğu ([sonuçlar](#sonuçlar))
+- [x] Denemek için örnek veri ([sample_data](sample_data/README.md))
 - [ ] Cevap puanlarının ve test setinin elle son kontrolü
 - [x] Chunking ve embedding deneyleri ([sonuçlar](eval/RESULTS.md))
 - [x] API ve arayüz için Docker paketi
